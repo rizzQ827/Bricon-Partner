@@ -4,9 +4,21 @@
 /assets/*
   Cache-Control: public, max-age=2592000
 
+# ── Keamanan (berlaku di semua halaman) ─────────────────────────────────────
+# HSTS            : browser wajib selalu pakai https (tidak bisa disadap di wifi publik).
+# X-Frame-Options : web tidak bisa ditempel diam-diam di situs lain (anti clickjacking).
+# Permissions     : kamera, mikrofon, lokasi, pembayaran dimatikan — web ini tidak butuh.
+# CSP             : daftar putih alamat yang boleh memuat skrip / data. Skrip dari
+#                   alamat lain diblokir browser. Kalau nanti menambah layanan pihak
+#                   ketiga baru (misal chat widget), alamatnya perlu ditambah di sini.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://*.clarity.ms https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://stfvhqexiftkwszihaxf.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://*.google.co.id https://*.clarity.ms https://c.bing.com https://cdn.jsdelivr.net https://cloudflareinsights.com; frame-src https://www.google.com https://maps.google.com https://www.googletagmanager.com https://*.doubleclick.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com; frame-ancestors 'none'; upgrade-insecure-requests
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
