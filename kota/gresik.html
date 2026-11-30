@@ -1123,6 +1123,20 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
 @media (prefers-reduced-motion:reduce){.ph.mq span{animation:none}.ph.mq span+span{display:none}}
 .badge-s{display:inline-flex;align-items:center;gap:5px}
 .badge-s svg{width:14px;height:14px;color:var(--red);flex:none}
+/* tab bata/panel kalkulator muat di layar 320 */
+.cs button{min-width:0}
+@media (max-width:380px){.cs{gap:2px}.cs button{padding:0 8px;gap:5px;font-size:12.5px}.cs button svg{width:16px;height:16px}}
+@media (max-width:340px){.cs button svg{display:none}.cs button{font-size:13px}}
+.hk-m{display:none}@media (max-width:900px){.hk-m{display:inline}}
+/* kartu benefit: teks selalu 1 baris, 3 mode turun ke bawah kalau tidak muat di sampingnya */
+.perk{flex-wrap:wrap}
+.perk>span{flex:1 1 auto;min-width:0}
+@media (min-width:601px){.perk strong,.perk small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.perk.pk-wrap .modes{width:100%;margin-left:0;justify-content:stretch}
+.perk.pk-wrap .modes button{flex:1}
+/* hero 2 tombol muat di HP sempit (320-360) */
+@media (max-width:430px){.hA .cta-row{gap:6px}.hA .cta-row .btn{min-width:0;padding:0 12px;gap:6px;font-size:13.5px}.hA .cta-row .btn svg{width:18px;height:18px}}
+@media (max-width:340px){.hA .cta-row .btn{padding:0 10px;font-size:12.5px}}
 .kp-foot{margin-top:56px}
 @media (max-width:900px){.kp .sec{padding:26px 0 8px}.kp .calc{margin-top:20px}.kp-foot{margin-top:36px}}
 </style>
@@ -1162,8 +1176,7 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
         <p class="lead">Bata ringan &amp; panel lantai BRICON, langsung dari pabrik.<span class="d-only"> Kami kirim pakai truk langsung ke proyekmu di Gresik.</span></p>
         <div class="cta-row">
           <button class="btn btn-red" type="button" data-form="hero"><svg><use href="#i-wa"/></svg>Pesan lewat WhatsApp</button>
-          <a class="btn btn-soft-d d-only" href="#produk">Lihat ukuran &amp; spesifikasi</a>
-          <a class="btn btn-soft-d m-k" href="/kalkulator"><svg><use href="#i-calc"/></svg>Kalkulator</a>
+          <a class="btn btn-soft-d hk" href="#produk"><span class="d-only">Lihat ukuran &amp; spesifikasi</span><span class="hk-m">Lihat produk</span></a>
         </div>
       </div>
       <div class="hero-vis" id="heroVis">
@@ -1479,6 +1492,10 @@ function swapCard(){var pc=$('.pcard'),st=$('#stage');if(!pc||matchMedia('(prefe
     if(Math.abs(h1-h0)>1){pc.style.height=h0+'px';void pc.offsetWidth;pc.style.transition='height .55s var(--spring2)';pc.style.height=h1+'px';swapCard.t=setTimeout(function(){pc.style.height='';pc.style.transition=''},600)}},230)}
 $$('#modes button').forEach(function(m){m.onclick=function(e){if(e&&e.isTrusted){if(P.demo)return;P.notes=!P.notesOff}P.mode=m.dataset.m;$$('#modes button').forEach(function(x){x.classList.toggle('on',x===m)});modeInd();if(window.B3P)B3P.mode()}});
 function modeInd(fresh){var o=$('#modes button.on'),i=$('.mode-ind');if(!o||!i||$('#modes').hidden)return;if(fresh)i.style.transition='none';i.style.width=o.offsetWidth+'px';i.style.transform='translateX('+o.offsetLeft+'px)';if(fresh){void i.offsetWidth;i.style.transition=''}}
+(function(){var pk=$('.perk'),m=$('#modes');if(!pk||!m)return;var s=pk.querySelector(':scope>span'),raf=0;
+  function chk(){raf=0;var was=pk.classList.contains('pk-wrap');pk.classList.remove('pk-wrap');var w=!m.hidden&&!!s&&s.offsetWidth>0&&m.offsetTop>s.offsetTop+4;pk.classList.toggle('pk-wrap',w);if(was!==w)modeInd(true)}
+  function q(){if(!raf)raf=requestAnimationFrame(chk)}
+  if(window.ResizeObserver)new ResizeObserver(q).observe(pk);addEventListener('resize',q);new MutationObserver(q).observe(m,{attributes:true,attributeFilter:['hidden']});q()})();
 addEventListener('resize',function(){modeInd(1)});document.fonts&&document.fonts.ready.then(function(){modeInd(1)});
 
 /* navbar: menu HP + highlight section aktif */
