@@ -1111,6 +1111,20 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
 .note.on svg.nl .b{opacity:1;animation:none}
 .note.on i::after{animation:none}
 @media (max-width:380px){.perk small{display:none}.perk strong{font-size:13px;line-height:1.25}}
+.search{position:relative}
+.sq{position:relative;flex:1;min-width:0;display:flex;align-items:center;align-self:stretch}
+.sq input{width:100%;height:100%}
+.ph{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);overflow:hidden;white-space:nowrap;pointer-events:none;color:#8E8E96;font:500 16px "Poppins","Poppins Fallback",sans-serif;line-height:1.4}
+.ph span{display:inline-block;padding-right:48px}
+.ph span+span{display:none}
+.ph.mq{-webkit-mask:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 22px),transparent);mask:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 22px),transparent)}
+.ph.mq span{animation:phm 10s linear infinite}
+.ph.mq span+span{display:inline-block}
+@keyframes phm{to{transform:translateX(-100%)}}
+.search.typed .ph{display:none}
+.akl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:6;margin:0;box-shadow:0 18px 40px -16px rgba(23,23,26,.35)}
+.price.noprice .pm,.price.noprice .prow .ast{display:none}
+@media (prefers-reduced-motion:reduce){.ph.mq span{animation:none}.ph.mq span+span{display:none}}
 .kp-foot{margin-top:56px}
 @media (max-width:900px){.kp .sec{padding:26px 0 8px}.kp .calc{margin-top:20px}.kp-foot{margin-top:36px}}
 </style>
@@ -1272,7 +1286,7 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
     <div class="area">
       <div>
         <h2 class="h2 d">Kami antar sampai lokasi,<br>se-Jawa Timur.</h2>
-        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="cari" placeholder="Cek desa, kecamatan, atau kabupatenmu" aria-label="Cari wilayah"><span class="btn btn-ink">Cek harga</span></label>
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sq"><input type="text" id="cari" aria-label="Cek desa, kecamatan, atau kabupatenmu"><span class="ph" aria-hidden="true"><span>Cek desa, kecamatan, atau kabupatenmu</span><span>Cek desa, kecamatan, atau kabupatenmu</span></span></span><span class="btn btn-ink">Cek harga</span></label>
         <p class="area-note">Kotamu nggak ada di daftar? Tetap bisa dikirim, asal minimal 1 truk. <a href="https://wa.me/6285184028183" data-form="area">Tanya ongkos kirim →</a></p>
       </div>
       <div class="area-r">
@@ -1399,7 +1413,30 @@ var city='Surabaya';
 function drawCities(){var h='';CITIES.forEach(function(c){h+='<button type="button" role="tab" class="city'+(c[0]===city?' on':'')+'" data-c="'+c[0]+'"><svg><use href="#i-pin"/></svg>'+c[0]+'</button>'});$('#cloud').innerHTML=h;
 $$('.city').forEach(function(b){b.onclick=function(){city=b.dataset.c;var c=CITIES.filter(function(x){return x[0]===city})[0];$('#cityName').textContent=city;$('#bataPrice').textContent=rp(c[1]);[b,$('#bataPrice'),$('#cityName')].forEach(function(x){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')});$('#cityCta').textContent='Minta penawaran '+city;var cl=$('.calc-link');if(cl)cl.href='/kalkulator?kota='+encodeURIComponent(city);$$('.city').forEach(function(x){x.classList.toggle('on',x===b)});}});}
 drawCities();var cl0=$('.calc-link');if(cl0)cl0.href='/kalkulator?kota='+encodeURIComponent(city);
-$('#cari').addEventListener('input',function(e){var v=e.target.value.toLowerCase().trim();if(!v)return;var c=CITIES.filter(function(x){return x[0].toLowerCase().indexOf(v)===0})[0];if(c){var b=document.querySelector('.city[data-c="'+c[0]+'"]');if(b){b.click();b.scrollIntoView({block:'nearest',inline:'center'})}}});
+/* harga: pilih wilayah seperti di form (38 kabupaten/kota) + tulisan petunjuk berjalan kalau tidak muat */
+(function(){var inp=$('#cari'),box=inp&&inp.closest('.search');if(!box)return;
+  var kl=document.createElement('div');kl.className='kl akl';kl.id='cariL';kl.setAttribute('role','listbox');kl.hidden=true;box.appendChild(kl);
+  inp.setAttribute('role','combobox');inp.setAttribute('aria-controls','cariL');inp.setAttribute('aria-expanded','false');inp.setAttribute('autocomplete','off');
+  function nk(x){return String(x||'').toLowerCase().replace(/^(kab\.?|kabupaten|kota)\s*/,'').trim()}
+  function hide(){kl.hidden=true;inp.setAttribute('aria-expanded','false')}
+  function pop(x){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')}
+  function pick(k){inp.value=k;hide();inp.blur();var n=nk(k),c=CITIES.filter(function(x){return x[0].toLowerCase()===n})[0],pr=$('.price');
+    if(c){var b=document.querySelector('.city[data-c="'+c[0]+'"]');if(b){b.click();b.scrollIntoView({block:'nearest',inline:'center'})}}
+    else{city=k;pr.classList.add('noprice');$('#cityName').textContent=k;$('#bataPrice').textContent='Dihitung admin';$('#cityCta').textContent='Minta penawaran '+k.replace(/^(Kab\.|Kota)\s*/,'');
+      $$('.city').forEach(function(x){x.classList.remove('on')});var cl=$('.calc-link');if(cl)cl.href='/kalkulator?kota='+encodeURIComponent(k);pop($('#cityName'));pop($('#bataPrice'))}
+    sync()}
+  function show(){var q=nk(inp.value.trim()),L=typeof KAB!=='undefined'?KAB:[],m=L.filter(function(k){return !q||nk(k).indexOf(q)>-1});
+    kl.innerHTML=m.length?m.map(function(k){return '<button type="button" role="option" data-v="'+k+'"><svg><use href="#i-pin"/></svg>'+k+'</button>'}).join(''):'<p>Belum ada di daftar. Tetap bisa dikirim, tanya admin lewat WhatsApp.</p>';
+    kl.hidden=false;inp.setAttribute('aria-expanded','true');
+    kl.querySelectorAll('button').forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault()});b.onclick=function(){pick(b.dataset.v)}})}
+  inp.addEventListener('focus',show);inp.addEventListener('input',show);inp.addEventListener('blur',function(){setTimeout(hide,150)});
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var f=kl.querySelector('button');if(f)f.click()}else if(e.key==='Escape'){hide();inp.blur()}});
+  var cb=box.querySelector('.btn');if(cb){cb.style.cursor='pointer';cb.addEventListener('mousedown',function(e){e.preventDefault()});cb.addEventListener('click',function(){if(kl.hidden){inp.focus();return}var f=kl.querySelector('button');if(f)f.click()})}
+  $$('.city').forEach(function(b){b.addEventListener('click',function(){$('.price').classList.remove('noprice')})});
+  var ph=box.querySelector('.ph');function sync(){box.classList.toggle('typed',!!inp.value||document.activeElement===inp)}
+  function fit(){if(!ph)return;var t=ph.firstElementChild;ph.classList.remove('mq');ph.classList.toggle('mq',t.offsetWidth-48>ph.clientWidth+1)}
+  inp.addEventListener('focus',sync);inp.addEventListener('blur',function(){setTimeout(sync,160)});inp.addEventListener('input',sync);
+  sync();fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit)})();
 
 /* produk: data kartu */
 var P={prod:'bata',tebal:'100',bentang:'2000',mode:'utuh'};
