@@ -1096,10 +1096,10 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
 @keyframes cdF{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .perk .modes button svg{display:none;width:20px;height:20px}
 @media (max-width:600px){
-  .perk{flex-wrap:nowrap}
+  .perk{flex-wrap:wrap}
   .perk>span{flex:1;min-width:0}
-  .perk .modes{width:auto;margin-left:auto;flex:none;gap:2px;padding:3px}
-  .perk .modes button{flex:none;width:40px;min-height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  .perk .modes{width:100%;margin-left:0;flex:none;gap:2px;padding:3px}
+  .perk .modes button{flex:1;min-height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center}
   .perk .modes button span{display:none}.perk .modes button svg{display:block}
   #stage.pk-modes .perk .modes button{width:48px}
 }
@@ -1107,7 +1107,6 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
 .note svg.nl .b{stroke:#fff;stroke-width:5;stroke-dasharray:none;stroke-dashoffset:0;opacity:0;animation:none;filter:drop-shadow(0 0 2px rgba(0,0,0,.5));transition:opacity .3s .55s}
 .note.on svg.nl .b{opacity:1;animation:none}
 .note.on i::after{animation:none}
-@media (max-width:380px){.perk small{display:none}.perk strong{font-size:13px;line-height:1.25}}
 .search{position:relative}
 .sq{position:relative;flex:1;min-width:0;display:flex;align-items:center;align-self:stretch}
 .sq input{width:100%;height:100%}
@@ -1122,6 +1121,8 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
 .akl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:6;margin:0;box-shadow:0 18px 40px -16px rgba(23,23,26,.35)}
 .price.noprice .pm,.price.noprice .prow .ast{display:none}
 @media (prefers-reduced-motion:reduce){.ph.mq span{animation:none}.ph.mq span+span{display:none}}
+.badge-s{display:inline-flex;align-items:center;gap:5px}
+.badge-s svg{width:14px;height:14px;color:var(--red);flex:none}
 .kp-foot{margin-top:56px}
 @media (max-width:900px){.kp .sec{padding:26px 0 8px}.kp .calc{margin-top:20px}.kp-foot{margin-top:36px}}
 </style>
@@ -1289,7 +1290,7 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
       <div class="area-r">
         <div class="cloud" id="cloud" role="tablist" aria-label="Pilih kota"></div>
         <div class="price">
-          <div class="price-head"><span><small>Harga sampai lokasi di</small><strong class="d" id="cityName">Surabaya</strong></span><span class="badge-s">Jawa Timur</span></div>
+          <div class="price-head"><span><small>Harga sampai lokasi di</small><strong class="d" id="cityName">Surabaya</strong></span><span class="badge-s" id="cityType"><svg><use href="#i-pin"/></svg><span>Kota</span></span></div>
           <div class="prow"><i><svg><use href="#i-bata"/></svg></i><span>Bata Ringan<small>per m³ · tebal 10 cm · min. 1 truk</small></span><b><span class="pm">±</span><span id="bataPrice">Rp 740.000</span><span class="ast" aria-hidden="true">*</span></b></div>
           <div class="prow"><i><svg><use href="#i-panel"/></svg></i><span>Panel Lantai<small>per m² · sudah terpasang</small></span><b class="ask">Tanya via WA</b></div>
           <button class="btn btn-red" type="button" data-form="harga"><svg><use href="#i-wa"/></svg><span id="cityCta">Minta penawaran Surabaya</span></button>
@@ -1407,9 +1408,11 @@ $$('.q').forEach(function(q){q.onclick=function(){var p=q.parentNode,o=p.classLi
 
 /* harga per kota */
 var city='Surabaya';
+function cityKind(n){n=String(n||'');if(/^Kota /.test(n))return 'Kota';if(/^Kab\. /.test(n))return 'Kabupaten';var k={Surabaya:'Kota',Sidoarjo:'Kabupaten',Gresik:'Kabupaten',Jombang:'Kabupaten',Lamongan:'Kabupaten',Nganjuk:'Kabupaten',Tulungagung:'Kabupaten',Sampang:'Kabupaten'};return k[n]||'Kota / Kabupaten'}
+function setKind(n){var e=$('#cityType span');if(e)e.textContent=cityKind(n)}
 function drawCities(){var h='';CITIES.forEach(function(c){h+='<button type="button" role="tab" class="city'+(c[0]===city?' on':'')+'" data-c="'+c[0]+'"><svg><use href="#i-pin"/></svg>'+c[0]+'</button>'});$('#cloud').innerHTML=h;
-$$('.city').forEach(function(b){b.onclick=function(){city=b.dataset.c;var c=CITIES.filter(function(x){return x[0]===city})[0];$('#cityName').textContent=city;$('#bataPrice').textContent=rp(c[1]);[b,$('#bataPrice'),$('#cityName')].forEach(function(x){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')});$('#cityCta').textContent='Minta penawaran '+city;var cl=$('.calc-link');if(cl)cl.href='/kalkulator?kota='+encodeURIComponent(city);$$('.city').forEach(function(x){x.classList.toggle('on',x===b)});}});}
-drawCities();var cl0=$('.calc-link');if(cl0)cl0.href='/kalkulator?kota='+encodeURIComponent(city);
+$$('.city').forEach(function(b){b.onclick=function(){city=b.dataset.c;setKind(city);var c=CITIES.filter(function(x){return x[0]===city})[0];$('#cityName').textContent=city;$('#bataPrice').textContent=rp(c[1]);[b,$('#bataPrice'),$('#cityName')].forEach(function(x){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')});$('#cityCta').textContent='Minta penawaran '+city;var cl=$('.calc-link');if(cl)cl.href='/kalkulator?kota='+encodeURIComponent(city);$$('.city').forEach(function(x){x.classList.toggle('on',x===b)});}});}
+drawCities();setKind(city);var cl0=$('.calc-link');if(cl0)cl0.href='/kalkulator?kota='+encodeURIComponent(city);
 /* harga: pilih wilayah seperti di form (38 kabupaten/kota) + tulisan petunjuk berjalan kalau tidak muat */
 (function(){var inp=$('#cari'),box=inp&&inp.closest('.search');if(!box)return;
   var kl=document.createElement('div');kl.className='kl akl';kl.id='cariL';kl.setAttribute('role','listbox');kl.hidden=true;box.appendChild(kl);
@@ -1419,7 +1422,7 @@ drawCities();var cl0=$('.calc-link');if(cl0)cl0.href='/kalkulator?kota='+encodeU
   function pop(x){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')}
   function pick(k){inp.value=k;hide();inp.blur();var n=nk(k),c=CITIES.filter(function(x){return x[0].toLowerCase()===n})[0],pr=$('.price');
     if(c){var b=document.querySelector('.city[data-c="'+c[0]+'"]');if(b){b.click();b.scrollIntoView({block:'nearest',inline:'center'})}}
-    else{city=k;pr.classList.add('noprice');$('#cityName').textContent=k;$('#bataPrice').textContent='Dihitung admin';$('#cityCta').textContent='Minta penawaran '+k.replace(/^(Kab\.|Kota)\s*/,'');
+    else{city=k;setKind(k);pr.classList.add('noprice');$('#cityName').textContent=k;$('#bataPrice').textContent='Dihitung admin';$('#cityCta').textContent='Minta penawaran '+k.replace(/^(Kab\.|Kota)\s*/,'');
       $$('.city').forEach(function(x){x.classList.remove('on')});var cl=$('.calc-link');if(cl)cl.href='/kalkulator?kota='+encodeURIComponent(k);pop($('#cityName'));pop($('#bataPrice'))}
     sync()}
   function show(){var q=nk(inp.value.trim()),L=typeof KAB!=='undefined'?KAB:[],m=L.filter(function(k){return !q||nk(k).indexOf(q)>-1});
