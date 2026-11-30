@@ -363,11 +363,11 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 
 /* ============ PRODUK ============ */
 .seg{position:relative;display:inline-flex;padding:6px;border-radius:999px;background:var(--sand);gap:4px;margin-top:32px}
-.seg-ind{position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:999px;background:#fff;box-shadow:0 4px 14px -6px rgba(23,23,26,.25);transition:transform .6s var(--spring),width .6s var(--spring);z-index:0}
+.seg-ind{position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:999px;background:var(--red);box-shadow:0 6px 16px -6px rgba(212,43,43,.6);transition:transform .6s var(--spring),width .6s var(--spring);z-index:0}
 .seg button{position:relative;z-index:1}
 .seg button{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:transparent;font:700 16px "Poppins","Poppins Fallback",sans-serif;color:var(--mute);cursor:pointer}
 .seg button svg{width:22px;height:22px}
-.seg button.on{color:var(--ink)}
+.seg button.on{color:#fff}
 .seg button{transition:color .25s,transform .5s var(--spring)}
 .show{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;margin-top:24px}
 .stage{position:relative;border-radius:32px;overflow:hidden;min-height:580px;background:#d6d2cb url(/assets/images/produk-bg.webp) center 50%/cover no-repeat;isolation:isolate}
@@ -448,7 +448,7 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .marq span svg{width:max(14px,2.6cqw);height:max(14px,2.6cqw);color:var(--yellow)}
 .big{font-weight:800;font-size:56px;letter-spacing:-.04em;line-height:1;position:relative}
 .big u{text-decoration:none;font-size:22px;letter-spacing:0;margin-left:4px;color:var(--mute)}
-.t-stat{justify-content:flex-start}
+.t-stat{justify-content:space-between}
 .t-stat p{position:relative;margin-top:14px}
 .wm{position:absolute;right:-18px;top:-18px;width:132px;height:132px;color:var(--ink);opacity:.06;pointer-events:none}
 .t-promo{grid-column:span 2;background:var(--yellow);flex-direction:row;padding:0}
@@ -932,7 +932,7 @@ html{scrollbar-gutter:stable}
 /* titik keterangan panel: kecil + garis ke label */
 .note{display:block;width:0;height:0;gap:0}
 .note i{position:absolute;left:-4.5px;top:-4.5px;width:9px;height:9px;transform:none;box-shadow:0 0 0 3px rgba(247,198,0,.32),0 1px 5px rgba(0,0,0,.55);z-index:2}
-.note b{position:absolute;left:0;top:-.75px;height:1.5px;width:0;background:rgba(255,255,255,.95);transform-origin:0 50%;box-shadow:0 0 3px rgba(0,0,0,.5);z-index:1}
+
 .note span{position:absolute;left:0;top:0;transform:none;white-space:nowrap;max-width:none;z-index:2}
 .note.l i{transform:none}
 .stage.g3d .floor2{display:none}
@@ -1034,6 +1034,48 @@ html{scrollbar-gutter:stable}
   .pnx svg{width:14px;height:14px}
 }
 @media (max-width:380px){.cs button{font-size:13px;gap:6px}.cs button svg{width:18px;height:18px}.rr{font-size:13px}.rr b{font-size:14px}.stp button{width:38px;height:38px}}
+/* ============ rev17 ============ */
+html{overscroll-behavior-y:none}
+html.sl body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+.dock{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translate3d(0,140%,0)}
+.dock.on{transform:translate3d(0,0,0)}
+.fm{overscroll-behavior:contain;touch-action:none}
+.fm-card{overscroll-behavior:contain;touch-action:pan-y}
+/* tab Bata / Panel: pil merah, bukan putih */
+.seg button.on{color:#fff}
+/* tombol kalkulator melayang (desktop) */
+.cfab{display:none}
+@media (min-width:901px){.cfab{display:inline-flex;position:fixed;right:24px;bottom:24px;z-index:25;align-items:center;gap:10px;min-height:54px;padding:0 24px 0 18px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 15px "Poppins","Poppins Fallback",sans-serif;cursor:pointer;box-shadow:0 18px 40px -14px rgba(23,23,26,.55);transform:translateY(140%);opacity:0;pointer-events:none;transition:transform .6s var(--spring),opacity .3s}
+.cfab.on{transform:none;opacity:1;pointer-events:auto}.cfab.on:hover{transform:translateY(-3px)}.cfab:active{transform:scale(.95)!important}.cfab svg{width:22px;height:22px;color:var(--yellow)}}
+/* kalkulator sebagai pop-up */
+.cm .fm-card{width:min(1040px,100%);max-height:calc(100dvh - 40px);padding:0;display:block}
+.cm-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:18px 22px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.cm-top>div{flex:1;min-width:0}.cm-top strong{display:block;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.cm-top small{display:block;margin-top:3px;font-size:13px;color:var(--mute);line-height:1.4}
+.cm-cp{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--paper);font:700 13px "Poppins","Poppins Fallback",sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap;flex:none;transition:transform .5s var(--spring),background .25s,color .25s}
+.cm-cp svg{width:15px;height:15px;color:var(--red)}.cm-cp:active{transform:scale(.94)}.cm-cp.ok{background:var(--ink);color:#fff}
+.cm .calc{margin:0;padding:18px 22px 20px;gap:18px}
+.cm .cf{background:transparent;padding:0;border-radius:0}
+.cm .cf .fld:first-of-type{margin-top:16px}
+.fld small{font-weight:500;color:var(--mute)}
+.cm .cr{border-radius:24px;padding:24px;min-height:0}
+.cm-foot{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:16px;padding:14px 22px;background:#fff;border-top:1px solid var(--line)}
+.cm-foot #cWa{margin:0;width:auto;flex:0 0 auto;min-width:min(340px,100%)}
+.cm-foot .cr-n{margin:0;text-align:left;flex:1;color:var(--mute)}
+@media (max-width:900px){
+  .cm .fm-card{max-height:94dvh;border-radius:28px 28px 0 0}
+  .cm-top{padding:14px 14px 12px;gap:8px}.cm-top strong{font-size:16.5px}.cm-top small{font-size:12px}
+  .cm-cp{padding:0 12px;min-height:38px}
+  .cm .calc{padding:12px 14px 16px;gap:12px}
+  .cm .cr{padding:18px 16px;border-radius:20px}
+  .cm-foot{flex-direction:column;align-items:stretch;gap:6px;padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+  .cm-foot #cWa{width:100%;min-width:0}
+  .cm-foot .cr-n{text-align:center}
+}
+@media (max-width:380px){.cm-cp span{display:none}.cm-cp{padding:0 11px}}
+/* titik keterangan: garis miring - lurus - miring */
+.note svg.nl{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:1;pointer-events:none}
+.note svg.nl polyline{fill:none;stroke:rgba(255,255,255,.95);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -1053,7 +1095,7 @@ html{scrollbar-gutter:stable}
   <div class="nav-in">
     <a href="#top" aria-label="Bricon Partner, ke atas"><img class="nav-logo" src="/assets/images/bricon-partner-logo.svg" alt="BRICON Partner"></a>
     <nav class="nav-links" id="navLinks" aria-label="Menu utama"><span class="nav-ind" aria-hidden="true"></span>
-      <a href="#top" data-spy="top"><svg class="ni"><use href="#i-home"/></svg>Beranda</a><a href="#produk" data-spy="produk"><svg class="ni"><use href="#i-cube"/></svg>Produk</a><a href="#keunggulan" data-spy="keunggulan"><svg class="ni"><use href="#i-bolt"/></svg>Teknologi</a><a href="#area" data-spy="area"><svg class="ni"><use href="#i-tag"/></svg>Harga</a><a href="#hitung" data-spy="hitung"><svg class="ni"><use href="#i-calc"/></svg>Hitung</a><a href="#ulasan" data-spy="ulasan"><svg class="ni"><use href="#i-staro"/></svg>Ulasan</a><a href="#faq" data-spy="faq"><svg class="ni"><use href="#i-help"/></svg>FAQ</a><a href="#kontak" data-spy="kontak"><svg class="ni"><use href="#i-phone"/></svg>Kontak</a>
+      <a href="#top" data-spy="top"><svg class="ni"><use href="#i-home"/></svg>Beranda</a><a href="#produk" data-spy="produk"><svg class="ni"><use href="#i-cube"/></svg>Produk</a><a href="#keunggulan" data-spy="keunggulan"><svg class="ni"><use href="#i-bolt"/></svg>Teknologi</a><a href="#area" data-spy="area"><svg class="ni"><use href="#i-tag"/></svg>Harga</a><a href="#hitung" data-calc data-spy="hitung"><svg class="ni"><use href="#i-calc"/></svg>Hitung</a><a href="#ulasan" data-spy="ulasan"><svg class="ni"><use href="#i-staro"/></svg>Ulasan</a><a href="#faq" data-spy="faq"><svg class="ni"><use href="#i-help"/></svg>FAQ</a><a href="#kontak" data-spy="kontak"><svg class="ni"><use href="#i-phone"/></svg>Kontak</a>
     </nav>
     <button class="btn btn-red" type="button" data-form="nav"><svg><use href="#i-wa"/></svg>Chat WhatsApp</button>
     <button class="burger" type="button" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
@@ -1204,52 +1246,8 @@ html{scrollbar-gutter:stable}
           <div class="prow"><i><svg><use href="#i-panel"/></svg></i><span>Panel Lantai<small>per m² · sudah terpasang</small></span><b class="ask">Tanya via WA</b></div>
           <button class="btn btn-red" type="button" data-form="harga"><svg><use href="#i-wa"/></svg><span id="cityCta">Minta penawaran Sidoarjo</span></button>
           <p class="pnote"><span class="ast" aria-hidden="true">*</span>Harga perkiraan, ikut harga pabrik jadi bisa berubah. Admin kirim harga pastinya setelah tahu kecamatanmu.</p>
-          <a class="calc-link" href="#hitung">Hitung kebutuhan &amp; total harganya<svg><use href="#i-arrow"/></svg></a>
+          <a class="calc-link" href="#hitung" data-calc>Hitung kebutuhan &amp; total harganya<svg><use href="#i-arrow"/></svg></a>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- KALKULATOR PERKIRAAN HARGA -->
-<section class="sec" id="hitung">
-  <div class="wrap">
-    <div class="calc-head">
-      <h2 class="h2 d">Hitung dulu,<br>baru tanya admin.</h2>
-      <p class="sub">Masukkan ukuran dinding atau lantaimu. Jumlah bata, truk, dan perkiraan harganya keluar di sini, lalu kirim hasilnya ke admin.</p>
-    </div>
-    <div class="calc" id="calc">
-      <div class="cf">
-        <div class="cs" role="tablist" aria-label="Pilih produk yang dihitung"><span class="cs-ind" aria-hidden="true"></span><button type="button" role="tab" class="on" data-c="bata" aria-selected="true"><svg><use href="#i-bata"/></svg>Bata Ringan</button><button type="button" role="tab" data-c="panel" aria-selected="false"><svg><use href="#i-panel"/></svg>Panel Lantai</button></div>
-        <label class="fld"><span>Kirim ke</span><select id="cKota" aria-label="Kota tujuan kirim"></select></label>
-        <div class="cg" data-for="bata">
-          <div class="fld"><span>Tebal bata</span><div class="opts" id="cTebal"><button type="button" class="opt" data-v="75">7,5 cm</button><button type="button" class="opt on" data-v="100">10 cm</button><button type="button" class="opt" data-v="125">12,5 cm</button></div></div>
-          <div class="c2">
-            <label class="fld"><span>Panjang dinding</span><span class="un"><input id="cP" type="text" inputmode="decimal" autocomplete="off" placeholder="contoh 30"><i>m</i></span></label>
-            <label class="fld"><span>Tinggi dinding</span><span class="un"><input id="cT" type="text" inputmode="decimal" autocomplete="off" value="3"><i>m</i></span></label>
-          </div>
-          <p class="chint">Jumlahkan semua sisi. Rumah 6 × 9 m: 6 + 9 + 6 + 9 = 30 m, lalu tambah panjang sekat kamar di dalam.</p>
-          <div class="c2">
-            <div class="fld"><span>Pintu</span><div class="stp" data-k="pintu"><button type="button" data-d="-1" aria-label="Kurangi pintu">−</button><b>0</b><button type="button" data-d="1" aria-label="Tambah pintu">+</button></div></div>
-            <div class="fld"><span>Jendela</span><div class="stp" data-k="jendela"><button type="button" data-d="-1" aria-label="Kurangi jendela">−</button><b>0</b><button type="button" data-d="1" aria-label="Tambah jendela">+</button></div></div>
-          </div>
-        </div>
-        <div class="cg" data-for="panel" hidden>
-          <div class="c2">
-            <label class="fld"><span>Panjang lantai</span><span class="un"><input id="cPP" type="text" inputmode="decimal" autocomplete="off" placeholder="contoh 10"><i>m</i></span></label>
-            <label class="fld"><span>Lebar lantai</span><span class="un"><input id="cPL" type="text" inputmode="decimal" autocomplete="off" placeholder="contoh 5"><i>m</i></span></label>
-          </div>
-          <p class="chint">Ukur dari as balok ke as balok. Panel dipasang searah sisi yang lebih pendek (bentang), maksimal 6 m.</p>
-        </div>
-        <p class="cerr" id="cErr" role="alert" hidden></p>
-        <button class="btn btn-ink" type="button" id="cGo"><svg><use href="#i-calc"/></svg><span>Hitung perkiraan</span></button>
-        <div class="cbase" aria-label="Patokan hitungan"><span><svg><use href="#i-check"/></svg>1 m² dinding ≈ <b>8,3 pcs</b></span><span><svg><use href="#i-check"/></svg>1 truk = <b>11,52 m³</b></span><span><svg><use href="#i-check"/></svg>Cadangan potong <b>5%</b></span></div>
-      </div>
-      <div class="cr" id="cRes" aria-live="polite">
-        <div class="cr-e" id="cEmpty"><svg><use href="#i-calc"/></svg><b>Hasilnya muncul di sini</b><span>Isi ukurannya dulu, lalu tekan Hitung perkiraan.</span></div>
-        <div class="cr-o" id="cOut" hidden></div>
-        <button class="btn btn-red" type="button" id="cWa" disabled><svg><use href="#i-wa"/></svg>Kirim hasil ke admin</button>
-        <p class="cr-n" id="cWaN">Tombol ini aktif setelah hasil hitungan keluar.</p>
       </div>
     </div>
   </div>
@@ -1321,8 +1319,50 @@ html{scrollbar-gutter:stable}
 
 <div class="dock" id="dock">
   <a class="btn btn-line" href="#produk">Produk</a>
-  <button class="btn btn-red" type="button" data-form="dock"><svg><use href="#i-wa"/></svg>Pesan lewat WhatsApp</button>
+  <button class="btn btn-red" type="button" data-form="dock"><svg><use href="#i-calc"/></svg>Hitung harga &amp; pesan</button>
 </div>
+
+<!-- KALKULATOR (pop-up sticky, bisa dibuka lewat tombol melayang, semua CTA, atau link ?hitung) -->
+<div class="fm cm" id="cm" role="dialog" aria-modal="true" aria-label="Kalkulator perkiraan harga">
+  <div class="fm-card">
+    <div class="cm-top"><div><strong>Hitung dulu, baru tanya admin</strong><small>Isi ukurannya, hasilnya langsung dikirim ke admin.</small></div><button class="cm-cp" type="button" id="cCopy" aria-label="Salin link kalkulator"><svg><use href="#i-arrow"/></svg><span>Salin link</span></button><button class="fm-x" type="button" id="cX" aria-label="Tutup kalkulator"><svg><use href="#i-x"/></svg></button></div>
+    <div class="calc" id="calc">
+      <div class="cf">
+        <div class="cs" role="tablist" aria-label="Pilih produk yang dihitung"><span class="cs-ind" aria-hidden="true"></span><button type="button" role="tab" class="on" data-c="bata" aria-selected="true"><svg><use href="#i-bata"/></svg>Bata Ringan</button><button type="button" role="tab" data-c="panel" aria-selected="false"><svg><use href="#i-panel"/></svg>Panel Lantai</button></div>
+        <label class="fld"><span>Kirim ke</span><select id="cKota" aria-label="Kota tujuan kirim"></select></label>
+        <label class="fld"><span>Kecamatan <small>(boleh dikosongkan)</small></span><input id="cKec" type="text" autocomplete="off" placeholder="Contoh: Krian"></label>
+        <div class="cg" data-for="bata">
+          <div class="fld"><span>Tebal bata</span><div class="opts" id="cTebal"><button type="button" class="opt" data-v="75">7,5 cm</button><button type="button" class="opt on" data-v="100">10 cm</button><button type="button" class="opt" data-v="125">12,5 cm</button></div></div>
+          <div class="c2">
+            <label class="fld"><span>Panjang dinding</span><span class="un"><input id="cP" type="text" inputmode="decimal" autocomplete="off" placeholder="contoh 30"><i>m</i></span></label>
+            <label class="fld"><span>Tinggi dinding</span><span class="un"><input id="cT" type="text" inputmode="decimal" autocomplete="off" value="3"><i>m</i></span></label>
+          </div>
+          <p class="chint">Jumlahkan semua sisi. Rumah 6 × 9 m: 6 + 9 + 6 + 9 = 30 m, lalu tambah panjang sekat kamar di dalam.</p>
+          <div class="c2">
+            <div class="fld"><span>Pintu</span><div class="stp" data-k="pintu"><button type="button" data-d="-1" aria-label="Kurangi pintu">−</button><b>0</b><button type="button" data-d="1" aria-label="Tambah pintu">+</button></div></div>
+            <div class="fld"><span>Jendela</span><div class="stp" data-k="jendela"><button type="button" data-d="-1" aria-label="Kurangi jendela">−</button><b>0</b><button type="button" data-d="1" aria-label="Tambah jendela">+</button></div></div>
+          </div>
+        </div>
+        <div class="cg" data-for="panel" hidden>
+          <div class="c2">
+            <label class="fld"><span>Panjang lantai</span><span class="un"><input id="cPP" type="text" inputmode="decimal" autocomplete="off" placeholder="contoh 10"><i>m</i></span></label>
+            <label class="fld"><span>Lebar lantai</span><span class="un"><input id="cPL" type="text" inputmode="decimal" autocomplete="off" placeholder="contoh 5"><i>m</i></span></label>
+          </div>
+          <p class="chint">Ukur dari as balok ke as balok. Panel dipasang searah sisi yang lebih pendek (bentang), maksimal 6 m.</p>
+        </div>
+        <p class="cerr" id="cErr" role="alert" hidden></p>
+        <button class="btn btn-ink" type="button" id="cGo"><svg><use href="#i-calc"/></svg><span>Hitung perkiraan</span></button>
+        <div class="cbase" aria-label="Patokan hitungan"><span><svg><use href="#i-check"/></svg>1 m² dinding ≈ <b>8,3 pcs</b></span><span><svg><use href="#i-check"/></svg>1 truk = <b>11,52 m³</b></span><span><svg><use href="#i-check"/></svg>Cadangan potong <b>5%</b></span></div>
+      </div>
+      <div class="cr" id="cRes" aria-live="polite">
+        <div class="cr-e" id="cEmpty"><svg><use href="#i-calc"/></svg><b>Hasilnya muncul di sini</b><span>Isi ukurannya dulu, lalu tekan Hitung perkiraan.</span></div>
+        <div class="cr-o" id="cOut" hidden></div>
+      </div>
+    </div>
+    <div class="cm-foot"><button class="btn btn-red" type="button" id="cWa" disabled><svg><use href="#i-wa"/></svg>Kirim hasil ke admin</button><p class="cr-n" id="cWaN">Tombol ini aktif setelah hasil hitungan keluar.</p></div>
+  </div>
+</div>
+<button class="cfab" type="button" id="cfab" data-form="fab"><svg><use href="#i-calc"/></svg>Hitung harga</button>
 
 <!-- FORM POP-UP -->
 <div class="fm" id="fm" role="dialog" aria-modal="true" aria-label="Form pesan lewat WhatsApp">
@@ -1418,13 +1458,13 @@ window.smoothTo=smoothTo;
 $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;e.preventDefault();shut();
   var y=id==='top'?0:el.getBoundingClientRect().top+scrollY+(parseFloat(getComputedStyle(el).paddingTop)||0)-navOff();
   setTimeout(function(){smoothTo(y)},nav.classList.contains('open')?0:0);if(history.replaceState)history.replaceState(null,'','#'+id)})});
-var ids=['top','kenal','produk','keunggulan','area','hitung','ulasan','faq','kontak'],map={kenal:'top'};
+var ids=['top','kenal','produk','keunggulan','area','ulasan','faq','kontak'],map={kenal:'top'};
 function spy(){var y=innerHeight*.35,cur='top';ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=y)cur=map[id]||id});
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='kontak';
  $$('#navLinks a').forEach(function(a){a.classList.toggle('on',a.dataset.spy===cur)});navInd()}
 addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();})();
 /* animasi muncul saat discroll */
-(function(){var els=$$('.kenal-head,.kenal,#produk .h2,#produk .seg,.show,#keunggulan .h2,#keunggulan .sub,.tile,.area,#hitung .h2,#hitung .sub,.cf,.cr,#ulasan .h2,.tf,.faq-side,.qa,.close-grid > *');
+(function(){var els=$$('.kenal-head,.kenal,#produk .h2,#produk .seg,.show,#keunggulan .h2,#keunggulan .sub,.tile,.area,#ulasan .h2,.tf,.faq-side,.qa,.close-grid > *');
 if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('rvjs');
 els.forEach(function(el){el.classList.add('rv');var sib=Array.prototype.filter.call(el.parentNode.children,function(x){return els.indexOf(x)>-1});var i=sib.indexOf(el);if(i>0)el.style.setProperty('--d',Math.min(i*.07,.35)+'s')});
 var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.08});
@@ -1478,7 +1518,7 @@ function fit(){$$(SEL).forEach(function(el){el.style.fontSize='';var fs=parseFlo
   while(lines()>2&&fs>15&&n<60){fs-=1;el.style.fontSize=fs+'px';n++}})}
 window.fitHeads=fit;fit();if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fit)}var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120)});})();
 /* dock HP muncul setelah hero */
-(function(){var io=new IntersectionObserver(function(e){$('#dock').classList.toggle('on',!e[0].isIntersecting)},{threshold:.1});io.observe($('#top'))})();
+(function(){var io=new IntersectionObserver(function(e){var on=!e[0].isIntersecting;$('#dock').classList.toggle('on',on);var fb=$('#cfab');fb&&fb.classList.toggle('on',on)},{threshold:.1});io.observe($('#top'))})();
 
 /* ===================== FORM POP-UP ===================== */
 /* Pertanyaan diambil dari pola chat ayah ke pembeli: lokasi (kecamatan + kabupaten) dulu,
@@ -1547,7 +1587,7 @@ function send(){
 }
 function openForm(src){from=src||'';try{if(typeof gtag==='function')gtag('event','wa_form_buka',{cta_lokasi:from||'umum',kota:window.BRICON_KOTA||'Beranda'})}catch(e){}if(src==='bata'&&!F.prod){F.prod='Bata Ringan';F.tebal=dec(+P.tebal/10,+P.tebal%10?1:0)+' cm'}if(src==='panel'&&!F.prod)F.prod='Panel Lantai';step=0;lastStep=0;drawStep();$('#fm').classList.add('on');document.body.style.overflow='hidden';setTimeout(function(){var b=$('#fmBody button');b&&b.focus()},50)}
 function closeForm(){$('#fm').classList.remove('on');document.body.style.overflow=''}
-$$('[data-form]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openForm(b.id==='pCta'?P.prod:(b.dataset.form||''))})});
+$$('[data-form]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openCalc(b.id==='pCta'?P.prod:(b.dataset.form||''))})});
 $('#fmX').onclick=closeForm;$('#fmBack').onclick=function(){if(step>0){step--;drawStep()}};
 $('#fm').addEventListener('click',function(e){if(e.target.id==='fm')closeForm()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeForm()});
@@ -1626,7 +1666,7 @@ var PANEL_M2=null,TRUK=11.52;
   function live(){if(!C.done)return;var r=compute();if(r.err){wa.disabled=true;$('#cWaN').textContent='Lengkapi ukurannya dulu, hasilnya ikut berubah.';return}$('#cErr').hidden=true;C.res=r;render(r,false)}
   $('#cGo').onclick=function(){var r=compute();if(r.err){err(r.err);return}$('#cErr').hidden=true;var first=!C.done;C.done=true;C.res=r;render(r,true);$('#cGo span').textContent='Hitung ulang';
     try{if(typeof gtag==='function')gtag('event','kalkulator_hitung',{produk:r.prod,kota:r.kota||'lain',kota_halaman:window.BRICON_KOTA||'Beranda'})}catch(e){}
-    if(first&&innerWidth<=900){var res=$('#cRes'),y=res.getBoundingClientRect().top;if(y>innerHeight*.6||y<0)(window.smoothTo||scrollTo)(res.getBoundingClientRect().top+scrollY-90)}};
+    if(first&&innerWidth<=900){var cd=$('#cm .fm-card'),res=$('#cRes'),dy=res.getBoundingClientRect().top-cd.getBoundingClientRect().top;if(dy>cd.clientHeight*.55)cd.scrollTo({top:cd.scrollTop+dy-76,behavior:'smooth'})}};
   $$('.cs button').forEach(function(b){b.onclick=function(){if(C.prod===b.dataset.c)return;C.prod=b.dataset.c;$$('.cs button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});csInd();
     $$('.cg').forEach(function(g){g.hidden=g.dataset.for!==C.prod});reset()}});
   $$('#cTebal .opt').forEach(function(o){o.onclick=function(){C.tebal=o.dataset.v;$$('#cTebal .opt').forEach(function(x){x.classList.toggle('on',x===o)});o.classList.remove('pop');void o.offsetWidth;o.classList.add('pop');live()}});
@@ -1639,9 +1679,39 @@ var PANEL_M2=null,TRUK=11.52;
     return L.join('\n')}
   wa.onclick=function(){if(!C.done||!C.res||wa.disabled)return;var r=C.res;
     try{if(typeof trackWhatsAppConversion==='function')trackWhatsAppConversion('kalkulator');if(typeof gtag==='function')gtag('event','wa_kalkulator_kirim',{produk:r.prod,kota:r.kota||'lain',nilai_perkiraan:r.total||0})}catch(e){}
-    openWA(msg(r))};
+    openWA(msg(r).replace(/Kecamatan saya: $/,'Kecamatan saya: '+(($('#cKec').value||'').trim())))};
+  window.CALC={ind:csInd,set:function(o){o=o||{};if(o.prod&&o.prod!==C.prod){var b=document.querySelector('.cs [data-c="'+o.prod+'"]');b&&b.click()}
+    if(o.tebal){var t=document.querySelector('#cTebal .opt[data-v="'+o.tebal+'"]');t&&t.click()}
+    if(o.kota){sel.value=o.kota;if(sel.value!==o.kota)sel.value='';live()}csInd()}};
 })();
 function openWA(m){var url='https://wa.me/'+WA+'?text='+encodeURIComponent(m),w=window.open(url,'_blank');if(w){try{w.opener=null}catch(e){}}else location.href=url}
+
+/* ===================== KALKULATOR POP-UP (sticky, dari semua CTA, bisa jadi link) ===================== */
+var CM={open:false,y:0};
+function cmMob(){return matchMedia('(max-width:900px)').matches}
+function openCalc(src){var m=$('#cm');if(!m)return;
+  try{if(typeof gtag==='function')gtag('event','kalkulator_buka',{cta_lokasi:src||'umum',kota:window.BRICON_KOTA||'Beranda'})}catch(e){}
+  if(window.CALC){var o={};if(src==='bata'||src==='panel'){o.prod=src;if(src==='bata'&&/^(75|100|125)$/.test(P.tebal))o.tebal=P.tebal}else if(src==='harga')o.kota=city;CALC.set(o)}
+  if(CM.open)return;CM.open=true;CM.y=scrollY;
+  if(cmMob()){document.body.style.top=-CM.y+'px';document.documentElement.classList.add('sl')}else document.body.style.overflow='hidden';
+  var c=m.querySelector('.fm-card');c.scrollTop=0;m.classList.add('on');setTimeout(function(){window.CALC&&CALC.ind()},80)}
+function closeCalc(){if(!CM.open)return;CM.open=false;$('#cm').classList.remove('on');var h=document.documentElement;
+  if(h.classList.contains('sl')){h.classList.remove('sl');document.body.style.top='';scrollTo(0,CM.y)}else document.body.style.overflow=''}
+(function(){var m=$('#cm');if(!m)return;
+  $('#cX').onclick=closeCalc;m.addEventListener('click',function(e){if(e.target.id==='cm')closeCalc()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCalc()});
+  $$('[data-calc]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();$('.nav').classList.remove('open');openCalc('menu')},true)});
+  $('#cCopy').onclick=function(){var u=location.origin+'/?hitung',b=this,sp=b.querySelector('span');
+    function ok(){b.classList.add('ok');sp.textContent='Tersalin';setTimeout(function(){b.classList.remove('ok');sp.textContent='Salin link'},2200)}
+    function fb(){var t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,fb);else fb()};
+  /* link ?hitung atau #hitung langsung membuka kalkulator (?hitung=panel dan &kota=Gresik juga bisa) */
+  var q=location.search;if(/[?&]hitung(=|&|$)/.test(q)||location.hash==='#hitung'){var pm=q.match(/[?&]hitung=(bata|panel)/),km=q.match(/[?&]kota=([^&]+)/);
+    var t=setInterval(function(){if(!document.body.classList.contains('ready'))return;clearInterval(t);setTimeout(function(){openCalc(pm?pm[1]:'link');if(km&&window.CALC)try{CALC.set({kota:decodeURIComponent(km[1])})}catch(e){}},500)},200)}
+})();
+/* deskripsi tile berat & pcs: awal baris sejajar, tetap menempel ke bawah */
+(function(){function eq(){var ps=$$('.t-stat p');if(ps.length<2)return;ps.forEach(function(p){p.style.minHeight=''});var m=0;ps.forEach(function(p){m=Math.max(m,p.offsetHeight)});ps.forEach(function(p){p.style.minHeight=m+'px'})}
+  eq();addEventListener('resize',eq);addEventListener('load',eq);if(document.fonts)document.fonts.ready.then(eq)})();
 
 /* ===================== 3D: dimuat hanya saat dibutuhkan ===================== */
 var FULL=/[?&](atur|export)\b/.test(location.search);
@@ -1943,7 +2013,7 @@ const NOTES=[
   {k:'bot',t:'Tulangan bawah',s:'menahan beban lentur',pt:()=>new THREE.Vector3(-parts.L*.12,0,-2.2),mesh:0,o:[-.6,1]},
   {k:'tg',t:'Sambungan lidah-alur',s:'antar panel rapat & rata',pt:()=>new THREE.Vector3(parts.L*.4,parts.T/2,3.14),slice:1,o:[.35,1]}
 ];
-notesEl.innerHTML=NOTES.map(n=>`<div class="note" data-k="${n.k}"><b></b><i></i><span>${n.t}<small>${n.s}</small></span></div>`).join('');
+notesEl.innerHTML=NOTES.map(n=>`<div class="note" data-k="${n.k}"><svg class="nl" aria-hidden="true"><polyline points="0,0"/></svg><i></i><span>${n.t}<small>${n.s}</small></span></div>`).join('');
 /* lantai kotak-kotak 3D: menempel persis di bawah model */
 const GRID=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,128,3);g.fillRect(0,0,3,128);
   const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(8,R2.capabilities.getMaxAnisotropy());
@@ -1997,16 +2067,18 @@ function loop2(now){const dt=Math.min(.05,(now-last2)/1000);last2=now;
       const want=anim.op<.985;parts.cmats.forEach(m=>{if(want!==transNow){m.transparent=want;m.depthWrite=!want;m.needsUpdate=true}m.opacity=anim.op});transNow=want;
       parts.label.material.opacity=Math.max(anim.op,.25);const eo=(1-anim.op)/.87*.45;parts.edges.material.opacity=eo;parts.edges.visible=eo>.01;
       const k=1-anim.op;parts.steel.emissive.setRGB(.42*k,.17*k,.06*k);
-      parts.slices.forEach(s=>{s.castShadow=anim.op>.5;s.position.y=s.userData.base+s.userData.dir*anim.ex*1.6});parts.meshes.forEach(g=>{g.position.y=g.userData.base+g.userData.dir*anim.ex*1.6});
+      prodObj.position.y=anim.ex*3.2+.02;parts.slices.forEach(s=>{s.castShadow=anim.op>.5;s.position.y=s.userData.base+s.userData.dir*anim.ex*1.6});parts.meshes.forEach(g=>{g.position.y=g.userData.base+g.userData.dir*anim.ex*1.6});
       const show=P.notes&&P.mode!=='utuh'&&(anim.op<.6||anim.ex>.3);const w=stage.clientWidth,h=stage.clientHeight;prodObj.updateMatrixWorld();
-      const DS=w<600?40:58,pkE=stage.querySelector('.perk'),yMax=(pkE&&pkE.offsetTop>h*.4?pkE.offsetTop:h)-8;
-      NOTES.forEach(n=>{const el=n.el||(n.el=notesEl.querySelector(`[data-k="${n.k}"]`)),sp=n.sp||(n.sp=el.querySelector('span')),ln=n.ln||(n.ln=el.querySelector('b'));el.classList.toggle('on',!!show);if(!show)return;
+      const DS=w<600?44:64,RUN=w<600?14:26,TOP=w<600?44:58,pkE=stage.querySelector('.perk'),yMax=(pkE&&pkE.offsetTop>h*.4?pkE.offsetTop:h)-8;
+      NOTES.forEach(n=>{const el=n.el||(n.el=notesEl.querySelector(`[data-k="${n.k}"]`)),sp=n.sp||(n.sp=el.querySelector('span')),pl=n.pl||(n.pl=el.querySelector('polyline'));el.classList.toggle('on',!!show);if(!show)return;
         const p=n.pt();if(n.mesh!==undefined)p.y=parts.meshes[n.mesh].position.y;else if(n.slice!==undefined)p.y+=parts.slices[n.slice].position.y-parts.T/2;
         v.copy(p).applyMatrix4(prodObj.matrixWorld).project(cam2);const x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h;
-        const lw=sp.offsetWidth,lh=sp.offsetHeight;let cx=x+n.o[0]*DS*1.5,cy=y+n.o[1]*DS;cx=Math.max(lw/2+6,Math.min(w-lw/2-6,cx));cy=Math.max(lh/2+(w<600?44:58),Math.min(yMax-lh/2,cy));
-        const dx=x-cx,dy=y-cy,k=Math.min(1,Math.abs(dx)>.01?(lw/2)/Math.abs(dx):1e9,Math.abs(dy)>.01?(lh/2)/Math.abs(dy):1e9),ex=cx+dx*k,ey=cy+dy*k;
-        el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;sp.style.transform=`translate(${(cx-x-lw/2).toFixed(1)}px,${(cy-y-lh/2).toFixed(1)}px)`;
-        ln.style.width=Math.hypot(ex-x,ey-y).toFixed(1)+'px';ln.style.transform=`rotate(${Math.atan2(ey-y,ex-x)}rad)`})}
+        const lw=sp.offsetWidth,lh=sp.offsetHeight;let cy=y+n.o[1]*DS;cy=Math.max(lh/2+TOP,Math.min(yMax-lh/2,cy));const dy=Math.abs(cy-y),sv=cy>=y?1:-1,d=dy/2;
+        let sg=n.o[0]>0?1:-1;const fit=s=>{const a=x+s*(dy+RUN);return s>0?a+lw<=w-6:a-lw>=6};if(!fit(sg)&&fit(-sg))sg=-sg;
+        let ax=x+sg*(dy+RUN);ax=sg>0?Math.min(ax,w-6-lw):Math.max(ax,6+lw);const left=sg>0?ax:ax-lw,run=Math.max(0,Math.abs(ax-x)-dy);
+        el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;sp.style.transform=`translate(${(left-x).toFixed(1)}px,${(cy-y-lh/2).toFixed(1)}px)`;
+        /* miring - lurus - miring */
+        pl.setAttribute('points',`0,0 ${(sg*d).toFixed(1)},${(sv*d).toFixed(1)} ${(sg*(d+run)).toFixed(1)},${(sv*d).toFixed(1)} ${(sg*(dy+run)).toFixed(1)},${(sv*dy).toFixed(1)}`)})}
     R2.render(S2,cam2)}
   requestAnimationFrame(loop2)}
 requestAnimationFrame(loop2);
