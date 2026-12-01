@@ -1977,9 +1977,10 @@ window.__snap=null;if(FULL)(window.requestIdleCallback||setTimeout)(function sna
   R.dispose();R.forceContextLoss&&R.forceContextLoss();},{timeout:1200});
 
 /* ===================== VIEWER PRODUK (latar foto proyek) ===================== */
-const p3=document.getElementById('p3'),stage=document.getElementById('stage'),notesEl=document.getElementById('notes');
-function initViewer(){
-const R2=mkRenderer(p3);R2.shadowMap.type=THREE.VSMShadowMap;const S2=new THREE.Scene();const L2=setupLights(S2,R2,{shadowOpacity:.32,sunPos:[9,12,-6]});L2.sun.shadow.radius=14;L2.sun.shadow.blurSamples=BLUR;
+let p3=document.getElementById('p3');const stage=document.getElementById('stage'),notesEl=document.getElementById('notes');
+let revN=0;
+function initViewer(re){
+let alive=true;const R2=mkRenderer(p3);R2.shadowMap.type=THREE.VSMShadowMap;const S2=new THREE.Scene();const L2=setupLights(S2,R2,{shadowOpacity:.32,sunPos:[9,12,-6]});L2.sun.shadow.radius=14;L2.sun.shadow.blurSamples=BLUR;
 const K2=Kit(R2);const cam2=new THREE.PerspectiveCamera(26,1,.1,500);
 let prodObj=null,parts=null,rotY=-.32,rotV=0,drag2=null,anim={op:1,ex:0},transNow=false,camT=null;
 /* titik keterangan: posisi berjauhan, label ditarik keluar (o = arah label) + garis penghubung */
@@ -2021,16 +2022,21 @@ function swap2(){if(!prodObj||RMo){build2();return}if(swp&&swp.ph===0)return;if(
 /* petunjuk model bisa diputar: goyang kanan-kiri sebentar, berhenti setelah pengunjung menyentuhnya */
 const hintK=now=>{if(P.rotated||drag2||RMo||!hintT0)return 0;const k=(now-hintT0)/3600;return k>0&&k<1?Math.sin(k*Math.PI*3)*.6*(1-.5*k):0};
 window.B3P={rebuild:build2,mode:setMode,swap:swap2};
-p3.addEventListener('webglcontextlost',e=>e.preventDefault());p3.addEventListener('webglcontextrestored',()=>{dirty2=true;frame2()});
+/* tab ditinggal lama: browser bisa membuang konteks WebGL. Bangun ulang viewer di kanvas baru (dipulihkan atau tidak) */
+let lostT=0;p3.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!lostT)lostT=performance.now()});p3.addEventListener('webglcontextrestored',()=>revive());
+function revive(){if(!alive)return;alive=false;ro2.disconnect();io2.disconnect();try{R2.dispose()}catch(_){}
+  const c=p3.cloneNode(false);p3.replaceWith(c);p3=c;if(++revN>6)return;try{initViewer(true)}catch(_){}}
+const lostChk=()=>{if(!alive||document.hidden)return;if(!lostT&&R2.getContext().isContextLost())lostT=performance.now()-2000;if(lostT&&performance.now()-lostT>1200)revive()};
+document.addEventListener('visibilitychange',lostChk);addEventListener('pageshow',lostChk);addEventListener('focus',lostChk);
 p3.addEventListener('pointerdown',e=>{P.rotated=1;drag2={x:e.clientX,y:e.clientY,r:rotY};p3.setPointerCapture(e.pointerId);p3.style.cursor='grabbing'});
 p3.addEventListener('pointermove',e=>{if(drag2){rotY=drag2.r+(e.clientX-drag2.x)/stage.clientWidth*4;dirty2=true}});
 p3.addEventListener('pointerup',e=>{if(drag2&&Math.abs(e.clientX-drag2.x)+Math.abs(e.clientY-drag2.y)<6){if(P.notes){P.notes=false;P.notesOff=true}else if(P.prod==='panel'&&P.mode!=='utuh'&&!P.demo){P.notes=true;P.notesOff=false}dirty2=true}drag2=null;p3.style.cursor=''});
-new ResizeObserver(()=>{if(!prodObj)return;frame2();}).observe(stage);
-let vis2=false;new IntersectionObserver(e=>{vis2=e[0].isIntersecting},{rootMargin:'200px'}).observe(stage);
+const ro2=new ResizeObserver(()=>{if(!prodObj||!alive)return;frame2();});ro2.observe(stage);
+let vis2=false;const io2=new IntersectionObserver(e=>{vis2=e[0].isIntersecting},{rootMargin:'200px'});io2.observe(stage);
 build2();
 const v=new THREE.Vector3();let last2=performance.now(),lastR=0,pr2=R2.getPixelRatio(),ema2=16,slow2=0;
-function loop2(now){const dt=Math.min(.05,(now-last2)/1000);last2=now;
-  if(!vis2){if(swp){if(swp.ph===0)build2();else if(swp.np){cam2.position.copy(swp.np);cam2.quaternion.copy(swp.nq)}FX=0;GS=GT;gridSet();if(prodObj){prodObj.position.x=0;prodObj.scale.setScalar(1)}swp=null;dirty2=true}spinOff=0;seenVis=false}else if(!seenVis){seenVis=true;if(!hintT0)hintT0=now+1600}
+function loop2(now){if(!alive)return;if(lostT){lostChk();requestAnimationFrame(loop2);return}const dt=Math.min(.05,(now-last2)/1000);last2=now;
+  if(!vis2){if(swp){if(swp.ph===0)build2();else if(swp.np){cam2.position.copy(swp.np);cam2.quaternion.copy(swp.nq)}FX=0;GS=GT;gridSet();if(prodObj){prodObj.position.x=0;prodObj.scale.setScalar(1)}swp=null;dirty2=true}spinOff=0;seenVis=false}else if(!seenVis){seenVis=true;if(!hintT0&&!re)hintT0=now+1600}
   if(vis2&&prodObj&&swp){const k=now-swp.t0,SX=26;
     /* produk lama meluncur keluar sambil berputar, produk baru masuk dari sisi lain sambil berputar lalu melambat */
     if(swp.ph===0){const e=Math.min(1,k/300),q=e*e*e;swp.old.position.x=-swp.dir*SX*q;swp.old.scale.setScalar(1-.2*q);spinOff=-swp.dir*1.1*q;FX=-swp.dir*SX*q;gridSet();
