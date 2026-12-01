@@ -1146,22 +1146,6 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
 @media (max-width:900px){.kp .sec{padding:26px 0 8px}.kp .calc{margin-top:20px}.kp-foot{margin-top:36px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<style id="m3d-css">
-/* kartu dengan model 3D clay (sak Maju Mortar & tukang) */
-.t-promo img.m3d{height:auto;min-height:0;object-fit:contain;object-position:center bottom;padding:18px 14px 8px 0;transition:transform .6s var(--spring)}
-.t-promo:hover img.m3d{transform:translateY(-4px) scale(1.03)}
-.t-tk{grid-column:1/-1;background:#fff}
-.t-tk p{color:var(--mute)}
-.t-tk img.m3d{width:34%;padding:22px 24px 0 0}
-.t-tk .free{background:var(--yellow);color:var(--ink);box-shadow:0 10px 22px -8px rgba(180,130,0,.6),inset 0 1px 0 rgba(255,255,255,.4)}
-@media (min-width:901px){.t-tk div{padding:34px 32px;justify-content:center;gap:16px}.t-tk h3{max-width:18ch}.t-tk p{max-width:46ch}.t-tk img.m3d{width:24%;margin-right:5%;padding:20px 0 0}}
-@media (max-width:900px){
-  .t-promo img.m3d{border-radius:0;padding:8px 0 0;margin:6px 10px 0;object-position:center bottom}
-  .t-tk img.m3d{width:calc(100% - 20px);padding:10px 0 0;aspect-ratio:16/9}
-}
-@media (min-width:601px) and (max-width:900px){.t-promo img.m3d{padding:16px 12px 6px 0;margin:0}.t-tk img.m3d{width:40%;aspect-ratio:auto;padding:18px 16px 0 0}}
-@media (prefers-reduced-motion:reduce){.t-promo img.m3d{transition:none}.t-promo:hover img.m3d{transform:none}}
-</style>
 </head>
 <body class="locked">
 <script>(function(){var c=navigator.connection||{},low=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3||!!c.saveData||/2g|3g/.test(c.effectiveType||'');if(/[?&]export/.test(location.search))low=false;window.BP_LOW=low;window.BP_MOB=matchMedia('(max-width:900px)').matches||matchMedia('(pointer:coarse)').matches;if(low)document.documentElement.classList.add('lite')})();</script>
@@ -1306,11 +1290,7 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
       <div class="tile t-stat"><svg class="wm" aria-hidden="true"><use href="#i-cubealt"/></svg><div class="big">8,3<u>pcs/m²</u></div><p>Cuma sekitar 8 biji per m², dinding cepat naik.</p></div>
       <div class="tile t-promo"><span class="free" aria-label="Gratis"><svg><use href="#i-gift"/></svg>Free!</span>
         <div><h3 class="d">Gratis 8 sak Maju Mortar.</h3><p>Tiap beli 1 truk bata ringan (11,52 m³), kamu dapat 8 sak perekat Maju Mortar.</p><a href="https://wa.me/6285184028183" data-form="promo">Ambil bonusnya <svg width="18" height="18"><use href="#i-arrow"/></svg></a></div>
-        <img class="m3d" src="assets/images/mortar-3d-640.webp" srcset="assets/images/mortar-3d-640.webp 640w, assets/images/mortar-3d-1000.webp 1000w" sizes="(max-width:900px) 92vw, 300px" width="640" height="435" loading="lazy" decoding="async" alt="Sak Maju Mortar 40 kg, perekat bata ringan">
-      </div>
-      <div class="tile t-promo t-tk"><span class="free"><svg><use href="#i-tool"/></svg>Termasuk pasang</span>
-        <div><h3 class="d">Panel lantai, sudah sama tukangnya.</h3><p>Beli panel lantai BRICON, pemasangannya dikerjakan tukang dari kami. Kamu tinggal terima beres di lokasi.</p><a href="/kalkulator?p=panel">Hitung kebutuhan panel <svg width="18" height="18"><use href="#i-arrow"/></svg></a></div>
-        <img class="m3d" src="assets/images/tukang-3d-640.webp" srcset="assets/images/tukang-3d-640.webp 640w, assets/images/tukang-3d-1000.webp 1000w" sizes="(max-width:900px) 92vw, 380px" width="640" height="580" loading="lazy" decoding="async" alt="Figur tukang BRICON dengan helm proyek dan rompi">
+        <img src="assets/images/promo-maju-mortar-640.webp" loading="lazy" decoding="async" alt="Maju Mortar perekat bata ringan 40 kg">
       </div>
     </div>
   </div>
