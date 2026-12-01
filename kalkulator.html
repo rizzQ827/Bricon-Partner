@@ -123,6 +123,20 @@
       }
     }
   ],
+  "location": {
+    "@type": "Place",
+    "name": "Lokasi muat ambil sendiri (loco): Pabrik BRICON Bata Ringan Mojokerto",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Landep, Banjartanggul",
+      "addressLocality": "Pungging",
+      "addressRegion": "Kabupaten Mojokerto",
+      "postalCode": "61384",
+      "addressCountry": "ID"
+    },
+    "geo": {"@type": "GeoCoordinates", "latitude": -7.5563284, "longitude": 112.5562701},
+    "hasMap": "https://maps.app.goo.gl/REjeSbLpLDbQ3uzeA"
+  },
   "sameAs": ["https://www.google.com/maps?cid=1427512560408295918"]
 }
 </script>
@@ -1131,7 +1145,7 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
       <div class="foot-links">
         <div><small>Halaman wilayah</small><a href="/kota/surabaya">Bata Ringan Surabaya</a><a href="/kota/sidoarjo">Bata Ringan Sidoarjo</a><a href="/kota/gresik">Bata Ringan Gresik</a><a href="/kota/mojokerto">Bata Ringan Mojokerto</a><a href="/kota/pasuruan">Bata Ringan Pasuruan</a></div>
         <div><small>Alat bantu</small><a href="/kalkulator">Kalkulator harga</a></div>
-        <div><small>Kontak</small><span>0851-8402-8183</span><span>Sidoarjo, Jawa Timur</span></div>
+        <div><small>Kontak</small><span>0851-8402-8183</span><span>Kantor: Krian, Sidoarjo</span><a href="https://maps.app.goo.gl/REjeSbLpLDbQ3uzeA" target="_blank" rel="noopener">Muat (loco): Pungging, Mojokerto</a></div>
       </div>
     </div>
     <div class="foot-bot">© 2026 Bricon Partner · Distributor <b>Procon lite</b>, Sidoarjo</div>
@@ -1161,7 +1175,7 @@ var P={prod:'bata',tebal:'100'};
    produk & tebal, jumlah (luas dinding / luas lantai), panel: balok sudah dicor?, kapan butuh. */
 var F={}, step=0, from='', lastStep=0;
 var PCS={'7,5 cm':1280,'10 cm':960,'12,5 cm':768};
-var LOCO_TXT='Muat di pabrik BRICON pakai truk sendiri, minimal tetap 1 truk. Harga loco lebih murah karena tanpa ongkir. Alamat pabrik dan jadwal muat dikirim admin lewat WhatsApp.';
+var LOCO_TXT='Muat di pabrik BRICON, Landep, Banjartanggul, Pungging, Mojokerto (<a href="https://maps.app.goo.gl/REjeSbLpLDbQ3uzeA" target="_blank" rel="noopener">lihat peta</a>). Pakai truk sendiri, minimal tetap 1 truk. Harga loco lebih murah karena tanpa ongkir. Jadwal muat dikonfirmasi admin lewat WhatsApp.';
 function lokasiTxt(){return F.kirim==='loco'?'Ambil sendiri di pabrik (loco)':'Kec. '+F.kec+', '+F.kab}
 /* 38 kabupaten/kota Jawa Timur */
 var KAB=["Kota Surabaya", "Kab. Sidoarjo", "Kab. Gresik", "Kab. Mojokerto", "Kota Mojokerto", "Kab. Pasuruan", "Kota Pasuruan", "Kab. Malang", "Kota Malang", "Kota Batu", "Kab. Jombang", "Kab. Lamongan", "Kab. Bangkalan", "Kab. Banyuwangi", "Kab. Blitar", "Kota Blitar", "Kab. Bojonegoro", "Kab. Bondowoso", "Kab. Jember", "Kab. Kediri", "Kota Kediri", "Kab. Lumajang", "Kab. Madiun", "Kota Madiun", "Kab. Magetan", "Kab. Nganjuk", "Kab. Ngawi", "Kab. Pacitan", "Kab. Pamekasan", "Kab. Ponorogo", "Kab. Probolinggo", "Kota Probolinggo", "Kab. Sampang", "Kab. Situbondo", "Kab. Sumenep", "Kab. Trenggalek", "Kab. Tuban", "Kab. Tulungagung"];

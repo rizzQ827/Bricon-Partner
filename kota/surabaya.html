@@ -120,6 +120,20 @@
       }
     }
   ],
+  "location": {
+    "@type": "Place",
+    "name": "Lokasi muat ambil sendiri (loco): Pabrik BRICON Bata Ringan Mojokerto",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Landep, Banjartanggul",
+      "addressLocality": "Pungging",
+      "addressRegion": "Kabupaten Mojokerto",
+      "postalCode": "61384",
+      "addressCountry": "ID"
+    },
+    "geo": {"@type": "GeoCoordinates", "latitude": -7.5563284, "longitude": 112.5562701},
+    "hasMap": "https://maps.app.goo.gl/REjeSbLpLDbQ3uzeA"
+  },
   "sameAs": ["https://www.google.com/maps?cid=1427512560408295918"]
 }
 </script>
@@ -561,6 +575,12 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .cinfo .ci i{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);display:none;align-items:center;justify-content:center;flex:none}
 .cinfo .ci i svg{width:22px;height:22px;color:#fff}
 .cinfo .phn{font-weight:800;font-size:26px;letter-spacing:-.02em;white-space:nowrap}
+.cinfo .ci.loco{grid-column:1/-1;order:3}
+.cinfo .ci.loco strong{text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
+.mapsw{position:absolute;left:12px;top:12px;z-index:2;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
+.mapsw button{border:0;background:transparent;border-radius:999px;padding:7px 12px;font:700 12.5px "Poppins","Poppins Fallback",sans-serif;color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
+.mapsw button.on{background:var(--ink);color:#fff}
+@media (max-width:600px){.cinfo .ci.loco{order:0}.mapsw{left:8px;top:8px}.mapsw button{padding:6px 10px;font-size:11.5px}}
 
 /* ============ FOOTER ============ */
 .foot{padding:56px 0 48px;font-size:15px;color:var(--mute)}
@@ -1357,10 +1377,12 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
     <div class="contact">
       <div class="map">
         <iframe title="Peta lokasi Bricon Partner di Krian, Sidoarjo" src="https://www.google.com/maps?q=-7.424804,112.5843633&amp;hl=id&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="mapsw" role="group" aria-label="Pilih lokasi di peta"><button type="button" class="on" aria-pressed="true" data-loc="kantor">Kantor</button><button type="button" aria-pressed="false" data-loc="loco">Muat (loco)</button></div>
         <a class="open" href="https://www.google.com/maps?cid=1427512560408295918" target="_blank" rel="noopener"><svg><use href="#i-map"/></svg>Buka di Google Maps</a>
       </div>
       <div class="cinfo">
         <div class="ci"><i><svg><use href="#i-pino"/></svg></i><span><small>Kantor</small><strong>Perumahan Puri Bagus A7/23, Sadenganmijen, Krian, Sidoarjo</strong></span></div>
+        <a class="ci loco" href="https://maps.app.goo.gl/REjeSbLpLDbQ3uzeA" target="_blank" rel="noopener"><i><svg><use href="#i-truck"/></svg></i><span><small>Lokasi muat, ambil sendiri (loco)</small><strong>Pabrik BRICON, Landep, Banjartanggul, Pungging, Mojokerto</strong></span></a>
         <a class="ci" href="https://wa.me/6285184028183" target="_blank" rel="noopener" onclick="try{trackWhatsAppConversion('kontak-nomor')}catch(e){}"><i><svg><use href="#i-wa"/></svg></i><span><small>WhatsApp</small><span class="phn">0851-8402-8183</span></span></a>
       </div>
     </div>
@@ -1375,7 +1397,7 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
       <div class="foot-links">
         <div><small>Halaman wilayah</small><a href="/kota/surabaya">Bata Ringan Surabaya</a><a href="/kota/sidoarjo">Bata Ringan Sidoarjo</a><a href="/kota/gresik">Bata Ringan Gresik</a><a href="/kota/mojokerto">Bata Ringan Mojokerto</a><a href="/kota/pasuruan">Bata Ringan Pasuruan</a></div>
         <div><small>Alat bantu</small><a href="/kalkulator">Kalkulator harga</a></div>
-        <div><small>Kontak</small><a href="#kontak">0851-8402-8183</a><span>Sidoarjo, Jawa Timur</span></div>
+        <div><small>Kontak</small><a href="#kontak">0851-8402-8183</a><span>Kantor: Krian, Sidoarjo</span><a href="https://maps.app.goo.gl/REjeSbLpLDbQ3uzeA" target="_blank" rel="noopener">Muat (loco): Pungging, Mojokerto</a></div>
       </div>
     </div>
     <div class="foot-bot">© 2026 Bricon Partner · Distributor <b>Procon lite</b>, Sidoarjo</div>
@@ -1487,7 +1509,7 @@ segInd();addEventListener('resize',segInd);document.fonts&&document.fonts.ready.
 $$('.seg button').forEach(function(t){t.onclick=function(e){if(e&&e.isTrusted){P.user=1;P.peek&&P.peek.stop()}P.demo&&P.demo.stop();P.prod=t.dataset.p;if(e&&e.isTrusted){clearTimeout(P.dT);if(P.prod==='panel'&&!P.demoDone){P.demoDone=1;pk('demo');P.dT=setTimeout(runDemo,1150)}else pk('show')}P.mode='utuh';$$('#modes button').forEach(function(x){x.classList.toggle('on',x.dataset.m==='utuh')});$$('.seg button').forEach(function(x){var on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});segInd();swapCard();if(window.B3P)(B3P.swap||B3P.rebuild)()}});
 function swapCard(){var pc=$('.pcard'),st=$('#stage');if(!pc||matchMedia('(prefers-reduced-motion: reduce)').matches){renderCard();return}
   var d=P.prod==='panel'?1:-1;pc.style.setProperty('--sd',d);if(st)st.style.setProperty('--sd',d);
-  clearTimeout(swapCard.a);clearTimeout(swapCard.t);pc.style.height='';pc.style.transition='';pc.classList.remove('sw');pc.classList.add('so');if(st){st.classList.remove('sin');st.classList.add('sout')}
+  clearTimeout(swapCard.a);clearTimeout(swapCard.t);pc.style.height='';pc.style.transition='';pc.classList.remove('sw');pc.classList.add('so');if(st&&(st.classList.contains('pk-in')||st.classList.contains('pk-merge')||st.classList.contains('pk-off')))st=null;if(st){st.classList.remove('sin');st.classList.add('sout')}
   swapCard.a=setTimeout(function(){var h0=pc.offsetHeight;pc.style.height='';renderCard();pc.classList.remove('so');void pc.offsetWidth;pc.classList.add('sw');
     if(st){st.classList.remove('sout');st.classList.add('sin');clearTimeout(swapCard.b);swapCard.b=setTimeout(function(){st.classList.remove('sin')},900)}
     var h1=pc.offsetHeight;
@@ -1548,8 +1570,9 @@ function pk(st){var g=$('#stage');if(!g)return;
   if(st==='off'){g.classList.add('pk-off');return}
   if(st==='demo'){g.classList.remove('pk-off','pk-in','pk-merge');g.classList.add('pk-modes','pk-lock');return}
   var off=g.classList.contains('pk-off'),md=g.classList.contains('pk-modes');g.classList.remove('pk-off','pk-lock','pk-modes');
-  if(md||st==='merge'){g.classList.remove('pk-merge','pk-in');void g.offsetWidth;g.classList.add('pk-merge');return}
-  if(off){g.classList.remove('pk-in','pk-merge');void g.offsetWidth;g.classList.add('pk-in')}}
+  clearTimeout(pk.t);
+  if(md||st==='merge'){g.classList.remove('pk-merge','pk-in');void g.offsetWidth;g.classList.add('pk-merge');pk.t=setTimeout(function(){g.classList.remove('pk-merge')},900);return}
+  if(off){g.classList.remove('pk-in','pk-merge');void g.offsetWidth;g.classList.add('pk-in');pk.t=setTimeout(function(){g.classList.remove('pk-in')},850)}}
 (function(){var sec=$('#produk'),st=$('#stage');if(!sec||!st||!('IntersectionObserver' in window))return;pk('off');
   var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();var t1,t2,t3;
     t1=setTimeout(function(){if(P.user)return;var b=$('.seg [data-p="panel"]');b&&b.onclick();
@@ -1587,7 +1610,7 @@ window.fitHeads=fit;fit();if(document.fonts){document.fonts.ready.then(fit);docu
    produk & tebal, jumlah (luas dinding / luas lantai), panel: balok sudah dicor?, kapan butuh. */
 var F={}, step=0, from='', lastStep=0;
 var PCS={'7,5 cm':1280,'10 cm':960,'12,5 cm':768};
-var LOCO_TXT='Muat di pabrik BRICON pakai truk sendiri, minimal tetap 1 truk. Harga loco lebih murah karena tanpa ongkir. Alamat pabrik dan jadwal muat dikirim admin lewat WhatsApp.';
+var LOCO_TXT='Muat di pabrik BRICON, Landep, Banjartanggul, Pungging, Mojokerto (<a href="https://maps.app.goo.gl/REjeSbLpLDbQ3uzeA" target="_blank" rel="noopener">lihat peta</a>). Pakai truk sendiri, minimal tetap 1 truk. Harga loco lebih murah karena tanpa ongkir. Jadwal muat dikonfirmasi admin lewat WhatsApp.';
 function lokasiTxt(){return F.kirim==='loco'?'Ambil sendiri di pabrik (loco)':'Kec. '+F.kec+', '+F.kab}
 /* 38 kabupaten/kota Jawa Timur */
 var KAB=["Kota Surabaya", "Kab. Sidoarjo", "Kab. Gresik", "Kab. Mojokerto", "Kota Mojokerto", "Kab. Pasuruan", "Kota Pasuruan", "Kab. Malang", "Kota Malang", "Kota Batu", "Kab. Jombang", "Kab. Lamongan", "Kab. Bangkalan", "Kab. Banyuwangi", "Kab. Blitar", "Kota Blitar", "Kab. Bojonegoro", "Kab. Bondowoso", "Kab. Jember", "Kab. Kediri", "Kota Kediri", "Kab. Lumajang", "Kab. Madiun", "Kota Madiun", "Kab. Magetan", "Kab. Nganjuk", "Kab. Ngawi", "Kab. Pacitan", "Kab. Pamekasan", "Kab. Ponorogo", "Kab. Probolinggo", "Kota Probolinggo", "Kab. Sampang", "Kab. Situbondo", "Kab. Sumenep", "Kab. Trenggalek", "Kab. Tuban", "Kab. Tulungagung"];
@@ -1703,6 +1726,14 @@ function MQ(box,tr,dur,cond){if(!box||!tr||box.__mq)return;box.__mq=1;
   addEventListener('resize',function(){on()});if(document.fonts)document.fonts.ready.then(meas);on()}
 MQ($('.marq'),$('#marq'),28);
 
+/* peta kontak: kantor ⇄ lokasi muat (loco) */
+(function(){var sw=$('.mapsw');if(!sw)return;var fr=sw.parentNode.querySelector('iframe'),op=sw.parentNode.querySelector('.open');
+  var LOC={kantor:{q:'-7.424804,112.5843633',t:'Peta lokasi kantor Bricon Partner di Krian, Sidoarjo',h:'https://www.google.com/maps?cid=1427512560408295918'},loco:{q:'-7.5563284,112.5562701',t:'Peta lokasi muat (loco) pabrik BRICON di Pungging, Mojokerto',h:'https://maps.app.goo.gl/REjeSbLpLDbQ3uzeA'}};
+  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.classList.contains('on'))return;var l=LOC[b.dataset.loc];
+    $$('.mapsw button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+    fr.title=l.t;fr.src='https://www.google.com/maps?q='+l.q+'&hl=id&z='+(b.dataset.loc==='loco'?16:17)+'&output=embed';op.href=l.h;
+    try{gtag('event','peta_lokasi',{lokasi:b.dataset.loc})}catch(_){}})})();
+
 function openWA(m){var url='https://wa.me/'+WA+'?text='+encodeURIComponent(m),w=window.open(url,'_blank');if(w){try{w.opener=null}catch(e){}}else location.href=url}
 
 /* deskripsi tile berat & pcs: awal baris sejajar, tetap menempel ke bawah */
@@ -1713,9 +1744,11 @@ function openWA(m){var url='https://wa.me/'+WA+'?text='+encodeURIComponent(m),w=
 var FULL=/[?&](atur|export)\b/.test(location.search);
 (function(){var K={32:1,33:1,34:1,35:1,36:1,38:1,40:1},b=function(e){if(document.body.classList.contains('locked')&&(e.type!=='keydown'||K[e.keyCode]))e.preventDefault()};
   ['wheel','touchmove','keydown'].forEach(function(t){addEventListener(t,b,{passive:false})});if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0)})();
-function load3D(){if(load3D.d)return;load3D.d=1;var s=document.createElement('script');s.type='module';s.textContent=document.getElementById('m3d').textContent;document.body.appendChild(s)}
+/* tanda 3D produk sudah benar-benar tergambar (atau gagal total), dipakai loader */
+function p3Done(ok){if(window.__p3d)return;window.__p3d=ok?1:-1;dispatchEvent(new Event('p3ready'))}
+function load3D(){if(load3D.d)return;load3D.d=1;var s=document.createElement('script');s.type='module';s.onerror=function(){p3Done(0)};s.textContent=document.getElementById('m3d').textContent;document.body.appendChild(s)}
 if(FULL){document.documentElement.classList.add('full3d');document.readyState==='loading'?document.addEventListener('DOMContentLoaded',load3D):load3D();window.__ldFail=setTimeout(function(){finishLoader()},9000)}
-else{var io3=new IntersectionObserver(function(e){if(e[0].isIntersecting){io3.disconnect();load3D()}},{rootMargin:'600px 0px'});io3.observe($('#stage'))}
+else document.readyState==='loading'?document.addEventListener('DOMContentLoaded',load3D):load3D();
 
 /* ===================== LOADER: bata & panel melayang lalu menyusun di hero ===================== */
 (function(){if(FULL)return;var lpz=$('#lpz'),ld=$('#ld'),img=$('.hcomp'),st=$('#hstage');
@@ -1737,8 +1770,12 @@ else{var io3=new IntersectionObserver(function(e){if(e[0].isIntersecting){io3.di
       if(!all)requestAnimationFrame(tick);else{lpz.style.position='absolute';st.classList.remove('pre');finishLoader();setTimeout(function(){lpz.style.transition='opacity .35s';lpz.style.opacity='0'},120);setTimeout(function(){lpz.remove()},600)}})()}
   var ok=img.complete?Promise.resolve():new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true})});
   var pc=Promise.all(L.map(function(o){var m=o.im;return m.complete?0:new Promise(function(r){m.onload=m.onerror=r})}));
-  Promise.all([ok,pc,document.fonts?Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,1800)})]):0]).then(function(){setTimeout(go,Math.max(0,1100-(performance.now()-t0)))});
-  setTimeout(go,4500);})();
+  var p3=new Promise(function(r){if(window.__p3d)r();else addEventListener('p3ready',r,{once:true})});
+  Promise.all([ok,pc,p3,document.fonts?Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,1800)})]):0]).then(function(){setTimeout(go,Math.max(0,1100-(performance.now()-t0)))});
+  /* internet lambat: ganti teks supaya pengunjung tahu yang ditunggu */
+  setTimeout(function(){var c=$('#ld .cap');if(!done&&!window.__p3d&&c&&c.firstChild&&c.childNodes[1])c.childNodes[1].nodeValue='Menyiapkan model 3D produk…'},3500);
+  /* batas aman: jangan sampai loading macet selamanya */
+  setTimeout(go,15000);})();
 var __fin=false;function finishLoader(){var l=$('#ld');if(__fin)return;__fin=true;var hs=$('#hstage');hs&&setTimeout(function(){hs.classList.remove('pre')},FULL?0:2000);l.classList.add('go','out');setTimeout(function(){document.body.classList.remove('locked')},FULL?0:650);document.body.classList.add('ready');var g=$('#g3');if(g&&!g.classList.contains('parked'))g.style.display='none';if(!FULL){var lz=$('#lpz');lz&&FULL&&lz.remove()}if(!l)return;setTimeout(function(){l&&l.remove()},700)}
 </script>
 
@@ -2055,7 +2092,11 @@ const ro2=new ResizeObserver(()=>{if(!prodObj||!alive)return;frame2();});ro2.obs
 let vis2=false;const io2=new IntersectionObserver(e=>{vis2=e[0].isIntersecting},{rootMargin:'200px'});io2.observe(stage);
 build2();
 const v=new THREE.Vector3();let last2=performance.now(),lastR=0,pr2=R2.getPixelRatio(),ema2=16,slow2=0;
-function loop2(now){if(!alive)return;if(lostT){lostChk();requestAnimationFrame(loop2);return}const dt=Math.min(.05,(now-last2)/1000);last2=now;
+let warm=false,warmN=0;const px=new Uint8Array(4*24*24);
+function warmUp(){if(warm||!prodObj||swp||!stage.clientWidth)return;warmN++;R2.render(S2,cam2);const gl=R2.getContext();if(gl.isContextLost())return;
+  const W=gl.drawingBufferWidth,H=gl.drawingBufferHeight;let n=0;for(let j=0;j<3;j++)for(let i=0;i<3;i++){gl.readPixels(Math.round(W*(.3+i*.2))-12,Math.round(H*(.35+j*.15))-12,24,24,gl.RGBA,gl.UNSIGNED_BYTE,px);for(let q=3;q<px.length;q+=4)if(px[q]>200)n++}
+  if(n>60||warmN>90){warm=true;dirty2=true;window.p3Done&&p3Done(n>60)}}
+function loop2(now){if(!alive)return;if(lostT){lostChk();requestAnimationFrame(loop2);return}if(!warm)warmUp();const dt=Math.min(.05,(now-last2)/1000);last2=now;
   if(!vis2){if(swp){if(swp.ph===0)build2();else if(swp.np){cam2.position.copy(swp.np);cam2.quaternion.copy(swp.nq)}FX=0;GS=GT;gridSet();if(prodObj){prodObj.position.x=0;prodObj.scale.setScalar(1)}swp=null;dirty2=true}spinOff=0;seenVis=false}else if(!seenVis){seenVis=true;if(!hintT0&&!re)hintT0=now+1600}
   if(vis2&&prodObj&&swp){const k=now-swp.t0,SX=26;
     /* produk lama meluncur keluar sambil berputar, produk baru masuk dari sisi lain sambil berputar lalu melambat */
@@ -2095,7 +2136,7 @@ function loop2(now){if(!alive)return;if(lostT){lostChk();requestAnimationFrame(l
   requestAnimationFrame(loop2)}
 requestAnimationFrame(loop2);
 }
-{let started=false;const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!started){started=true;io.disconnect();(window.requestIdleCallback||setTimeout)(initViewer,{timeout:1200})}},{rootMargin:'700px 0px'});io.observe(stage)}
+try{initViewer()}catch(e){window.p3Done&&p3Done(0)}
 
 /* ===================== PENGATUR 3D (?atur) ===================== */
 if(TUNE){
