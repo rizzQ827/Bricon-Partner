@@ -570,6 +570,7 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .kl button svg{width:16px;height:16px;color:var(--red);flex:none}
 .kl button:hover,.kl button.on{background:var(--paper)}
 .kl p{margin:8px 10px;font-size:13px;color:var(--mute)}
+.kq input:disabled{background:var(--paper);color:var(--mute);cursor:not-allowed;opacity:1;-webkit-text-fill-color:var(--mute)}.kq input.bad{border-color:var(--red)}.kb-wrap .kerr{display:block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--red)}.kb-wrap .kerr[hidden]{display:none}#cOut.stale{opacity:.35;filter:grayscale(1);pointer-events:none;transition:opacity .25s}
 .fld select{-webkit-appearance:none;appearance:none;padding-right:46px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2317171A' d='M12 15.6 6.7 10.3l1.4-1.4 3.9 3.9 3.9-3.9 1.4 1.4z'/%3E%3C/svg%3E") right 16px center/20px no-repeat}
 .fld input[type=number]{-moz-appearance:textfield}
 .fld input::-webkit-outer-spin-button,.fld input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
@@ -1087,7 +1088,7 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
       <div class="cf">
         <div class="cs" role="tablist" aria-label="Pilih produk yang dihitung"><span class="cs-ind" aria-hidden="true"></span><button type="button" role="tab" class="on" data-c="bata" aria-selected="true"><svg><use href="#i-bata"/></svg>Bata Ringan</button><button type="button" role="tab" data-c="panel" aria-selected="false"><svg><use href="#i-panel"/></svg>Panel Lantai</button></div>
         <div class="fld kb-wrap"><span>Kirim ke kabupaten / kota</span><div class="kq"><svg><use href="#i-search"/></svg><input id="cKab" type="text" autocomplete="off" placeholder="Ketik, contoh: Sidoarjo" role="combobox" aria-expanded="false" aria-controls="cKabL"></div><div class="kl" id="cKabL" role="listbox" hidden></div></div>
-        <label class="fld"><span>Kecamatan</span><input id="cKec" type="text" autocomplete="off" placeholder="Contoh: Krian"></label>
+        <div class="fld kb-wrap"><span>Kecamatan</span><div class="kq"><svg><use href="#i-pin"/></svg><input id="cKec" type="text" autocomplete="off" placeholder="Pilih kabupaten / kota dulu" disabled aria-controls="cKecL"></div><div class="kl" id="cKecL" role="listbox" hidden></div></div>
         <div class="cg" data-for="bata">
           <div class="fld"><span>Tebal bata</span><div class="opts" id="cTebal"><button type="button" class="opt" data-v="75">7,5 cm</button><button type="button" class="opt on" data-v="100">10 cm</button><button type="button" class="opt" data-v="125">12,5 cm</button></div></div>
           <div class="c2">
@@ -1164,6 +1165,29 @@ var LOCO_TXT='Muat di pabrik BRICON pakai truk sendiri, minimal tetap 1 truk. Ha
 function lokasiTxt(){return F.kirim==='loco'?'Ambil sendiri di pabrik (loco)':'Kec. '+F.kec+', '+F.kab}
 /* 38 kabupaten/kota Jawa Timur */
 var KAB=["Kota Surabaya", "Kab. Sidoarjo", "Kab. Gresik", "Kab. Mojokerto", "Kota Mojokerto", "Kab. Pasuruan", "Kota Pasuruan", "Kab. Malang", "Kota Malang", "Kota Batu", "Kab. Jombang", "Kab. Lamongan", "Kab. Bangkalan", "Kab. Banyuwangi", "Kab. Blitar", "Kota Blitar", "Kab. Bojonegoro", "Kab. Bondowoso", "Kab. Jember", "Kab. Kediri", "Kota Kediri", "Kab. Lumajang", "Kab. Madiun", "Kota Madiun", "Kab. Magetan", "Kab. Nganjuk", "Kab. Ngawi", "Kab. Pacitan", "Kab. Pamekasan", "Kab. Ponorogo", "Kab. Probolinggo", "Kota Probolinggo", "Kab. Sampang", "Kab. Situbondo", "Kab. Sumenep", "Kab. Trenggalek", "Kab. Tuban", "Kab. Tulungagung"];
+/* kecamatan resmi per kabupaten/kota (Kepmendagri 300.2.2-2138/2025, 666 kecamatan Jawa Timur) */
+var KEC={"Kab. Pacitan":"Arjosari|Bandar|Donorojo|Kebonagung|Nawangan|Ngadirojo|Pacitan|Pringkuku|Punung|Sudimoro|Tegalombo|Tulakan","Kab. Ponorogo":"Babadan|Badegan|Balong|Bungkal|Jambon|Jenangan|Jetis|Kauman|Mlarak|Ngebel|Ngrayun|Ponorogo|Pudak|Pulung|Sambit|Sampung|Sawoo|Siman|Slahung|Sooko|Sukorejo","Kab. Trenggalek":"Bendungan|Dongko|Durenan|Gandusari|Kampak|Karangan|Munjungan|Panggul|Pogalan|Pule|Suruh|Trenggalek|Tugu|Watulimo","Kab. Tulungagung":"Bandung|Besuki|Boyolangu|Campurdarat|Gondang|Kalidawir|Karangrejo|Kauman|Kedungwaru|Ngantru|Ngunut|Pagerwojo|Pakel|Pucanglaban|Rejotangan|Sendang|Sumbergempol|Tanggunggunung|Tulungagung","Kab. Blitar":"Bakung|Binangun|Doko|Gandusari|Garum|Kademangan|Kanigoro|Kesamben|Nglegok|Panggungrejo|Ponggok|Sanankulon|Selopuro|Selorejo|Srengat|Sutojayan|Talun|Udanawu|Wates|Wlingi|Wonodadi|Wonotirto","Kab. Kediri":"Badas|Banyakan|Gampengrejo|Grogol|Gurah|Kandangan|Kandat|Kayen Kidul|Kepung|Kras|Kunjang|Mojo|Ngadiluwih|Ngancar|Ngasem|Pagu|Papar|Pare|Plemahan|Plosoklaten|Puncu|Purwoasri|Ringinrejo|Semen|Tarokan|Wates","Kab. Malang":"Ampelgading|Bantur|Bululawang|Dampit|Dau|Donomulyo|Gedangan|Gondanglegi|Jabung|Kalipare|Karangploso|Kasembon|Kepanjen|Kromengan|Lawang|Ngajum|Ngantang|Pagak|Pagelaran|Pakis|Pakisaji|Poncokusumo|Pujon|Singosari|Sumbermanjing Wetan|Sumberpucung|Tajinan|Tirtoyudo|Tumpang|Turen|Wagir|Wajak|Wonosari","Kab. Lumajang":"Candipuro|Gucialit|Jatiroto|Kedungjajang|Klakah|Kunir|Lumajang|Padang|Pasirian|Pasrujambe|Pronojiwo|Randuagung|Ranuyoso|Rowokangkung|Senduro|Sukodono|Sumbersuko|Tekung|Tempeh|Tempursari|Yosowilangun","Kab. Jember":"Ajung|Ambulu|Arjasa|Balung|Bangsalsari|Gumukmas|Jelbuk|Jenggawah|Jombang|Kalisat|Kaliwates|Kencong|Ledokombo|Mayang|Mumbulsari|Pakusari|Panti|Patrang|Puger|Rambipuji|Semboro|Silo|Sukorambi|Sukowono|Sumberbaru|Sumberjambe|Sumbersari|Tanggul|Tempurejo|Umbulsari|Wuluhan","Kab. Banyuwangi":"Bangorejo|Banyuwangi|Blimbingsari|Cluring|Gambiran|Genteng|Giri|Glagah|Glenmore|Kabat|Kalibaru|Kalipuro|Licin|Muncar|Pesanggaran|Purwoharjo|Rogojampi|Sempu|Siliragung|Singojuruh|Songgon|Srono|Tegaldlimo|Tegalsari|Wongsorejo","Kab. Bondowoso":"Binakal|Bondowoso|Botolinggo|Cermee|Curahdami|Grujugan|Jambesari Darus Sholah|Klabang|Maesan|Pakem|Prajekan|Pujer|Sempol|Sukosari|Sumberwringin|Taman Krocok|Tamanan|Tapen|Tegalampel|Tenggarang|Tlogosari|Wonosari|Wringin","Kab. Situbondo":"Arjasa|Asembagus|Banyuglugur|Banyuputih|Besuki|Bungatan|Jangkar|Jatibanteng|Kapongan|Kendit|Mangaran|Mlandingan|Panarukan|Panji|Situbondo|Suboh|Sumbermalang","Kab. Probolinggo":"Bantaran|Banyuanyar|Besuk|Dringu|Gading|Gending|Kotaanyar|Kraksaan|Krejengan|Krucil|Kuripan|Leces|Lumbang|Maron|Paiton|Pajarakan|Pakuniran|Sukapura|Sumber|Sumberasih|Tegalsiwalan|Tiris|Tongas|Wonomerto","Kab. Pasuruan":"Bangil|Beji|Gempol|Gondangwetan|Grati|Kejayan|Kraton|Lekok|Lumbang|Nguling|Pandaan|Pasrepan|Pohjentrek|Prigen|Purwodadi|Purwosari|Puspo|Rejoso|Rembang|Sukorejo|Tosari|Tutur|Winongan|Wonorejo","Kab. Sidoarjo":"Balongbendo|Buduran|Candi|Gedangan|Jabon|Krembung|Krian|Porong|Prambon|Sedati|Sidoarjo|Sukodono|Taman|Tanggulangin|Tarik|Tulangan|Waru|Wonoayu","Kab. Mojokerto":"Bangsal|Dawarblandong|Dlanggu|Gedeg|Gondang|Jatirejo|Jetis|Kemlagi|Kutorejo|Mojoanyar|Mojosari|Ngoro|Pacet|Pungging|Puri|Sooko|Trawas|Trowulan","Kab. Jombang":"Bandarkedungmulyo|Bareng|Diwek|Gudo|Jogoroto|Jombang|Kabuh|Kesamben|Kudu|Megaluh|Mojoagung|Mojowarno|Ngoro|Ngusikan|Perak|Peterongan|Plandaan|Ploso|Sumobito|Tembelang|Wonosalam","Kab. Nganjuk":"Bagor|Baron|Berbek|Gondang|Jatikalen|Kertosono|Lengkong|Loceret|Nganjuk|Ngetos|Ngluyu|Ngronggot|Pace|Patianrowo|Prambon|Rejoso|Sawahan|Sukomoro|Tanjunganom|Wilangan","Kab. Madiun":"Balerejo|Dagangan|Dolopo|Geger|Gemarang|Jiwan|Kare|Kebonsari|Madiun|Mejayan|Pilangkenceng|Saradan|Sawahan|Wonoasri|Wungu","Kab. Magetan":"Barat|Bendo|Karangrejo|Karas|Kartoharjo|Kawedanan|Lembeyan|Magetan|Maospati|Ngariboyo|Nguntoronadi|Panekan|Parang|Plaosan|Poncol|Sidorejo|Sukomoro|Takeran","Kab. Ngawi":"Bringin|Geneng|Gerih|Jogorogo|Karanganyar|Karangjati|Kasreman|Kedunggalar|Kendal|Kwadungan|Mantingan|Ngawi|Ngrambe|Padas|Pangkur|Paron|Pitu|Sine|Widodaren","Kab. Bojonegoro":"Balen|Baureno|Bojonegoro|Bubulan|Dander|Gayam|Gondang|Kalitidu|Kanor|Kapas|Kasiman|Kedewan|Kedungadem|Kepohbaru|Malo|Margomulyo|Ngambon|Ngasem|Ngraho|Padangan|Purwosari|Sekar|Sugihwaras|Sukosewu|Sumberrejo|Tambakrejo|Temayang|Trucuk","Kab. Tuban":"Bancar|Bangilan|Grabagan|Jatirogo|Jenu|Kenduruan|Kerek|Merakurak|Montong|Palang|Parengan|Plumpang|Rengel|Semanding|Senori|Singgahan|Soko|Tambakboyo|Tuban|Widang","Kab. Lamongan":"Babat|Bluluk|Brondong|Deket|Glagah|Kalitengah|Karangbinangun|Karanggeneng|Kedungpring|Kembangbahu|Lamongan|Laren|Maduran|Mantup|Modo|Ngimbang|Paciran|Pucuk|Sambeng|Sarirejo|Sekaran|Solokuro|Sugio|Sukodadi|Sukorame|Tikung|Turi","Kab. Gresik":"Balongpanggang|Benjeng|Bungah|Cerme|Driyorejo|Duduksampeyan|Dukun|Gresik|Kebomas|Kedamean|Manyar|Menganti|Panceng|Sangkapura|Sidayu|Tambak|Ujungpangkah|Wringinanom","Kab. Bangkalan":"Arosbaya|Bangkalan|Blega|Burneh|Galis|Geger|Kamal|Klampis|Kokop|Konang|Kwanyar|Labang|Modung|Sepulu|Socah|Tanah Merah|Tanjung Bumi|Tragah","Kab. Sampang":"Banyuates|Camplong|Jrengik|Karangpenang|Kedungdung|Ketapang|Omben|Pangarengan|Robatal|Sampang|Sokobanah|Sreseh|Tambelangan|Torjun","Kab. Pamekasan":"Batumarmar|Galis|Kadur|Larangan|Pademawu|Pakong|Palengaan|Pamekasan|Pasean|Pegantenan|Proppo|Tlanakan|Waru","Kab. Sumenep":"Ambunten|Arjasa|Batang Batang|Batuan|Batuputih|Bluto|Dasuk|Dungkek|Ganding|Gapura|Gayam|Giliginting|Guluk-Guluk|Kalianget|Kangayan|Kota Sumenep|Lenteng|Manding|Masalembu|Nonggunong|Pasongsongan|Pragaan|Ra'as|Rubaru|Sapeken|Saronggi|Talango","Kota Kediri":"Kota|Mojoroto|Pesantren","Kota Blitar":"Kepanjenkidul|Sananwetan|Sukorejo","Kota Malang":"Blimbing|Kedungkandang|Klojen|Lowokwaru|Sukun","Kota Probolinggo":"Kademangan|Kanigaran|Kedopok|Mayangan|Wonoasih","Kota Pasuruan":"Bugul Kidul|Gadingrejo|Panggungrejo|Purworejo","Kota Mojokerto":"Kranggan|Magersari|Prajuritkulon","Kota Madiun":"Kartoharjo|Manguharjo|Taman","Kota Surabaya":"Asem Rowo|Benowo|Bubutan|Bulak|Dukuh Pakis|Gayungan|Genteng|Gubeng|Gunung Anyar|Jambangan|Karang Pilang|Kenjeran|Krembangan|Lakarsantri|Mulyorejo|Pabean Cantian|Pakal|Rungkut|Sambikerep|Sawahan|Semampir|Simokerto|Sukolilo|Sukomanunggal|Tambaksari|Tandes|Tegalsari|Tenggilis Mejoyo|Wiyung|Wonocolo|Wonokromo","Kota Batu":"Batu|Bumiaji|Junrejo"};
+function kecOf(k){var s=KEC[k];return s?s.split('|'):[]}
+function nz(x){return String(x||'').toLowerCase().replace(/^\s*(kab\.?|kabupaten|kota|kec\.?|kecamatan)\s+/,'').replace(/[^a-z0-9]/g,'')}
+function findIn(L,v){var q=nz(v);if(!q)return '';var ex=L.filter(function(k){return nz(k)===q});return ex.length===1?ex[0]:''}
+function shortK(k){return String(k||'').replace(/^(Kab\.|Kota)\s*/,'')}
+/* combobox: hanya terima isian yang dipilih dari daftar */
+function pickBox(o){var inp=o.inp,kl=o.kl,er=document.createElement('small');er.className='kerr';er.hidden=true;er.textContent='Pilih dari daftar ya.';kl.parentNode.insertBefore(er,kl);
+  inp.setAttribute('role','combobox');inp.setAttribute('aria-expanded','false');inp.setAttribute('autocomplete','off');
+  function bad(on){inp.classList.toggle('bad',on);er.hidden=!on}
+  function hide(){kl.hidden=true;inp.setAttribute('aria-expanded','false')}
+  function show(){var L=o.src(),cur=o.get(),raw=inp.value===cur?'':inp.value.toLowerCase().replace(/\s+/g,' ').trim(),q=nz(raw),a=[],b=[],c=[];
+    L.forEach(function(k){var i=q?nz(k).indexOf(q):0;if(i<0)return;(raw&&k.toLowerCase().indexOf(raw)>-1?a:i===0?b:c).push(k)});var m=a.concat(b,c);
+    kl.innerHTML=m.length?m.map(function(k){return '<button type="button" role="option" data-v="'+k+'"'+(cur===k?' class="on" aria-selected="true"':'')+'><svg><use href="#i-pin"/></svg>'+k+'</button>'}).join(''):'<p>'+o.none(inp.value)+'</p>';
+    kl.hidden=false;inp.setAttribute('aria-expanded','true');bad(false);
+    kl.querySelectorAll('button').forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault()});b.onclick=function(){pick(b.dataset.v)}});
+    var on=kl.querySelector('.on');kl.scrollTop=on?Math.max(0,on.offsetTop-kl.clientHeight/2+22):0}
+  function pick(v){inp.value=v;bad(false);hide();o.set(v)}
+  inp.addEventListener('focus',show);
+  inp.addEventListener('input',function(){var v=findIn(o.src(),inp.value);if(o.get()!==v)o.set(v,1);show()});
+  inp.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===inp)return;hide();if(!o.get()&&inp.value.trim()){var q=nz(inp.value),m=o.src().filter(function(k){return nz(k).indexOf(q)>-1});if(m.length===1)pick(m[0]);else bad(true)}},150)});
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=kl.hidden?null:kl.querySelector('button');if(f){e.preventDefault();f.click()}}else if(e.key==='Escape')hide()});
+  return {show:show,hide:hide,pick:pick,bad:bad}}
 function chips(list,key,cls){return '<div class="ch '+(cls||'')+'">'+list.map(function(o){var v=o[0];return '<button type="button" data-k="'+key+'" data-v="'+v+'" class="'+(F[key]===v?'on':'')+'">'+(o[2]?'<svg><use href="'+o[2]+'"/></svg>':'')+'<span>'+o[1]+(o[3]?'<small>'+o[3]+'</small>':'')+'</span></button>'}).join('')+'</div>'}
 var STEPS=[
  function(){return '<h3 id="fmQ" class="d">Mau pesan apa?</h3><p class="hint">Isi 4 langkah singkat. Admin langsung balas dengan harga sampai lokasi, tanpa tanya ulang.</p>'+
@@ -1175,7 +1199,7 @@ var STEPS=[
    (lc?'<p class="tip">'+LOCO_TXT+'</p><button class="btn btn-ink go" type="button" data-next>Lanjut</button>':
    '<p class="hint">Harga kami sudah termasuk ongkir, jadi kecamatan menentukan harganya.</p>'+
    '<div class="fld kb-wrap"><span>Kabupaten / kota</span><div class="kq"><svg><use href="#i-search"/></svg><input id="fKab" type="text" autocomplete="off" placeholder="Ketik, contoh: Sidoarjo" value="'+(F.kab||'')+'" role="combobox" aria-expanded="false" aria-controls="fKabL"></div><div class="kl" id="fKabL" role="listbox" hidden></div></div>'+
-   '<label class="fld"><span>Kecamatan</span><input id="fKec" type="text" autocomplete="off" placeholder="Contoh: Krian" value="'+(F.kec||'')+'"></label>'+
+   '<div class="fld kb-wrap"><span>Kecamatan</span><div class="kq"><svg><use href="#i-pin"/></svg><input id="fKec" type="text" autocomplete="off" placeholder="'+(F.kab?'Cari kecamatan di '+shortK(F.kab):'Pilih kabupaten / kota dulu')+'" value="'+(F.kab&&F.kec?F.kec:'')+'"'+(F.kab?'':' disabled')+' aria-controls="fKecL"></div><div class="kl" id="fKecL" role="listbox" hidden></div></div>'+
    '<button class="btn btn-ink go" type="button" data-next '+(F.kab&&F.kec?'':'disabled')+'>Lanjut</button>')},
  function(){var h='<h3 id="fmQ" class="d">Butuh berapa?</h3><p class="hint">Perkiraan saja, admin bantu hitung pasnya.</p>';
    if(F.prod!=='Panel Lantai'){var pc=PCS[F.tebal]||960,f=function(n){return n.toLocaleString('id-ID')};
@@ -1201,18 +1225,17 @@ function drawStep(){
     if(step===0&&F.prod==='Panel Lantai'&&b.dataset.k==='prod'){var g=$('#fmBody [data-next]');g&&g.classList.add('cd');drawStep.t=setTimeout(function(){if(step===0&&F.prod==='Panel Lantai'&&$('#fm').classList.contains('on')){step++;drawStep()}},1200)}
     else if(step===0&&b.dataset.k==='tebal'){step++;drawStep()}}});
   var bind=function(id,k){var el=$(id);if(el)el.addEventListener('input',function(){F[k]=el.value;var go=$('#fmBody [data-next]');if(go){var s=STEPS[step]();go.disabled=s.indexOf('data-next disabled')>-1}})};
-  bind('#fKec','kec');bind('#fLuasD','luasD');bind('#fLuasP','luasP');bind('#fNama','nama');
-  var kab=$('#fKab'),kl=$('#fKabL');if(kab){
-    var norm=function(x){return x.toLowerCase().replace(/^(kab\.?|kabupaten|kota)\s*/,'').trim()};
+  bind('#fLuasD','luasD');bind('#fLuasP','luasP');bind('#fNama','nama');
+  var kab=$('#fKab'),kec=$('#fKec');if(kab&&kec){
+    if(F.kab&&!KEC[F.kab]){F.kab='';F.kec='';kab.value=''}
     var upd=function(){var go=$('#fmBody [data-next]');if(go)go.disabled=!(F.kab&&F.kec)};
-    var show=function(){var q=norm(kab.value),m=KAB.filter(function(k){return !q||norm(k).indexOf(q)>-1||k.toLowerCase().indexOf(kab.value.toLowerCase().trim())>-1});
-      kl.innerHTML=m.length?m.map(function(k){return '<button type="button" role="option" data-v="'+k+'"'+(F.kab===k?' class="on"':'')+'><svg><use href="#i-pin"/></svg>'+k+'</button>'}).join(''):'<p>Tidak ketemu. Tulis saja nama daerahmu, admin tetap bantu.</p>';
-      kl.hidden=false;kab.setAttribute('aria-expanded','true');
-      $$('#fKabL button').forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault()});b.onclick=function(){F.kab=b.dataset.v;kab.value=F.kab;kl.hidden=true;kab.setAttribute('aria-expanded','false');upd();var kc=$('#fKec');if(kc&&!kc.value)kc.focus()}})};
-    kab.addEventListener('focus',show);
-    kab.addEventListener('input',function(){var v=kab.value.trim(),ex=KAB.filter(function(k){return norm(k)===norm(v)});F.kab=ex.length===1?ex[0]:(v.length>2?v:'');show();upd()});
-    kab.addEventListener('blur',function(){setTimeout(function(){kl.hidden=true;kab.setAttribute('aria-expanded','false')},120)});
-    kab.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=$('#fKabL button');if(f){e.preventDefault();f.click()}}});}
+    var kp=function(){kec.disabled=!F.kab;kec.placeholder=F.kab?'Cari kecamatan di '+shortK(F.kab):'Pilih kabupaten / kota dulu'};
+    pickBox({inp:kab,kl:$('#fKabL'),src:function(){return KAB},get:function(){return F.kab||''},
+      set:function(v,typing){F.kab=v;if(F.kec&&kecOf(v).indexOf(F.kec)<0){F.kec='';kec.value=''}kp();upd();if(v&&!typing&&!F.kec)setTimeout(function(){kec.focus()},40)},
+      none:function(){return 'Tidak ada di daftar. Area kirim kami seluruh Jawa Timur, cek lagi ejaannya.'}});
+    pickBox({inp:kec,kl:$('#fKecL'),src:function(){return kecOf(F.kab)},get:function(){return F.kec||''},set:function(v){F.kec=v;upd()},
+      none:function(){return 'Tidak ada kecamatan itu di '+shortK(F.kab)+'. Cek lagi ejaannya.'}});
+    kp();upd()}
   var nx=$('#fmBody [data-next]');if(nx)nx.onclick=function(){step++;drawStep()};
   var sd=$('#fSend');if(sd)sd.onclick=send;
 }
@@ -1243,23 +1266,22 @@ var PANEL_M2=null,TRUK=11.52;
   /* lokasi: sama seperti form WA (cari kabupaten/kota + kecamatan) */
   function normK(x){return String(x||'').toLowerCase().replace(/^(kab\.?|kabupaten|kota)\s*/,'').trim()}
   function cityOf(k){var n=normK(k);return CITIES.filter(function(c){return c[0].toLowerCase()===n})[0]}
-  function lokTxt(){return 'Kec. '+KC.value.trim()+', '+C.kab}
-  function hideK(){KL.hidden=true;KB.setAttribute('aria-expanded','false')}
-  function showK(){var q=normK(KB.value),m=KAB.filter(function(k){return !q||normK(k).indexOf(q)>-1||k.toLowerCase().indexOf(KB.value.toLowerCase().trim())>-1});
-    KL.innerHTML=m.length?m.map(function(k){return '<button type="button" role="option" data-v="'+k+'"'+(C.kab===k?' class="on"':'')+'><svg><use href="#i-pin"/></svg>'+k+'</button>'}).join(''):'<p>Tidak ketemu. Tulis saja nama daerahmu, admin tetap bantu.</p>';
-    KL.hidden=false;KB.setAttribute('aria-expanded','true');
-    KL.querySelectorAll('button').forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault()});b.onclick=function(){C.kab=b.dataset.v;KB.value=C.kab;hideK();live();if(!KC.value)KC.focus()}})}
-  function setKab(v){var ex=KAB.filter(function(k){return normK(k)===normK(v)});C.kab=ex.length?ex[0]:(v.trim().length>2?v.trim():'');KB.value=C.kab}
-  C.kab='';KB.addEventListener('focus',showK);KB.addEventListener('blur',function(){setTimeout(hideK,120)});
-  KB.addEventListener('input',function(){var v=KB.value.trim(),ex=KAB.filter(function(k){return normK(k)===normK(v)});C.kab=ex.length===1?ex[0]:(v.length>2?v:'');showK();live()});
-  KB.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=KL.querySelector('button');if(f){e.preventDefault();f.click()}}});
-  KC.addEventListener('input',live);
+  function lokTxt(){return 'Kec. '+C.kec+', '+C.kab}
+  function kp(){KC.disabled=!C.kab;KC.placeholder=C.kab?'Cari kecamatan di '+shortK(C.kab):'Pilih kabupaten / kota dulu'}
+  function setKab(v){var q=nz(v),ex=KAB.filter(function(k){return nz(k)===q});C.kab=ex[0]||'';KB.value=C.kab;if(C.kec&&kecOf(C.kab).indexOf(C.kec)<0){C.kec='';KC.value=''}kp()}
+  C.kab='';C.kec='';KB.value='';KC.value='';
+  pickBox({inp:KB,kl:KL,src:function(){return KAB},get:function(){return C.kab},
+    set:function(v,typing){C.kab=v;if(C.kec&&kecOf(v).indexOf(C.kec)<0){C.kec='';KC.value=''}kp();live();if(v&&!typing&&!C.kec)setTimeout(function(){KC.focus()},40)},
+    none:function(){return 'Tidak ada di daftar. Area kirim kami seluruh Jawa Timur, cek lagi ejaannya.'}});
+  pickBox({inp:KC,kl:$('#cKecL'),src:function(){return kecOf(C.kab)},get:function(){return C.kec},set:function(v){C.kec=v;live()},
+    none:function(){return 'Tidak ada kecamatan itu di '+shortK(C.kab)+'. Cek lagi ejaannya.'}});
+  kp();
   function num(id){var v=parseFloat(String($(id).value||'').replace(/\s/g,'').replace(',','.'));return isFinite(v)&&v>0?v:0}
   function n(x,d){return Number(x).toLocaleString('id-ID',{maximumFractionDigits:d===undefined?1:d})}
   function rpx(x){return 'Rp '+Math.round(x).toLocaleString('id-ID')}
   function csInd(){var o=$('.cs button.on'),i=$('.cs-ind');if(!o||!i)return;i.style.width=o.offsetWidth+'px';i.style.transform='translateX('+o.offsetLeft+'px)'}
   csInd();addEventListener('resize',csInd);document.fonts&&document.fonts.ready.then(csInd);
-  function compute(){if(!C.kab||!KC.value.trim())return{err:'Isi kabupaten/kota dan kecamatan tujuan kirim dulu ya.'};var k=C.kab,cc=cityOf(k),pr=cc?cc[1]:null;
+  function compute(){if(!C.kab||!C.kec)return{err:'Pilih kabupaten/kota dan kecamatan tujuan kirim dari daftar dulu ya.'};var k=C.kab,cc=cityOf(k),pr=cc?cc[1]:null;
     if(C.prod==='bata'){var P_=num('#cP'),T_=num('#cT');if(!P_||!T_)return{err:'Isi panjang dan tinggi dinding dulu ya.'};
       if(P_>2000||T_>30)return{err:'Ukurannya kebesaran. Cek lagi, satuannya meter.'};
       var luas=P_*T_-C.pintu*1.6-C.jendela*1.0;if(luas<1)return{err:'Luas dinding jadi terlalu kecil. Cek lagi jumlah pintu dan jendelanya.'};
@@ -1287,12 +1309,12 @@ var PANEL_M2=null,TRUK=11.52;
         row('Ongkir',r.free?'pesanan di atas 45 m²':'gratis mulai 45 m² / 6 m³',r.free?'Gratis':'Dihitung admin',r.free?'ok':'')+'</div>'+
         (r.bt>6?'<p class="cnote">Bentangnya lebih dari 6 m, jadi perlu balok tengah. Admin bantu atur saat survey.</p>':(r.bt<2?'<p class="cnote">Panjang panel paling pendek 2 m. Admin bantu sesuaikan saat survey.</p>':''))+
         '<div class="ctags">'+tag('#i-tool','Termasuk jasa pasang')+tag('#i-check','Survey gratis')+tag('#i-tag','Belum termasuk PPN')+'</div>'}
-    out.innerHTML=h;out.hidden=false;$('#cEmpty').hidden=true;wa.disabled=false;
+    out.innerHTML=h;out.hidden=false;out.classList.remove('stale');$('#cEmpty').hidden=true;wa.disabled=false;
     $('#cWaN').innerHTML=r.total?'<span class="ast">*</span>Perkiraan pakai harga '+(r.prod==='bata'?'tebal 10 cm':'rata-rata')+'. Admin kirim harga pasti sesuai kecamatanmu.':'Admin balas dengan harga pasti sesuai lokasimu.';
     if(anim){out.classList.remove('sw');void out.offsetWidth;out.classList.add('sw')}}
   function reset(){C.done=false;C.res=null;out.hidden=true;out.innerHTML='';$('#cEmpty').hidden=false;wa.disabled=true;$('#cWaN').textContent='Tombol ini aktif setelah hasil hitungan keluar.';$('#cGo span').textContent='Hitung perkiraan';$('#cErr').hidden=true}
   function err(m){var e=$('#cErr');e.textContent=m;e.hidden=false;var g=$('#cGo');g.classList.remove('shk');void g.offsetWidth;g.classList.add('shk')}
-  function live(){if(!C.done)return;var r=compute();if(r.err){wa.disabled=true;$('#cWaN').textContent='Lengkapi ukurannya dulu, hasilnya ikut berubah.';return}$('#cErr').hidden=true;C.res=r;render(r,false)}
+  function live(){if(!C.done)return;var r=compute();if(r.err){wa.disabled=true;C.res=null;out.classList.add('stale');$('#cWaN').textContent=r.err;return}out.classList.remove('stale');$('#cErr').hidden=true;C.res=r;render(r,false)}
   $('#cGo').onclick=function(){var r=compute();if(r.err){err(r.err);return}$('#cErr').hidden=true;var first=!C.done;C.done=true;C.res=r;render(r,true);$('#cGo span').textContent='Hitung ulang';
     try{if(typeof gtag==='function')gtag('event','kalkulator_hitung',{produk:r.prod,kota:r.kota||'lain',kota_halaman:window.BRICON_KOTA||'Beranda'})}catch(e){}
     if(first&&innerWidth<=900){var res=$('#cRes'),y=res.getBoundingClientRect().top;if(y>innerHeight*.6||y<0)window.scrollTo({top:y+scrollY-90,behavior:'smooth'})}};
@@ -1305,7 +1327,7 @@ var PANEL_M2=null,TRUK=11.52;
     if(r.prod==='bata'){L.push('• Produk: Bata ringan '+r.tebal,'• Kirim ke: '+lokTxt(),'• Dinding: '+n(r.P)+' m x '+n(r.T)+' m'+(C.pintu?', '+C.pintu+' pintu':'')+(C.jendela?', '+C.jendela+' jendela':'')+' = ±'+n(r.luas)+' m²','• Kebutuhan: ±'+n(r.pcs,0)+' pcs ('+n(r.vol)+' m³)','• Pesan: '+r.truk+' truk ('+n(r.ord,2)+' m³, ±'+n(r.pcsT,0)+' pcs)');if(r.total)L.push('• Perkiraan harga: ± '+rpx(r.total));L.push('','Mohon info harga pastinya ya.')}
     else{L.push('• Produk: Panel lantai','• Lokasi: '+lokTxt(),'• Ukuran lantai: '+n(r.a)+' m x '+n(r.b)+' m = ±'+n(r.luas)+' m²','• Perkiraan: ±'+r.lembar+' panel, panjang ±'+n(Math.max(2,r.bt))+' m ('+n(r.vol,2)+' m³)');if(r.total)L.push('• Perkiraan harga: ± '+rpx(r.total));L.push('','Mohon info harga terpasangnya ya.')}
     return L.join('\n')}
-  wa.onclick=function(){if(!C.done||!C.res||wa.disabled)return;var r=C.res;
+  wa.onclick=function(){if(!C.done||!C.res||wa.disabled||!C.kab||!C.kec)return;var r=C.res;
     try{if(typeof trackWhatsAppConversion==='function')trackWhatsAppConversion('kalkulator');if(typeof gtag==='function')gtag('event','wa_kalkulator_kirim',{produk:r.prod,kota:r.kota||'lain',nilai_perkiraan:r.total||0})}catch(e){}
     openWA(msg(r))};
   window.CALC={ind:csInd,set:function(o){o=o||{};if(o.prod&&o.prod!==C.prod){var b=document.querySelector('.cs [data-c="'+o.prod+'"]');b&&b.click()}
