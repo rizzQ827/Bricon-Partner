@@ -67,6 +67,26 @@
 
 <!-- Canonical -->
 <link rel="canonical" href="https://bricon-partner.com/kota/mojokerto">
+<script type="application/ld+json" id="ld-crumb">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Bricon Partner",
+   "item": "https://bricon-partner.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Bata Ringan Mojokerto",
+   "item": "https://bricon-partner.com/kota/mojokerto"
+  }
+ ]
+}
+</script>
 
 
 <title>Bata Ringan Mojokerto — Jual Bata Ringan &amp; Panel Lantai | Bricon Partner</title>
@@ -98,10 +118,7 @@
     "longitude": 112.5843633
   },
   "hasMap": "https://maps.app.goo.gl/73j47gAytFDi74RR7",
-  "areaServed": {
-    "@type": "City",
-    "name": "Mojokerto"
-  },
+  "areaServed": [{"@type": "AdministrativeArea", "name": "Kota Mojokerto"}, {"@type": "AdministrativeArea", "name": "Kab. Mojokerto"}],
   "makesOffer": [
     {
       "@type": "Offer",
@@ -141,50 +158,58 @@
 <!-- Schema.org: FAQPage -->
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Berapa harga bata ringan di Mojokerto?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Harga bata ringan BRICON di Mojokerto adalah harga sampai lokasi, jadi ongkos kirim dari pabrik sudah dihitung di dalamnya. Harganya bisa berubah tiap minggu mengikuti harga pabrik. Untuk harga pasti, kirim kecamatan dan tebal bata yang dibutuhkan lewat WhatsApp 0851-8402-8183."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Apakah Bricon Partner kirim ke seluruh Mojokerto?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ya. Bata ringan dan panel lantai BRICON dikirim pakai truk langsung dari pabrik ke seluruh Mojokerto. Minimal order 1 truk (11,52 m³) dan kelipatannya, dan setiap truk dapat gratis 8 sak Maju Mortar."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Butuh berapa sak mortar untuk pasang bata ringan?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Patokannya 1 sak mortar (40 kg) untuk 1 m³ bata ringan. Jadi 1 truk (11,52 m³) butuh sekitar 11–12 sak. Sebagai gambaran, 1 m³ bata tebal 10 cm cukup untuk sekitar 10 m² dinding. Setiap pembelian 1 truk sudah dapat gratis 8 sak Maju Mortar."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Berapa minimal order? Bisa beli 2–3 kubik saja?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Minimal order 1 truk, yaitu 11,52 m³ (sekitar 960 pcs untuk tebal 10 cm), dan kelipatannya. Setiap 1 truk dapat gratis 8 sak Maju Mortar. Bata dikirim langsung dari pabrik memakai truk, jadi untuk kebutuhan di bawah 1 truk ongkirnya tidak sebanding; untuk jumlah kecil lebih hemat beli di toko bangunan terdekat."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Berapa isi bata ringan per kubik (m³)?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Bata ringan BRICON berukuran 600 x 200 mm. Isi per kubiknya: tebal 7,5 cm sekitar 111 pcs, tebal 10 cm sekitar 83 pcs, dan tebal 12,5 cm sekitar 67 pcs. Untuk dinding, 1 m² butuh sekitar 8,3 pcs bata (belum termasuk cadangan potong)."
-      }
-    }
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Berapa harga bata ringan di Mojokerto?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Harga bata ringan BRICON di Mojokerto adalah harga sampai lokasi, jadi ongkos kirim dari pabrik sudah dihitung di dalamnya. Harganya bisa berubah tiap minggu mengikuti harga pabrik. Untuk harga pasti, kirim kecamatan dan tebal bata yang dibutuhkan lewat WhatsApp 0851-8402-8183."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah Bricon Partner kirim ke seluruh Mojokerto?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Bata ringan dan panel lantai BRICON dikirim pakai truk langsung dari pabrik ke seluruh Mojokerto. Minimal order 1 truk (11,52 m³) dan kelipatannya, dan setiap truk dapat gratis 8 sak Maju Mortar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bisa ambil bata ringan sendiri ke pabrik BRICON di Mojokerto?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bisa. Ambil sendiri (loco) di pabrik BRICON, Landep, Banjartanggul, Kecamatan Pungging, Mojokerto, memakai truk sendiri. Minimal 1 truk (11,52 m³) dan tanpa ongkos kirim. Jadwal muat diatur admin lewat WhatsApp setelah pesanan dikonfirmasi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Butuh berapa sak mortar untuk pasang bata ringan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Patokannya 1 sak mortar (40 kg) untuk 1 m³ bata ringan. Jadi 1 truk (11,52 m³) butuh sekitar 11–12 sak. Sebagai gambaran, 1 m³ bata tebal 10 cm cukup untuk sekitar 10 m² dinding. Setiap pembelian 1 truk sudah dapat gratis 8 sak Maju Mortar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Berapa minimal order? Bisa beli 2–3 kubik saja?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Minimal order 1 truk, yaitu 11,52 m³ (sekitar 960 pcs untuk tebal 10 cm), dan kelipatannya. Setiap 1 truk dapat gratis 8 sak Maju Mortar. Bata dikirim langsung dari pabrik memakai truk, jadi untuk kebutuhan di bawah 1 truk ongkirnya tidak sebanding; untuk jumlah kecil lebih hemat beli di toko bangunan terdekat."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Berapa isi bata ringan per kubik (m³)?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bata ringan BRICON berukuran 600 x 200 mm. Isi per kubiknya: tebal 7,5 cm sekitar 111 pcs, tebal 10 cm sekitar 83 pcs, dan tebal 12,5 cm sekitar 67 pcs. Untuk dinding, 1 m² butuh sekitar 8,3 pcs bata (belum termasuk cadangan potong)."
+   }
+  }
+ ]
 }
 </script>
 
@@ -286,7 +311,7 @@ button{font-family:inherit}
 .hero-grid{display:grid;align-items:center;position:relative}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;font-size:12.5px;font-weight:600}
 .eyebrow b{display:inline-flex;align-items:center;gap:5px;background:var(--yellow);color:var(--ink);border-radius:999px;padding:3px 9px 3px 6px;font-size:11px;font-weight:800}
-.eyebrow b svg{width:14px;height:14px}
+.eyebrow b svg{width:14px;height:14px}h1.eyebrow{margin:0;line-height:normal}
 .h1{font-size:clamp(40px,6.2vw,90px);margin:24px 0 0}
 .lead{margin:24px 0 0;font-size:19px;line-height:1.6;max-width:40ch}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
@@ -543,7 +568,7 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 /* ============ FAQ ============ */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
 .faq-side .btn{margin-top:28px}
-.qas{display:flex;flex-direction:column;gap:10px}
+.qas{display:flex;flex-direction:column;gap:10px}/* section wilayah (konten lokal per kota) */.wly-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}.wly-card{background:var(--card);border-radius:26px;padding:28px 26px;border:1px solid var(--line)}.wly-card i{display:inline-flex;width:44px;height:44px;border-radius:14px;background:var(--ink);color:var(--yellow);align-items:center;justify-content:center}.wly-card i svg{width:22px;height:22px}.wly-card h3{font-size:19px;margin:18px 0 8px;letter-spacing:-.01em}.wly-card p{margin:0;font-size:15px;line-height:1.65;color:var(--mute)}.wly-kec{margin-top:16px;background:var(--sand);border-radius:26px;padding:28px 26px}.wly-kec h3{font-size:17px;margin:0;letter-spacing:-.01em}.wly-chips{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.wly-chips li{background:var(--card);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:500}.wly-note{margin:16px 0 0;font-size:14.5px;line-height:1.6;color:var(--mute)}.wly-more{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14.5px}.wly-more small{font-weight:700;font-size:14.5px}.wly-more a{color:var(--ink);text-underline-offset:3px}@media (max-width:900px){.wly-grid{grid-template-columns:1fr;gap:12px;margin-top:32px}.wly-card,.wly-kec{padding:22px 20px;border-radius:22px}}
 .qa{border-radius:22px;background:#fff;padding:0 24px}
 .q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:16px 0;background:none;border:0;cursor:pointer;text-align:left;font:700 17px "Poppins","Poppins Fallback",sans-serif;color:var(--ink)}
 .q i{width:34px;height:34px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;flex:none;transition:transform .6s var(--spring),background .25s,color .25s}
@@ -1277,8 +1302,8 @@ body{-webkit-touch-callout:none}
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow"><b><svg><use href="#i-seal"/></svg>Partner Resmi</b>Kirim ke Mojokerto</span>
-        <h1 class="h1 d">Di tangan <u>ringan,</u><br>di bangunan <u>kuat.</u></h1>
+        <h1 class="eyebrow"><b><svg><use href="#i-seal"/></svg>Partner Resmi</b> Bata Ringan Mojokerto</h1>
+        <p class="h1 d">Di tangan <u>ringan,</u><br>di bangunan <u>kuat.</u></p>
         <p class="lead">Bata ringan &amp; panel lantai BRICON, langsung dari pabrik.<span class="d-only"> Kami kirim pakai truk langsung ke proyekmu di Mojokerto.</span></p>
         <div class="cta-row">
           <button class="btn btn-red" type="button" data-form="hero"><svg><use href="#i-wa"/></svg>Pesan lewat WhatsApp</button>
@@ -1415,6 +1440,16 @@ body{-webkit-touch-callout:none}
 </section>
 
 <!-- FAQ -->
+<section class="sec" id="wilayah">
+  <div class="wrap">
+    <h2 class="h2 d">Kirim bata ringan<br>ke Mojokerto.</h2>
+    <p class="sub">Pabrik BRICON ada di Landep, Banjartanggul, Kecamatan Pungging, Kabupaten Mojokerto. Karena dekat pabrik, Mojokerto paling cepat dijangkau, baik Kota Mojokerto maupun ke-18 kecamatan di kabupatennya.</p>
+    <div class="wly-grid"><article class="wly-card"><i aria-hidden="true"><svg><use href="#i-factory"/></svg></i><h3 class="d">Bisa ambil sendiri</h3><p>Selain dikirim, kamu bisa ambil sendiri (loco) di pabrik memakai truk sendiri, minimal 1 truk (11,52 m³) dan tanpa ongkos kirim. Jadwal muat diatur admin setelah pesanan dikonfirmasi.</p></article><article class="wly-card"><i aria-hidden="true"><svg><use href="#i-map"/></svg></i><h3 class="d">Daerah pegunungan</h3><p>Untuk Pacet dan Trawas, jalannya menanjak dan berkelok. Kirim titik lokasi dulu supaya admin memastikan truk bisa naik sampai titik bongkar.</p></article><article class="wly-card"><i aria-hidden="true"><svg><use href="#i-home"/></svg></i><h3 class="d">Cocok untuk</h3><p>Rumah di Mojosari, Sooko, dan Trowulan, villa di Pacet dan Trawas, sampai gudang di sekitar Ngoro. Panel lantai BRICON juga sudah dipakai pembeli di Pungging.</p></article></div>
+    <div class="wly-kec"><h3 class="d">21 kecamatan di Mojokerto yang kami layani</h3><ul class="wly-chips"><li>Kranggan</li><li>Magersari</li><li>Prajuritkulon</li><li>Bangsal</li><li>Dawarblandong</li><li>Dlanggu</li><li>Gedeg</li><li>Gondang</li><li>Jatirejo</li><li>Jetis</li><li>Kemlagi</li><li>Kutorejo</li><li>Mojoanyar</li><li>Mojosari</li><li>Ngoro</li><li>Pacet</li><li>Pungging</li><li>Puri</li><li>Sooko</li><li>Trawas</li><li>Trowulan</li></ul><p class="wly-note">Di Google Maps, lokasi muat tercatat sebagai &quot;BRICON Bata Ringan Mojokerto&quot;.</p></div>
+    <div class="wly-more"><small>Hitung dulu:</small><a href="/kalkulator">Kalkulator kebutuhan BRICON</a><small>Kota lain:</small><a href="/kota/surabaya">Bata ringan Surabaya</a><a href="/kota/sidoarjo">Bata ringan Sidoarjo</a><a href="/kota/gresik">Bata ringan Gresik</a><a href="/kota/pasuruan">Bata ringan Pasuruan</a><a href="/kota/jombang">Bata ringan Jombang</a><a href="/kota/tulungagung">Bata ringan Tulungagung</a></div>
+  </div>
+</section>
+
 <section class="sec" id="faq">
   <div class="wrap faq">
     <div class="faq-side">
@@ -1422,7 +1457,7 @@ body{-webkit-touch-callout:none}
       <p class="sub">Pertanyaanmu nggak ada di sini? Chat saja, admin biasanya cepat balas.</p>
       <button class="btn btn-red" type="button" data-form="faq"><svg><use href="#i-wa"/></svg>Tanya langsung via WhatsApp</button><svg class="wm wm-in" aria-hidden="true"><use href="#i-help"/></svg>
     </div>
-    <div class="qas" id="qas"></div>
+    <div class="qas" id="qas"><div class="qa open"><button class="q faq-trigger" type="button" aria-expanded="true"><span class="faq-q">Berapa harga bata ringan di Mojokerto?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Harga bata ringan BRICON di Mojokerto adalah harga sampai lokasi, jadi ongkos kirim dari pabrik sudah dihitung di dalamnya. Harganya bisa berubah tiap minggu mengikuti harga pabrik. Untuk harga pasti, kirim kecamatan dan tebal bata yang dibutuhkan lewat WhatsApp 0851-8402-8183.</p></div></div></div><div class="qa"><button class="q faq-trigger" type="button" aria-expanded="false"><span class="faq-q">Apakah Bricon Partner kirim ke seluruh Mojokerto?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Ya. Bata ringan dan panel lantai BRICON dikirim pakai truk langsung dari pabrik ke seluruh Mojokerto. Minimal order 1 truk (11,52 m³) dan kelipatannya, dan setiap truk dapat gratis 8 sak Maju Mortar.</p></div></div></div><div class="qa"><button class="q faq-trigger" type="button" aria-expanded="false"><span class="faq-q">Bisa ambil bata ringan sendiri ke pabrik BRICON di Mojokerto?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Bisa. Ambil sendiri (loco) di pabrik BRICON, Landep, Banjartanggul, Kecamatan Pungging, Mojokerto, memakai truk sendiri. Minimal 1 truk (11,52 m³) dan tanpa ongkos kirim. Jadwal muat diatur admin lewat WhatsApp setelah pesanan dikonfirmasi.</p></div></div></div><div class="qa"><button class="q faq-trigger" type="button" aria-expanded="false"><span class="faq-q">Butuh berapa sak mortar untuk pasang bata ringan?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Patokannya 1 sak mortar (40 kg) untuk 1 m³ bata ringan. Jadi 1 truk (11,52 m³) butuh sekitar 11–12 sak. Sebagai gambaran, 1 m³ bata tebal 10 cm cukup untuk sekitar 10 m² dinding. Setiap pembelian 1 truk sudah dapat gratis 8 sak Maju Mortar.</p></div></div></div><div class="qa"><button class="q faq-trigger" type="button" aria-expanded="false"><span class="faq-q">Berapa minimal order? Bisa beli 2–3 kubik saja?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Minimal order 1 truk, yaitu 11,52 m³ (sekitar 960 pcs untuk tebal 10 cm), dan kelipatannya. Setiap 1 truk dapat gratis 8 sak Maju Mortar. Bata dikirim langsung dari pabrik memakai truk, jadi untuk kebutuhan di bawah 1 truk ongkirnya tidak sebanding; untuk jumlah kecil lebih hemat beli di toko bangunan terdekat.</p></div></div></div><div class="qa"><button class="q faq-trigger" type="button" aria-expanded="false"><span class="faq-q">Berapa isi bata ringan per kubik (m³)?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Bata ringan BRICON berukuran 600 x 200 mm. Isi per kubiknya: tebal 7,5 cm sekitar 111 pcs, tebal 10 cm sekitar 83 pcs, dan tebal 12,5 cm sekitar 67 pcs. Untuk dinding, 1 m² butuh sekitar 8,3 pcs bata (belum termasuk cadangan potong).</p></div></div></div></div>
   </div>
 </section>
 
@@ -1455,8 +1490,8 @@ body{-webkit-touch-callout:none}
     <div class="foot-top">
       <div><img src="/assets/images/bricon-partner-logo.svg" alt="BRICON Partner"><p>Distributor bata ringan &amp; panel lantai BRICON di Krian, Sidoarjo. Kirim pakai truk ke seluruh Jawa Timur.</p></div>
       <div class="foot-links">
-        <div><small>Halaman wilayah</small><a href="/kota/surabaya">Bata Ringan Surabaya</a><a href="/kota/sidoarjo">Bata Ringan Sidoarjo</a><a href="/kota/gresik">Bata Ringan Gresik</a><a href="/kota/mojokerto">Bata Ringan Mojokerto</a><a href="/kota/pasuruan">Bata Ringan Pasuruan</a></div>
-        <div><small>Alat bantu</small><a href="/kalkulator">Kalkulator kebutuhan</a></div>
+        <div><small>Halaman wilayah</small><a href="/kota/surabaya">Bata Ringan Surabaya</a><a href="/kota/sidoarjo">Bata Ringan Sidoarjo</a><a href="/kota/gresik">Bata Ringan Gresik</a><a href="/kota/mojokerto">Bata Ringan Mojokerto</a><a href="/kota/pasuruan">Bata Ringan Pasuruan</a><a href="/kota/jombang">Bata Ringan Jombang</a><a href="/kota/tulungagung">Bata Ringan Tulungagung</a></div>
+        <div><small>Panduan</small><a href="/panduan/bata-ringan-vs-bata-merah">Bata ringan vs bata merah</a><a href="/panduan/cara-pasang-bata-ringan">Cara pasang bata ringan</a></div><div><small>Alat bantu</small><a href="/kalkulator">Kalkulator kebutuhan</a></div>
         <div><small>Kontak</small><a href="#kontak">0851-8402-8183</a><span>Kantor: Krian, Sidoarjo</span><a href="https://maps.app.goo.gl/REjeSbLpLDbQ3uzeA" target="_blank" rel="noopener">Muat (loco): Pungging, Mojokerto</a></div>
       </div>
     </div>
@@ -1487,6 +1522,7 @@ var CITIES = [['Mojokerto'],['Surabaya'],['Sidoarjo'],['Gresik'],['Pasuruan'],['
 var FAQ = [
  ["Berapa harga bata ringan di Mojokerto?", "Harga bata ringan BRICON di Mojokerto adalah harga sampai lokasi, jadi ongkos kirim dari pabrik sudah dihitung di dalamnya. Harganya bisa berubah tiap minggu mengikuti harga pabrik. Untuk harga pasti, kirim kecamatan dan tebal bata yang dibutuhkan lewat WhatsApp 0851-8402-8183."],
  ["Apakah Bricon Partner kirim ke seluruh Mojokerto?", "Ya. Bata ringan dan panel lantai BRICON dikirim pakai truk langsung dari pabrik ke seluruh Mojokerto. Minimal order 1 truk (11,52 m³) dan kelipatannya, dan setiap truk dapat gratis 8 sak Maju Mortar."],
+ ["Bisa ambil bata ringan sendiri ke pabrik BRICON di Mojokerto?", "Bisa. Ambil sendiri (loco) di pabrik BRICON, Landep, Banjartanggul, Kecamatan Pungging, Mojokerto, memakai truk sendiri. Minimal 1 truk (11,52 m³) dan tanpa ongkos kirim. Jadwal muat diatur admin lewat WhatsApp setelah pesanan dikonfirmasi."],
  ["Butuh berapa sak mortar untuk pasang bata ringan?", "Patokannya 1 sak mortar (40 kg) untuk 1 m³ bata ringan. Jadi 1 truk (11,52 m³) butuh sekitar 11–12 sak. Sebagai gambaran, 1 m³ bata tebal 10 cm cukup untuk sekitar 10 m² dinding. Setiap pembelian 1 truk sudah dapat gratis 8 sak Maju Mortar."],
  ["Berapa minimal order? Bisa beli 2–3 kubik saja?", "Minimal order 1 truk, yaitu 11,52 m³ (sekitar 960 pcs untuk tebal 10 cm), dan kelipatannya. Setiap 1 truk dapat gratis 8 sak Maju Mortar. Bata dikirim langsung dari pabrik memakai truk, jadi untuk kebutuhan di bawah 1 truk ongkirnya tidak sebanding; untuk jumlah kecil lebih hemat beli di toko bangunan terdekat."],
  ["Berapa isi bata ringan per kubik (m³)?", "Bata ringan BRICON berukuran 600 x 200 mm. Isi per kubiknya: tebal 7,5 cm sekitar 111 pcs, tebal 10 cm sekitar 83 pcs, dan tebal 12,5 cm sekitar 67 pcs. Untuk dinding, 1 m² butuh sekitar 8,3 pcs bata (belum termasuk cadangan potong)."]
@@ -1499,7 +1535,7 @@ function dec(n,d){return Number(n).toFixed(d).replace('.',',')}
 (function(){var h='';BADGES.forEach(function(b){h+='<span>'+b.s+b.l+'</span>'});$('#marq').innerHTML=h+h.replace(/<span>/g,'<span aria-hidden="true">');})();
 
 /* FAQ */
-(function(){var h='';FAQ.forEach(function(f,i){h+='<div class="qa'+(i===0?' open':'')+'"><button class="q faq-trigger" type="button" aria-expanded="'+(i===0)+'"><span class="faq-q">'+f[0]+'</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>'+f[1]+'</p></div></div></div>'});$('#qas').innerHTML=h;
+(function(){var h='';FAQ.forEach(function(f,i){h+='<div class="qa'+(i===0?' open':'')+'"><button class="q faq-trigger" type="button" aria-expanded="'+(i===0)+'"><span class="faq-q">'+f[0]+'</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>'+f[1]+'</p></div></div></div>'});if(!$('#qas').firstElementChild)$('#qas').innerHTML=h;
 $$('.q').forEach(function(q){q.onclick=function(){var p=q.parentNode,o=p.classList.contains('open');$$('.qa').forEach(function(x){x.classList.remove('open');x.firstChild.setAttribute('aria-expanded','false')});if(!o){p.classList.add('open');q.setAttribute('aria-expanded','true')}}});})();
 
 
