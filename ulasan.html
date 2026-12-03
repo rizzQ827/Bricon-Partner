@@ -111,6 +111,7 @@ textarea{min-height:120px;resize:vertical}
 textarea:focus,input[type=text]:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(28,28,30,.08)}
 .count{font-family:var(--mono);font-size:11px;color:var(--muted2);text-align:right;margin-top:5px}
 .count.warn{color:#B45309}
+.sapa{display:flex;gap:8px;margin:0 0 8px}.sapa button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid #E3E0D8;background:#fff;font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}.sapa button.on{background:var(--ink);border-color:var(--ink);color:#fff}.sapa.bad button{border-color:#D42B2B}
 .lbl{display:block;font-size:13px;font-weight:700;color:var(--ink);margin:16px 0 6px}
 .hint{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
 
@@ -203,8 +204,9 @@ textarea:focus,input[type=text]:focus{border-color:var(--ink);box-shadow:0 0 0 3
       <div class="count" id="count">0/600</div>
 
       <label class="lbl" for="nama">Nama yang boleh ditampilkan</label>
-      <input type="text" id="nama" maxlength="60" autocomplete="name" placeholder="Contoh: Pak Hendra">
-      <div class="hint">Boleh nama panggilan atau inisial saja, misalnya "Pak H." atau "Bu Rina".</div>
+      <div class="sapa" role="radiogroup" aria-label="Sapaan"><button type="button" data-s="Pak" role="radio" aria-checked="false">Pak</button><button type="button" data-s="Bu" role="radio" aria-checked="false">Bu</button></div>
+      <input type="text" id="nama" maxlength="56" autocomplete="name" placeholder="Contoh: Hendra">
+      <div class="hint">Pilih Pak / Bu dulu, lalu nama panggilan atau inisial juga boleh. Tampil di website sebagai "<b id="namaPrev">Pak Hendra</b>".</div>
 
       <label class="consent">
         <input type="checkbox" id="izin" checked>
@@ -341,10 +343,34 @@ textarea:focus,input[type=text]:focus{border-color:var(--ink);box-shadow:0 0 0 3
     e.classList.add('show');
   }
 
+  /* sapaan wajib: nama tidak pernah tampil polos tanpa Pak / Bu */
+  var sapa = '';
+  function pisahSapa(full) {
+    full = String(full || '').replace(/\s+/g, ' ').trim();
+    var m = full.match(/^(bpk\.?|bapak|pak|p\.)\s+/i);
+    if (m) return { sapa: 'Pak', nama: full.slice(m[0].length) };
+    m = full.match(/^(ibu|bu|bunda)\s+/i);
+    if (m) return { sapa: 'Bu', nama: full.slice(m[0].length) };
+    return { sapa: '', nama: full };
+  }
+  function pilihSapa(v) {
+    sapa = v || '';
+    [].forEach.call(document.querySelectorAll('.sapa button'), function (b) { var on = b.dataset.s === sapa; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+    document.querySelector('.sapa').classList.remove('bad');
+    prevNama();
+  }
+  function prevNama() {
+    var n = pisahSapa($('nama').value).nama;
+    $('namaPrev').textContent = (sapa || 'Pak/Bu') + ' ' + (n || 'Hendra');
+  }
+
   function isiForm(info) {
-    var nama = info.nama || '';
-    $('hello').textContent = nama ? 'Halo, ' + nama + '!' : 'Terima kasih sudah order!';
-    $('nama').value = nama;
+    var sp = pisahSapa(info.nama || '');
+    $('hello').textContent = sp.nama ? 'Halo, ' + (sp.sapa ? sp.sapa + ' ' : '') + sp.nama + '!' : 'Terima kasih sudah order!';
+    $('nama').value = sp.nama;
+    pilihSapa(sp.sapa);
+    [].forEach.call(document.querySelectorAll('.sapa button'), function (b) { b.onclick = function () { pilihSapa(b.dataset.s); if (!$('nama').value.trim()) $('nama').focus(); }; });
+    $('nama').addEventListener('input', prevNama);
     var chips = '';
     if (info.produk) {
       chips += '<span class="chip">' + (info.produk === 'panel' ? 'Panel Lantai BRICON' : 'Bata Ringan BRICON') + '</span>';
@@ -367,12 +393,15 @@ textarea:focus,input[type=text]:focus{border-color:var(--ink);box-shadow:0 0 0 3
     var quote = $('quote').value.trim();
     if (!rating) { salah('Pilih jumlah bintang dulu.'); return; }
     if (quote.length < 10) { salah('Ulasannya terlalu pendek, minimal 10 huruf.'); return; }
+    var namaPolos = pisahSapa($('nama').value).nama;
+    if (!sapa) { document.querySelector('.sapa').classList.add('bad'); salah('Pilih sapaan Pak atau Bu dulu.'); return; }
+    if (!namaPolos) { salah('Isi nama dulu ya, inisial juga boleh.'); $('nama').focus(); return; }
     var btn = $('send');
     btn.disabled = true;
     btn.textContent = 'Mengirim…';
     rpc('ulasan_kirim', {
       p_token: token, p_rating: rating, p_quote: quote,
-      p_nama: $('nama').value.trim(), p_izin: $('izin').checked
+      p_nama: sapa + ' ' + namaPolos, p_izin: $('izin').checked
     }).then(function (res) {
       if (res && res.status === 'ok') {
         $('doneText').textContent = res.tayang

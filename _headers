@@ -4,6 +4,12 @@
 /assets/*
   Cache-Control: public, max-age=2592000
 
+# Foto produk tidak bisa "dicomot" (hotlink) untuk ditampilkan di situs lain:
+# browser menolak memuat gambar ini kalau halamannya bukan bricon-partner.com.
+# (og-image di /assets/ tidak ikut, supaya pratinjau link WhatsApp/Facebook tetap muncul.)
+/assets/images/*
+  Cross-Origin-Resource-Policy: same-site
+
 # ── Keamanan (berlaku di semua halaman) ─────────────────────────────────────
 # HSTS            : browser wajib selalu pakai https (tidak bisa disadap di wifi publik).
 # X-Frame-Options : web tidak bisa ditempel diam-diam di situs lain (anti clickjacking).
