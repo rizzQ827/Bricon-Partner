@@ -69,75 +69,121 @@
 
 <title>Kalkulator Bata Ringan &amp; Panel Lantai | Bricon Partner</title>
 
-<!-- Schema.org: LocalBusiness -->
+<!-- Schema.org: halaman kalkulator (alat hitung + FAQ) -->
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  "name": "Bricon Partner",
-  "alternateName": ["Bata Ringan Bricon Partner"],
-  "description": "Bricon Partner — penyedia Bata Ringan & Panel Lantai BRICON berteknologi Microbubble di Jawa Timur. Stok lengkap, pengiriman cepat, kualitas SNI.",
-  "url": "https://bricon-partner.com/",
-  "image": "https://bricon-partner.com/assets/og-kalkulator.jpg?v=k5",
-  "logo": "https://bricon-partner.com/assets/images/bricon-partner-logo-square.png?v=20261123",
-  "telephone": "+6285184028183",
-  "priceRange": "$$",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Perumahan Puri Bagus No. A7/23, Sadenganmijen",
-    "addressLocality": "Krian",
-    "addressRegion": "Kabupaten Sidoarjo",
-    "addressCountry": "ID",
-    "postalCode": ""
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://bricon-partner.com/kalkulator#halaman",
+   "url": "https://bricon-partner.com/kalkulator",
+   "name": "Kalkulator Bata Ringan & Panel Lantai",
+   "inLanguage": "id-ID",
+   "description": "Hitung kebutuhan bata ringan dan panel lantai BRICON: jumlah bata, truk, dan panel yang dibutuhkan untuk proyekmu di Jawa Timur.",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Bricon Partner",
+    "url": "https://bricon-partner.com/"
+   },
+   "primaryImageOfPage": "https://bricon-partner.com/assets/og-kalkulator.jpg?v=k5",
+   "mainEntity": {
+    "@id": "https://bricon-partner.com/kalkulator#alat"
+   },
+   "breadcrumb": {
+    "@id": "https://bricon-partner.com/kalkulator#jejak"
+   }
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": -7.424804,
-    "longitude": 112.5843633
+  {
+   "@type": "WebApplication",
+   "@id": "https://bricon-partner.com/kalkulator#alat",
+   "name": "Kalkulator Kebutuhan Bata Ringan & Panel Lantai BRICON",
+   "url": "https://bricon-partner.com/kalkulator",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Semua (lewat browser)",
+   "inLanguage": "id-ID",
+   "isAccessibleForFree": true,
+   "provider": {
+    "@type": "HomeAndConstructionBusiness",
+    "@id": "https://bricon-partner.com/#bisnis",
+    "name": "Bricon Partner",
+    "url": "https://bricon-partner.com/",
+    "telephone": "+6285184028183"
+   }
   },
-  "hasMap": "https://maps.app.goo.gl/73j47gAytFDi74RR7",
-  "areaServed": [
-    {"@type": "State", "name": "Jawa Timur"},
-    {"@type": "City", "name": "Surabaya"}, {"@type": "City", "name": "Sidoarjo"},
-    {"@type": "City", "name": "Gresik"}, {"@type": "City", "name": "Mojokerto"},
-    {"@type": "City", "name": "Malang"}, {"@type": "City", "name": "Pasuruan"},
-    {"@type": "City", "name": "Jombang"}, {"@type": "City", "name": "Lamongan"},
-    {"@type": "City", "name": "Kediri"}, {"@type": "City", "name": "Tulungagung"},
-    {"@type": "City", "name": "Nganjuk"}, {"@type": "City", "name": "Sampang"}
-  ],
-  "makesOffer": [
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://bricon-partner.com/kalkulator#jejak",
+   "itemListElement": [
     {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
-        "name": "Bata Ringan BRICON",
-        "description": "Bata ringan AAC (Autoclaved Aerated Concrete) dengan teknologi Microbubble — kuat, ringan, presisi ukuran."
-      }
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Beranda",
+     "item": "https://bricon-partner.com/"
     },
     {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
-        "name": "Panel Lantai BRICON",
-        "description": "Panel lantai precast ramah lingkungan berteknologi Microbubble dengan thermal insulation."
-      }
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Kalkulator",
+     "item": "https://bricon-partner.com/kalkulator"
     }
-  ],
-  "location": {
-    "@type": "Place",
-    "name": "Lokasi muat ambil sendiri (loco): Pabrik BRICON Bata Ringan Mojokerto",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Landep, Banjartanggul",
-      "addressLocality": "Pungging",
-      "addressRegion": "Kabupaten Mojokerto",
-      "postalCode": "61384",
-      "addressCountry": "ID"
-    },
-    "geo": {"@type": "GeoCoordinates", "latitude": -7.5563284, "longitude": 112.5562701},
-    "hasMap": "https://maps.app.goo.gl/REjeSbLpLDbQ3uzeA"
+   ]
   },
-  "sameAs": ["https://www.google.com/maps?cid=1427512560408295918"]
+  {
+   "@type": "FAQPage",
+   "@id": "https://bricon-partner.com/kalkulator#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Berapa bata ringan untuk 1 m² dinding?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Satu bata ringan berukuran 60 × 20 cm, jadi 1 m² dinding butuh sekitar 8,3 pcs. Tambahkan cadangan potong sekitar 5% untuk sudut, kusen, dan potongan."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Berapa isi 1 truk bata ringan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "1 truk memuat 11,52 m³. Untuk tebal 7,5 cm isinya 1.280 pcs, tebal 10 cm 960 pcs, dan tebal 12,5 cm 768 pcs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Pilih bata tebal 7,5 cm, 10 cm, atau 12,5 cm?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tebal 10 cm paling umum untuk dinding rumah. 7,5 cm biasa dipakai untuk sekat ruangan di dalam, sedangkan 12,5 cm untuk dinding luar atau yang butuh lebih kedap suara dan panas. Kalau ragu, tanyakan ke admin dengan menyebut fungsi dindingnya."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Bagaimana cara menghitung jumlah panel lantai?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Panel lantai lebarnya 60 cm. Panel dipasang searah sisi lantai yang lebih pendek (bentang), lalu jumlah lembarnya = sisi yang lebih panjang ÷ 0,6 m, dibulatkan ke atas. Contoh lantai 3 × 6 m: bentang 3 m, butuh 10 lembar panel panjang 3 m."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Berapa panjang panel lantai yang tersedia?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Panjang panel lantai BRICON 1,47 sampai 3,22 m dengan tebal 12,5 cm. Kalau bentang lantaimu lebih dari 3,22 m, perlu balok tambahan di tengah. Kirim ukurannya ke admin supaya dibantu cek."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Apakah hasil kalkulator ini sudah pasti?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Belum, hasilnya perkiraan untuk belanja awal. Jumlah akhir dipengaruhi pintu, jendela, dan cara pasang di lapangan. Kirim hasil hitungan ke admin lewat WhatsApp supaya dicek ulang dan dibalas dengan penawaran sampai lokasi."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 
@@ -1075,6 +1121,22 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
 .cs button{min-width:0}
 @media (max-width:380px){.cs{gap:2px}.cs button{padding:0 8px;gap:5px;font-size:12.5px}.cs button svg{width:16px;height:16px}}
 @media (max-width:340px){.cs button{padding:0 6px;gap:4px;font-size:12px}.cs button svg{width:15px;height:15px}}
+/* panduan cara hitung (konten untuk Google & pembeli) */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kg{padding:64px 0 0}
+.kg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:30px}
+.kg-card{background:#fff;border-radius:26px;padding:28px 28px 24px}
+.kg-card h3{margin:0 0 14px;font-size:20px;line-height:1.3}
+.kg-card ol{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.65;color:var(--mute)}
+.kg-card ol b{color:var(--ink)}
+.kg-t{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+.kg-t th,.kg-t td{text-align:left;padding:10px 0;border-top:1px solid var(--line)}
+.kg-t th{font-weight:600;color:var(--mute)}
+.kg-t td{font-weight:700}
+.kg-faq{margin-top:56px}
+.kg-faq .h2{margin-bottom:24px}
+.kg-faq .qa .a p{margin:0;padding:0 0 20px;font-size:15px;line-height:1.65;color:var(--mute)}
+@media (max-width:900px){.kg{padding-top:40px}.kg-grid{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:20px}.kg-card{padding:22px 20px 18px;border-radius:22px}.kg-card h3{font-size:18px}.kg-faq{margin-top:40px}}
 .kp-foot{margin-top:56px}
 @media (max-width:900px){.kp .sec{padding:26px 0 8px}.kp .calc{margin-top:20px}.kp-foot{margin-top:36px}}
 </style>
@@ -1132,6 +1194,42 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
       </div>
     </div>
     <p class="cskip"><span>Sudah tahu kebutuhannya?</span><button type="button" data-form="kalk">Chat admin tanpa hitung</button></p>
+  </div>
+</section>
+<section class="kg" id="cara-hitung" aria-labelledby="kgH">
+  <div class="wrap">
+    <h2 class="h2 d" id="kgH">Cara hitung kebutuhan<br>bata ringan &amp; panel lantai.</h2>
+    <p class="sub">Rumus yang dipakai kalkulator di atas. Bisa juga dihitung manual pakai kalkulator HP.</p>
+    <div class="kg-grid">
+      <article class="kg-card">
+        <h3>Bata ringan (ukuran 60 × 20 cm)</h3>
+        <ol>
+          <li><b>Luas dinding</b> = panjang semua sisi × tinggi. Contoh: 30 m × 3 m = 90 m².</li>
+          <li><b>Volume</b> = luas × tebal bata. Tebal 10 cm: 90 × 0,10 = 9 m³.</li>
+          <li><b>Tambah cadangan 5%</b> untuk potongan: 9 × 1,05 = 9,45 m³.</li>
+          <li><b>Jumlah bata</b>: 1 m³ tebal 10 cm berisi ±83 pcs, jadi 9,45 m³ ≈ <b>788 pcs</b>. Cara cepat: 1 m² dinding ≈ 8,3 pcs.</li>
+        </ol>
+        <table class="kg-t"><caption class="sr-only">Isi 1 truk bata ringan (11,52 m³)</caption>
+          <tr><th>Tebal bata</th><th>Isi 1 truk (11,52 m³)</th></tr>
+          <tr><td>7,5 cm</td><td>1.280 pcs</td></tr>
+          <tr><td>10 cm</td><td>960 pcs</td></tr>
+          <tr><td>12,5 cm</td><td>768 pcs</td></tr>
+        </table>
+      </article>
+      <article class="kg-card">
+        <h3>Panel lantai (lebar 60 cm, tebal 12,5 cm)</h3>
+        <ol>
+          <li><b>Ukur lantai</b> dari as balok ke as balok, misalnya 3 × 6 m.</li>
+          <li><b>Bentang</b> = sisi yang lebih pendek (3 m). Ini jadi panjang panel. Panjang yang tersedia 1,47–3,22 m.</li>
+          <li><b>Jumlah lembar</b> = sisi yang lebih panjang ÷ 0,6 m, bulatkan ke atas: 6 ÷ 0,6 = <b>10 lembar</b>.</li>
+          <li><b>Luas lantai</b> 3 × 6 = 18 m². Pesanan mulai 45 m² gratis ongkir.</li>
+        </ol>
+      </article>
+    </div>
+    <div class="kg-faq" id="faq">
+      <h2 class="h2 d">Pertanyaan soal hitungan.</h2>
+      <div class="qas"><div class="qa"><button class="q" type="button" aria-expanded="false"><span>Berapa bata ringan untuk 1 m² dinding?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Satu bata ringan berukuran 60 × 20 cm, jadi 1 m² dinding butuh sekitar 8,3 pcs. Tambahkan cadangan potong sekitar 5% untuk sudut, kusen, dan potongan.</p></div></div></div><div class="qa"><button class="q" type="button" aria-expanded="false"><span>Berapa isi 1 truk bata ringan?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>1 truk memuat 11,52 m³. Untuk tebal 7,5 cm isinya 1.280 pcs, tebal 10 cm 960 pcs, dan tebal 12,5 cm 768 pcs.</p></div></div></div><div class="qa"><button class="q" type="button" aria-expanded="false"><span>Pilih bata tebal 7,5 cm, 10 cm, atau 12,5 cm?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Tebal 10 cm paling umum untuk dinding rumah. 7,5 cm biasa dipakai untuk sekat ruangan di dalam, sedangkan 12,5 cm untuk dinding luar atau yang butuh lebih kedap suara dan panas. Kalau ragu, tanyakan ke admin dengan menyebut fungsi dindingnya.</p></div></div></div><div class="qa"><button class="q" type="button" aria-expanded="false"><span>Bagaimana cara menghitung jumlah panel lantai?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Panel lantai lebarnya 60 cm. Panel dipasang searah sisi lantai yang lebih pendek (bentang), lalu jumlah lembarnya = sisi yang lebih panjang ÷ 0,6 m, dibulatkan ke atas. Contoh lantai 3 × 6 m: bentang 3 m, butuh 10 lembar panel panjang 3 m.</p></div></div></div><div class="qa"><button class="q" type="button" aria-expanded="false"><span>Berapa panjang panel lantai yang tersedia?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Panjang panel lantai BRICON 1,47 sampai 3,22 m dengan tebal 12,5 cm. Kalau bentang lantaimu lebih dari 3,22 m, perlu balok tambahan di tengah. Kirim ukurannya ke admin supaya dibantu cek.</p></div></div></div><div class="qa"><button class="q" type="button" aria-expanded="false"><span>Apakah hasil kalkulator ini sudah pasti?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Belum, hasilnya perkiraan untuk belanja awal. Jumlah akhir dipengaruhi pintu, jendela, dan cara pasang di lapangan. Kirim hasil hitungan ke admin lewat WhatsApp supaya dicek ulang dan dibalas dengan penawaran sampai lokasi.</p></div></div></div></div>
+    </div>
   </div>
 </section>
 </main>
@@ -1335,11 +1433,14 @@ var TRUK=11.52,PMIN=1.47,PMAX=3.22;
 (function(){var b=$('#kBack');if(!b)return;var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1}catch(e){}
   if(same)b.querySelector('span').textContent='Kembali';
   b.addEventListener('click',function(e){if(same){e.preventDefault();history.back()}})})();
-/* isi otomatis dari link: ?p=bata|panel &t=75|100|125 &kota=Gresik */
-(function(){var q=location.search,g=function(k){var m=q.match(new RegExp('[?&]'+k+'=([^&]+)'));return m?decodeURIComponent(m[1]):''};
+/* isi otomatis dari link: #p=bata|panel &t=75|100|125 &kota=Gresik (format lama ?p= tetap dibaca) */
+(function(){var q='&'+location.search.slice(1)+'&'+location.hash.slice(1),g=function(k){var m=q.match(new RegExp('[?&]'+k+'=([^&]+)'));return m?decodeURIComponent(m[1]):''};
   var o={},p=g('p'),t=g('t'),k=g('kota');if(p==='bata'||p==='panel')o.prod=p;if(/^(75|100|125)$/.test(t))o.tebal=t;if(k)o.kota=k;
   try{CALC.set(o)}catch(e){}})();
 
+
+/* FAQ panduan: buka-tutup */
+(function(){var qs=document.querySelectorAll('.kg-faq .q');Array.prototype.forEach.call(qs,function(q){q.addEventListener('click',function(){var p=q.parentNode,o=p.classList.contains('open');Array.prototype.forEach.call(document.querySelectorAll('.kg-faq .qa'),function(x){x.classList.remove('open');x.firstChild.setAttribute('aria-expanded','false')});if(!o){p.classList.add('open');q.setAttribute('aria-expanded','true')}})})})();
 </script>
 </body>
 </html>
