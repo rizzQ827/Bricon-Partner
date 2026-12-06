@@ -525,6 +525,9 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .tf{position:relative;border-radius:28px;background:var(--ink);color:#fff;padding:34px;overflow:hidden;display:flex;flex-direction:column;gap:16px}
 .tf::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
 .tf > *{position:relative}
+.stars .s0{opacity:.22}.stars .sh{position:relative;display:inline-block;width:20px;height:20px}.stars .sh svg{position:absolute;inset:0}.stars .sh svg+svg{clip-path:inset(0 50% 0 0)}.stars .sh svg:first-child{opacity:.22}
+.tf.tf-rk blockquote{font-size:clamp(17px,1.7vw,20px);font-weight:500;line-height:1.55;color:rgba(255,255,255,.92)}
+.rk-note{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:-6px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.25);font-size:11.5px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.72)}.rk-note svg{width:13px;height:13px;color:#25d366;flex:none}
 .qm{width:40px;height:40px;color:var(--yellow)}.qm.qc{float:right;display:block;width:40px;height:40px;margin:-1px 0 0 14px}
 .stars{display:flex;gap:3px;color:var(--yellow)}
 .stars svg{width:20px;height:20px}
@@ -585,6 +588,7 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .mapsw{position:absolute;left:12px;top:12px;z-index:2;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
 .mapsw button{border:0;background:transparent;border-radius:999px;padding:7px 12px;font:700 12.5px "Poppins","Poppins Fallback",sans-serif;color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
 .mapsw button.on{background:var(--ink);color:#fff}
+@media (max-width:640px){.stars .sh{width:17px;height:17px}.tf.tf-rk blockquote{font-size:16px}}
 @media (max-width:600px){.cinfo .ci.loco{order:0}.mapsw{left:8px;top:8px}.mapsw button{padding:6px 10px;font-size:11.5px}}
 
 /* ============ FOOTER ============ */
@@ -1405,13 +1409,20 @@ body{-webkit-touch-callout:none}
 <section class="sec" id="ulasan">
   <div class="wrap wmh"><svg class="wm" aria-hidden="true"><use href="#i-staro"/></svg>
     <h2 class="h2 d">Dari pembeli<br>yang sudah pakai.</h2>
-    <div class="revs">
+    <div class="revs" id="revs">
       <figure class="tf" style="margin:0">
         <span class="ptag"><svg><use href="#i-panel"/></svg>Panel Lantai</span>
         <svg class="qm" aria-hidden="true"><use href="#i-qo"/></svg>
         <div class="stars" role="img" aria-label="5 dari 5 bintang"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
         <blockquote>Pengiriman tepat waktu. Bata rapi &amp; presisi. Harga bersaing. Admin <span class="qe">responsif.<svg class="qm qc" aria-hidden="true"><use href="#i-qc"/></svg></span></blockquote>
         <footer><span class="av"><svg><use href="#i-user"/></svg></span><span><b>Pak Julius</b><small><svg width="11" height="11" style="color:var(--yellow)"><use href="#i-pin"/></svg>Pungging, Mojokerto</small></span></footer>
+      </figure>
+      <figure class="tf tf-rk" style="margin:0">
+        <span class="ptag"><svg><use href="#i-bata"/></svg>Bata Ringan</span>
+        <div class="stars" role="img" aria-label="Perkiraan 4 dari 5 bintang"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="s0"><use href="#i-star"/></svg></div>
+        <span class="rk-note"><svg><use href="#i-wa"/></svg>Ringkasan dari chat WhatsApp · bintang perkiraan</span>
+        <blockquote>Pesan 1 truk bata ringan 60x20x10 lewat WA. Admin cepat membalas, invoice dikirim jelas, dan pembayaran lewat transfer. Pengiriman sempat mundur beberapa hari karena kendala di pabrik, tapi admin kabari terus dan barang akhirnya sampai di lokasi. Terima kasih.</blockquote>
+        <footer><span class="av"><svg><use href="#i-user"/></svg></span><span><b>Bu Asriani</b><small><svg width="11" height="11" style="color:var(--yellow)"><use href="#i-pin"/></svg>Bareng, Jombang</small></span></footer>
       </figure>
 
     </div>
@@ -2308,5 +2319,30 @@ document.addEventListener('copy',function(e){var s=getSelection&&getSelection();
 function ld(){if(!f.getAttribute('src'))f.src=f.dataset.src;f.closest('.map').classList.add('on');E.forEach(function(e){removeEventListener(e,G,true)});io&&io.disconnect()}
 function G(){g=1;near&&ld()}E.forEach(function(e){addEventListener(e,G,{capture:true,passive:true})});
 var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0].isIntersecting;g&&near&&ld()},{rootMargin:'400px 0px'}):null;io?io.observe(f):ld()})();</script>
+<script>
+/* Ulasan dari Invoice Generator (rpc ulasan_publik). HTML statis di atas = cadangan. */
+(function(){
+  var box=document.getElementById('revs'); if(!box||!window.fetch) return;
+  var K='sb_publishable_GDUpC76cdnPP4h3QMwbuvw_gsnaCXbr', done=false;
+  function e(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  var S='<svg><use href="#i-star"/></svg>';
+  function stars(r){r=Math.round((+r||5)*2)/2;var h='';for(var i=1;i<=5;i++){h+= r>=i?S:(r>=i-.5?'<span class="sh">'+S+S+'</span>':'<svg class="s0"><use href="#i-star"/></svg>')}return h}
+  function lok(k){var p=String(k||'').split(/\s+[—-]\s+/);return p.length>1?p[1]+', '+p[0]:p[0]}
+  function card(t){
+    var rk=t.source==='ringkasan_chat', pn=t.product==='panel', r=Math.round((+t.rating||5)*2)/2, q=e(t.quote);
+    var qt=rk?q:(function(){var i=q.lastIndexOf(' ');return (i>0?q.slice(0,i+1):'')+'<span class="qe">'+(i>0?q.slice(i+1):q)+'<svg class="qm qc" aria-hidden="true"><use href="#i-qc"/></svg></span>'})();
+    return '<figure class="tf'+(rk?' tf-rk':'')+'" style="margin:0"><span class="ptag"><svg><use href="#i-'+(pn?'panel':'bata')+'"/></svg>'+(pn?'Panel Lantai':'Bata Ringan')+'</span>'+
+      (rk?'':'<svg class="qm" aria-hidden="true"><use href="#i-qo"/></svg>')+
+      '<div class="stars" role="img" aria-label="'+(rk?'Perkiraan ':'')+String(r).replace('.',',')+' dari 5 bintang">'+stars(r)+'</div>'+
+      (rk?'<span class="rk-note"><svg><use href="#i-wa"/></svg>Ringkasan dari chat WhatsApp · bintang perkiraan</span>':'')+
+      '<blockquote>'+qt+'</blockquote><footer><span class="av"><svg><use href="#i-user"/></svg></span><span><b>'+e(t.display_name)+'</b><small><svg width="11" height="11" style="color:var(--yellow)"><use href="#i-pin"/></svg>'+e(lok(t.kabupaten))+'</small></span></footer></figure>';
+  }
+  function go(){ if(done) return; done=true;
+    fetch('https://stfvhqexiftkwszihaxf.supabase.co/rest/v1/rpc/ulasan_publik',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:'{}'})
+      .then(function(r){return r.ok?r.json():null}).then(function(d){ if(d&&d.length){d.sort(function(x,y){return (x.source==='ringkasan_chat')-(y.source==='ringkasan_chat')});box.innerHTML=d.map(card).join('')} }).catch(function(){});
+  }
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(x){if(x[0].isIntersecting){io.disconnect();go()}},{rootMargin:'900px 0px'});io.observe(box)}else go();
+})();
+</script>
 </body>
 </html>
