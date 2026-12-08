@@ -617,14 +617,20 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .area>*:not(.wmc){position:relative;z-index:1}
 .wmc{display:none}
 @media (min-width:901px){
-  .wmc{display:block;position:absolute;inset:0;border-radius:inherit;overflow:visible;pointer-events:none;z-index:0}
-  .wmc .wm{position:absolute;left:calc(-1*(var(--wbl-bleed) + 36px));bottom:calc(-1*var(--wbl-down));right:auto;top:auto;width:var(--wbl-w);height:var(--wbl-w);color:var(--ink);opacity:.05;transform:rotate(-12deg)}
+  .wmc{display:block;position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+  .wmc .wm{position:absolute;left:calc(-1*clamp(40px,4vw,80px));bottom:calc(-1*clamp(90px,9vw,150px));right:auto;top:auto;width:var(--wbl-w);height:var(--wbl-w);color:var(--ink);opacity:.05;transform:rotate(-12deg)}
 }
 .avwa{background:var(--ink)!important;border:1.5px solid rgba(255,255,255,.22)!important;color:#3E9B68!important}
 .avwa svg{width:12px!important;height:12px!important}
-/* posisi watermark bisa digeser serentak per golongan (dipakai panel ?tweak) */
-.wmh>.wm{translate:var(--wtr-x,0px) var(--wtr-y,0px);scale:var(--wtr-s,1)}
-.wmc .wm,.faq-side .wm.wm-in,.close .wm.wm-in{translate:var(--wbl-x,0px) var(--wbl-y,0px);scale:var(--wbl-s,1)}
+/* posisi watermark bisa digeser (panel ?tweak): X & ukuran per golongan, Y per ikon. translate/scale tidak mengubah layout sekitarnya */
+[data-wm^=tr]{translate:var(--wtr-x,0px) 0;scale:var(--wtr-s,1)}
+[data-wm^=bl]{translate:var(--wbl-x,0px) 0;scale:var(--wbl-s,1)}
+[data-wm=tr1]{translate:var(--wtr-x,0px) var(--wtr1-y,0px)}
+[data-wm=tr2]{translate:var(--wtr-x,0px) var(--wtr2-y,0px)}
+[data-wm=tr3]{translate:var(--wtr-x,0px) var(--wtr3-y,0px)}
+[data-wm=bl1]{translate:var(--wbl-x,0px) var(--wbl1-y,0px)}
+[data-wm=bl2]{translate:var(--wbl-x,0px) var(--wbl2-y,0px)}
+[data-wm=bl3]{translate:var(--wbl-x,0px) var(--wbl3-y,0px)}
 :root{--wbl-w:clamp(340px,32vw,500px);--wbl-bleed:clamp(40px,5vw,100px);--wbl-down:clamp(40px,4vw,70px)}
 /* ============ WATERMARK IKON SECTION (desktop & tablet lebar, saat menu burger tidak tampil) ============ */
 .wmh>.wm,.wm.wm-in{display:none}
@@ -1367,7 +1373,7 @@ body{-webkit-touch-callout:none}
 
 <!-- PRODUK -->
 <section class="sec" id="produk">
-  <div class="wrap wmh"><svg class="wm" aria-hidden="true"><use href="#i-cube"/></svg>
+  <div class="wrap wmh"><svg class="wm" data-wm="tr1" aria-hidden="true"><use href="#i-cube"/></svg>
     <h2 class="h2 d">Pilih ukurannya,<br>hitungannya keluar sendiri.</h2>
     <div class="seg" role="tablist" aria-label="Pilih produk"><span class="seg-ind" aria-hidden="true"></span>
       <button type="button" role="tab" class="on" data-p="bata" aria-selected="true"><svg><use href="#i-bata"/></svg>Bata Ringan</button>
@@ -1406,7 +1412,7 @@ body{-webkit-touch-callout:none}
 
 <!-- MICROBUBBLE (dipindah ke bawah produk) -->
 <section class="sec" id="keunggulan">
-  <div class="wrap wmh"><svg class="wm" aria-hidden="true"><use href="#i-bolt"/></svg>
+  <div class="wrap wmh"><svg class="wm" data-wm="tr2" aria-hidden="true"><use href="#i-bolt"/></svg>
     <h2 class="h2 d">Enteng buat tukang,<br>awet buat rumah.</h2>
     <p class="sub">Rahasianya ada di gelembung udara kecil yang tersebar rata di setiap blok.</p>
     <div class="bento">
@@ -1431,7 +1437,7 @@ body{-webkit-touch-callout:none}
 <!-- HARGA PER KOTA (tampil otomatis kalau ada harga di CITIES) -->
 <section class="sec" id="area" hidden>
   <div class="wrap">
-    <div class="area"><span class="wmc" aria-hidden="true"><svg class="wm"><use href="#i-tag"/></svg></span>
+    <div class="area"><span class="wmc" aria-hidden="true"><svg class="wm" data-wm="bl1"><use href="#i-tag"/></svg></span>
       <div>
         <h2 class="h2 d">Kami antar sampai lokasi,<br>se-Jawa Timur.</h2>
         <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sq"><input type="text" id="cari" aria-label="Cek desa, kecamatan, atau kabupatenmu"><span class="ph" aria-hidden="true"><span>Cek desa, kecamatan, atau kabupatenmu</span><span>Cek desa, kecamatan, atau kabupatenmu</span></span></span><span class="btn btn-ink">Cek harga</span></label>
@@ -1455,7 +1461,7 @@ body{-webkit-touch-callout:none}
 
 <!-- ULASAN -->
 <section class="sec" id="ulasan">
-  <div class="wrap wmh"><svg class="wm" aria-hidden="true"><use href="#i-staro"/></svg>
+  <div class="wrap wmh"><svg class="wm" data-wm="tr3" aria-hidden="true"><use href="#i-staro"/></svg>
     <h2 class="h2 d">Dari pembeli<br>yang sudah pakai.</h2>
     <div class="revs" id="revs">
       <figure class="tf" style="margin:0">
@@ -1482,7 +1488,7 @@ body{-webkit-touch-callout:none}
     <div class="faq-side">
       <h2 class="h2 d">Yang sering ditanya<br>sebelum pesan.</h2>
       <p class="sub">Pertanyaanmu nggak ada di sini? Chat saja, admin biasanya cepat balas.</p>
-      <button class="btn btn-red" type="button" data-form="faq"><svg><use href="#i-wa"/></svg>Tanya langsung via WhatsApp</button><svg class="wm wm-in" aria-hidden="true"><use href="#i-help"/></svg>
+      <button class="btn btn-red" type="button" data-form="faq"><svg><use href="#i-wa"/></svg>Tanya langsung via WhatsApp</button><svg class="wm wm-in" data-wm="bl2" aria-hidden="true"><use href="#i-help"/></svg>
     </div>
     <div class="qas" id="qas"><div class="qa open"><button class="q faq-trigger" type="button" aria-expanded="true"><span class="faq-q">Berapa harga bata ringan BRICON per kubik?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Harga kami adalah harga sampai lokasi, jadi tergantung kota dan kecamatan tujuan karena ongkos kirim sudah dihitung di dalamnya. Harga juga bisa berubah tiap minggu mengikuti harga pabrik. Untuk harga pasti, kirim kota, kecamatan, dan tebal bata yang dibutuhkan lewat WhatsApp 0851-8402-8183.</p></div></div></div><div class="qa"><button class="q faq-trigger" type="button" aria-expanded="false"><span class="faq-q">Pabriknya di mana? Bisa ambil sendiri ke pabrik?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Bisa. Kamu bisa ambil sendiri (loco) di pabrik BRICON pakai truk sendiri, karena pabrik tidak menyediakan armada untuk ambil sendiri. Minimal tetap 1 truk (11,52 m³), dan tanpa ongkos kirim. Lokasi muatnya di pabrik BRICON, Landep, Banjartanggul, Kec. Pungging, Kab. Mojokerto (di Google Maps: BRICON Bata Ringan Mojokerto). Jadwal muat diatur admin lewat WhatsApp 0851-8402-8183 setelah pesanan dikonfirmasi.</p></div></div></div><div class="qa"><button class="q faq-trigger" type="button" aria-expanded="false"><span class="faq-q">Butuh berapa sak mortar untuk pasang bata ringan?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Patokannya 1 sak mortar (40 kg) untuk 1 m³ bata ringan. Jadi 1 truk (11,52 m³) butuh sekitar 11–12 sak. Sebagai gambaran, 1 m³ bata tebal 10 cm cukup untuk sekitar 10 m² dinding. Setiap pembelian 1 truk sudah dapat gratis 8 sak Maju Mortar.</p></div></div></div><div class="qa"><button class="q faq-trigger" type="button" aria-expanded="false"><span class="faq-q">Berapa minimal order? Bisa beli 2–3 kubik saja?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Minimal order 1 truk, yaitu 11,52 m³ (sekitar 960 pcs untuk tebal 10 cm), dan kelipatannya. Setiap 1 truk dapat gratis 8 sak Maju Mortar. Bata dikirim langsung dari pabrik memakai truk, jadi untuk kebutuhan di bawah 1 truk ongkirnya tidak sebanding; untuk jumlah kecil lebih hemat beli di toko bangunan terdekat.</p></div></div></div><div class="qa"><button class="q faq-trigger" type="button" aria-expanded="false"><span class="faq-q">Berapa isi bata ringan per kubik (m³)?</span><i><svg><use href="#i-plus"/></svg></i></button><div class="a"><div><p>Bata ringan BRICON berukuran 600 x 200 mm. Isi per kubiknya: tebal 7,5 cm sekitar 111 pcs, tebal 10 cm sekitar 83 pcs, dan tebal 12,5 cm sekitar 67 pcs. Untuk dinding, 1 m² butuh sekitar 8,3 pcs bata (belum termasuk cadangan potong).</p></div></div></div></div>
   </div>
@@ -1494,7 +1500,7 @@ body{-webkit-touch-callout:none}
     <div>
       <h2 class="d">Mau mulai bangun?<br>Ngobrol dulu aja, gratis.</h2>
       <p class="lead">Kirim ukuran rumah dan lokasimu, nanti admin bantu hitung butuh berapa bata dan ongkos kirimnya.</p>
-      <div class="cta-row"><button class="btn btn-white" type="button" data-form="kontak"><svg><use href="#i-wa"/></svg>Konsultasi via WhatsApp</button></div><svg class="wm wm-in" aria-hidden="true"><use href="#i-phone"/></svg>
+      <div class="cta-row"><button class="btn btn-white" type="button" data-form="kontak"><svg><use href="#i-wa"/></svg>Konsultasi via WhatsApp</button></div><svg class="wm wm-in" data-wm="bl3" aria-hidden="true"><use href="#i-phone"/></svg>
     </div>
     <div class="contact">
       <div class="map">
@@ -2430,12 +2436,12 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
 /* Tweak watermark: aktif hanya kalau URL ada ?tweak (pengunjung biasa tidak melihat apa-apa) */
 (function(){
   if(!/[?&]tweak(=|&|$)/.test(location.search)) return;
-  var KEY='wmtweak.v1';
+  var KEY='wmtweak.v2';
+  /* 2 golongan; X dan ukuran satu untuk satu golongan, Y masing-masing ikon */
   var G=[
-    {k:'tr',n:'Kanan atas',sel:'.wmh>.wm'},
-    {k:'bl',n:'Kiri bawah',sel:'.wmc .wm,.faq-side .wm.wm-in,.close .wm.wm-in'}
+    {k:'tr',n:'Kanan atas',items:[['tr1','Produk'],['tr2','Keunggulan'],['tr3','Ulasan']]},
+    {k:'bl',n:'Kiri bawah',items:[['bl1','Harga'],['bl2','FAQ'],['bl3','Kontak']]}
   ];
-  var F=[['x','Geser kanan/kiri (px)',-1500,1500,5],['y','Geser bawah/atas (px)',-1500,1500,5],['s','Ukuran (%)',30,300,5]];
   var cfg=null;
   try{cfg=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
   if(!cfg||!cfg.tabs||!cfg.tabs.length) cfg={tabs:[{min:901},{min:1100},{min:1366},{min:1600}],pos:null,hid:false};
@@ -2445,16 +2451,17 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
   sortTabs();
   function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}}
   function curIdx(){var w=innerWidth,r=-1;cfg.tabs.forEach(function(t,i){if(t.min<=w)r=i});return r}
-  function selIdx(){var i=cfg.tabs.indexOf(sel);return i<0?(sel=cfg.tabs[Math.max(0,curIdx())],cfg.tabs.indexOf(sel)):i}
+  function selIdx(){var i=cfg.tabs.indexOf(sel);if(i<0){sel=cfg.tabs[Math.max(0,curIdx())];i=cfg.tabs.indexOf(sel)}return i}
   function eff(i,g,k){for(var j=i;j>=0;j--){var v=cfg.tabs[j][g][k];if(v!=null)return v}return k==='s'?100:0}
   function cssText(){
     var out='';
     cfg.tabs.forEach(function(t){
       var p='';
       G.forEach(function(g){
-        if(t[g.k].x!=null)p+='--w'+g.k+'-x:'+t[g.k].x+'px;';
-        if(t[g.k].y!=null)p+='--w'+g.k+'-y:'+t[g.k].y+'px;';
-        if(t[g.k].s!=null)p+='--w'+g.k+'-s:'+(t[g.k].s/100)+';';
+        var o=t[g.k];
+        if(o.x!=null)p+='--w'+g.k+'-x:'+o.x+'px;';
+        if(o.s!=null)p+='--w'+g.k+'-s:'+(o.s/100)+';';
+        g.items.forEach(function(it){var m=it[0];if(o['y'+m]!=null)p+='--w'+m+'-y:'+o['y'+m]+'px;'});
       });
       if(p)out+='@media (min-width:'+t.min+'px){:root{'+p+'}}\n';
     });
@@ -2465,7 +2472,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
 
   var cs=document.createElement('style');
   cs.textContent=
-  '#wmt{position:fixed;z-index:2147483000;width:292px;max-height:92vh;overflow:auto;background:#1c1a21;color:#f3f1f6;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);font:500 12.5px/1.4 system-ui,sans-serif;border:1px solid rgba(255,255,255,.14)}'+
+  '#wmt{position:fixed;z-index:2147483000;width:300px;max-height:92vh;overflow:auto;background:#1c1a21;color:#f3f1f6;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);font:500 12.5px/1.4 system-ui,sans-serif;border:1px solid rgba(255,255,255,.14)}'+
   '#wmt *{box-sizing:border-box}'+
   '#wmt .h{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:grab;touch-action:none;user-select:none;border-bottom:1px solid rgba(255,255,255,.1);font-weight:700;font-size:13px}'+
   '#wmt .h:active{cursor:grabbing}#wmt .h span{flex:1}'+
@@ -2499,7 +2506,9 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     if(p.left!=null){box.style.left=Math.min(Math.max(0,p.left),innerWidth-120)+'px';box.style.top=Math.min(Math.max(0,p.top),innerHeight-60)+'px';box.style.right='auto'}
     else{box.style.right=p.right+'px';box.style.top=p.top+'px';box.style.left='auto'}
   }
-  function fieldVal(g,k){return eff(selIdx(),g,k)}
+  function field(g,k,label,min,max,step,v){
+    return '<div class="r"><label>'+label+'</label><input type="range" data-g="'+g+'" data-f="'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"><input type="number" data-g="'+g+'" data-f="'+k+'" value="'+v+'"></div>';
+  }
   function render(){
     var i=selIdx(),ci=curIdx(),h='';
     h+='<div class="h" id="wmtH"><span>Tweak watermark</span><button type="button" id="wmtHide" title="Sembunyikan panel">Sembunyikan</button></div><div class="b">';
@@ -2511,23 +2520,21 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     h+='<div class="r"><label>Mulai dari lebar (px) untuk tab ini</label><input type="number" id="wmtMin" min="901" max="4000" step="1" value="'+cfg.tabs[i].min+'"'+(i===0?' disabled':'')+'><button type="button" id="wmtDel" '+(cfg.tabs.length<2||i===0?'disabled':'')+'>Hapus tab</button></div>';
     G.forEach(function(g){
       h+='<fieldset><legend>'+g.n+'</legend>';
-      F.forEach(function(f){
-        h+='<div class="r"><label>'+f[1]+'</label><input type="range" data-g="'+g.k+'" data-f="'+f[0]+'" min="'+f[2]+'" max="'+f[3]+'" step="'+f[4]+'" value="'+fieldVal(g.k,f[0])+'"><input type="number" data-g="'+g.k+'" data-f="'+f[0]+'" value="'+fieldVal(g.k,f[0])+'"></div>';
-      });
+      h+=field(g.k,'x','Kanan/kiri (px), sama untuk semua ikon golongan',-1500,1500,5,eff(i,g.k,'x'));
+      h+=field(g.k,'s','Ukuran (%), sama untuk semua ikon golongan',30,300,5,eff(i,g.k,'s'));
+      g.items.forEach(function(it){h+=field(g.k,'y'+it[0],'Atas/bawah: ikon '+it[1]+' (px)',-2000,2000,5,eff(i,g.k,'y'+it[0]))});
       h+='</fieldset>';
     });
-    h+='<div class="note">Tarik kotak putus-putus di halaman (biru = kanan atas, merah = kiri bawah). Semua ikon satu golongan ikut bergerak bersamaan.</div>';
+    h+='<div class="note">Tarik kotak putus-putus di halaman. Gerak kanan/kiri berlaku serentak untuk satu golongan, gerak atas/bawah hanya untuk ikon yang kamu tarik. Ikon tidak mengubah posisi isi halaman.</div>';
     h+='<div class="row"><button type="button" id="wmtReset">Reset tab ini</button><button type="button" id="wmtCopy">Salin hasil</button></div>';
     h+='<textarea id="wmtOut" readonly placeholder="Hasil CSS muncul di sini setelah klik Salin hasil"></textarea></div>';
     box.innerHTML=h;
     box.style.display=cfg.hid?'none':'block';pill.style.display=cfg.hid?'block':'none';
     place();
   }
-  function setVal(g,k,v){
-    var t=cfg.tabs[selIdx()];v=+v;if(isNaN(v))return;t[g][k]=v;apply();
-  }
+  function setVal(g,k,v){var t=cfg.tabs[selIdx()];v=+v;if(isNaN(v))return;t[g][k]=v;apply()}
   function sync(){
-    box.querySelectorAll('input[data-g]').forEach(function(el){if(document.activeElement!==el)el.value=fieldVal(el.dataset.g,el.dataset.f)});
+    box.querySelectorAll('input[data-g]').forEach(function(el){if(document.activeElement!==el)el.value=eff(selIdx(),el.dataset.g,el.dataset.f)});
   }
   box.addEventListener('input',function(e){
     var el=e.target;
@@ -2563,20 +2570,21 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
   function pend(){if(pd){pd=null;save()}}
   box.addEventListener('pointerup',pend);box.addEventListener('pointercancel',pend);
 
-  /* kotak geser di atas ikon watermark */
+  /* kotak geser di atas tiap ikon watermark */
   var ovs=[],drag=null;
   function ov(i){
     if(ovs[i])return ovs[i];
     var d=document.createElement('div');d.className='wmtO';d.innerHTML='<i></i>';ovc.appendChild(d);
     d.addEventListener('pointerdown',function(e){
-      drag={g:d.dataset.g,x:e.clientX,y:e.clientY,t:cfg.tabs[selIdx()]};
-      drag.vx=eff(selIdx(),drag.g,'x');drag.vy=eff(selIdx(),drag.g,'y');
+      var ti=selIdx();
+      drag={g:d.dataset.g,m:d.dataset.m,x:e.clientX,y:e.clientY,t:cfg.tabs[ti]};
+      drag.vx=eff(ti,drag.g,'x');drag.vy=eff(ti,drag.g,'y'+drag.m);
       d.setPointerCapture(e.pointerId);e.preventDefault();
     });
     d.addEventListener('pointermove',function(e){
       if(!drag)return;
       drag.t[drag.g].x=Math.round(drag.vx+e.clientX-drag.x);
-      drag.t[drag.g].y=Math.round(drag.vy+e.clientY-drag.y);
+      drag.t[drag.g]['y'+drag.m]=Math.round(drag.vy+e.clientY-drag.y);
       apply();sync();
     });
     var end=function(){drag=null};d.addEventListener('pointerup',end);d.addEventListener('pointercancel',end);
@@ -2586,9 +2594,10 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     var n=0;
     if(!cfg.hid){
       G.forEach(function(g){
-        document.querySelectorAll(g.sel).forEach(function(el){
+        g.items.forEach(function(it){
+          var el=document.querySelector('[data-wm="'+it[0]+'"]');if(!el)return;
           var r=el.getBoundingClientRect();if(r.width<2||r.height<2)return;
-          var d=ov(n++);d.dataset.g=g.k;d.firstChild.textContent=g.n;
+          var d=ov(n++);d.dataset.g=g.k;d.dataset.m=it[0];d.firstChild.textContent=g.n+' · '+it[1];
           d.style.display='block';d.style.left=(r.left+scrollX)+'px';d.style.top=(r.top+scrollY)+'px';d.style.width=r.width+'px';d.style.height=r.height+'px';
         });
       });
