@@ -1298,9 +1298,12 @@ body{-webkit-touch-callout:none}
 .cloud.dg .city{pointer-events:none}
 .cloud-in{display:flex;flex-wrap:nowrap;gap:8px;flex:none;padding:0 14px 0 0}
 /* microbubble: teks rata bawah, gambar mengisi ruang di atas teks (ukuran dinamis) */
-.t-mb>img{position:relative;inset:auto;flex:1 1 0;min-height:30cqw;height:auto;width:auto;max-width:72cqw;aspect-ratio:1;align-self:flex-end;margin:-10cqw -7cqw 2cqw 0;border-radius:50%;object-fit:cover}
-.t-mb>.in{flex:none;padding-top:0;justify-content:flex-end}
-@media (max-width:700px){.t-mb>img{min-height:44cqw;max-width:60cqw}}
+/* microbubble: lingkaran dibagi 4 (+). Pusat 17% jari-jari di dalam pojok kanan atas kartu, jadi yang terlihat kira-kira 70% kiri bawah, 15% kanan bawah, 15% kiri atas; kanan atas dipotong. Ukuran dihitung JS (fitMB) dari ruang kosong di atas teks */
+.t-mb>img{position:absolute;inset:auto;margin:0;max-width:none;width:var(--mbd,48cqw);height:var(--mbd,48cqw);aspect-ratio:1;top:calc(var(--mbd,48cqw)*-.415);right:calc(var(--mbd,48cqw)*-.415);border-radius:50%;object-fit:cover;clip-path:polygon(0 0,50% 0,50% 50%,100% 50%,100% 100%,0 100%)}
+.t-mb>.in{flex:1;justify-content:flex-end;padding-top:0}
+.t-mb>.in .marq{margin-top:0!important}
+@media (max-width:700px){.t-mb>.in{padding-top:52cqw}}
+@media (min-width:701px) and (max-width:960px){.t-mb>.in{padding-top:36cqw}}
 /* kartu spek produk: nama di atas, nilai di bawah, tidak keluar kartu */
 .mini div{display:flex;flex-direction:column;min-width:0}
 .mini small{line-height:1.25}
@@ -2659,6 +2662,12 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
   });
   apply();render();loop();
 })();
+</script>
+<script>
+/* gambar microbubble mengisi ruang kosong di atas judul: tinggi terlihat = 1,17 x jari-jari */
+(function(){var t=document.querySelector('.t-mb');if(!t)return;var img=t.querySelector(':scope>img'),h=t.querySelector('h3');if(!img||!h)return;
+function fit(){var W=t.clientWidth;if(!W)return;var gap=Math.max(14,W*.035);var H=h.getBoundingClientRect().top-t.getBoundingClientRect().top-gap;var r=Math.min(H,W*.62)/1.17;r=Math.max(r,W*.12);t.style.setProperty('--mbd',Math.round(r*2)+'px')}
+fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(t);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit)})();
 </script>
 </body>
 </html>
