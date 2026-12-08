@@ -626,14 +626,14 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .avwa svg{width:12px!important;height:12px!important}
 /* posisi watermark bisa digeser (panel ?tweak): X & ukuran per golongan, Y per ikon. translate/scale tidak mengubah layout sekitarnya */
 #isi>section,.foot{overflow-x:clip}
-[data-wm^=tr]{translate:calc(var(--wtr-x,0px) + var(--wtr-fx,0px)) 0;scale:var(--wtr-s,1)}
-[data-wm^=bl]{translate:calc(var(--wbl-x,0px) + var(--wbl-fx,0px)) 0;scale:var(--wbl-s,1)}
-[data-wm=tr1]{translate:calc(var(--wtr-x,0px) + var(--wtr-fx,0px)) var(--wtr1-y,0px)}
-[data-wm=tr2]{translate:calc(var(--wtr-x,0px) + var(--wtr-fx,0px)) var(--wtr2-y,0px)}
-[data-wm=tr3]{translate:calc(var(--wtr-x,0px) + var(--wtr-fx,0px)) var(--wtr3-y,0px)}
-[data-wm=bl1]{translate:calc(var(--wbl-x,0px) + var(--wbl-fx,0px)) var(--wbl1-y,0px)}
-[data-wm=bl2]{translate:calc(var(--wbl-x,0px) + var(--wbl-fx,0px)) var(--wbl2-y,0px)}
-[data-wm=bl3]{translate:calc(var(--wbl-x,0px) + var(--wbl-fx,0px)) var(--wbl3-y,0px)}
+[data-wm^=tr]{translate:var(--wtr-x,0px) 0;scale:var(--wtr-s,1)}
+[data-wm^=bl]{translate:var(--wbl-x,0px) 0;scale:var(--wbl-s,1)}
+[data-wm=tr1]{translate:var(--wtr-x,0px) var(--wtr1-y,0px)}
+[data-wm=tr2]{translate:var(--wtr-x,0px) var(--wtr2-y,0px)}
+[data-wm=tr3]{translate:var(--wtr-x,0px) var(--wtr3-y,0px)}
+[data-wm=bl1]{translate:var(--wbl-x,0px) var(--wbl1-y,0px)}
+[data-wm=bl2]{translate:var(--wbl-x,0px) var(--wbl2-y,0px)}
+[data-wm=bl3]{translate:var(--wbl-x,0px) var(--wbl3-y,0px)}
 :root{--wbl-w:clamp(340px,32vw,500px);--wbl-bleed:clamp(40px,5vw,100px);--wbl-down:clamp(40px,4vw,70px)}
 /* ============ WATERMARK IKON SECTION (desktop & tablet lebar, saat menu burger tidak tampil) ============ */
 .wmh>.wm,.wm.wm-in{display:none}
@@ -1285,6 +1285,21 @@ html.wa .cskip,html.wa .nav .btn{display:none!important}
 /* aset gambar: tidak bisa di-drag, dipilih, atau ditahan lama (simpan gambar) */
 img,picture,canvas,video,svg image{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{-webkit-touch-callout:none}
+
+/* 2026-12-08: badge kota maks 2 baris, sisanya digeser */
+.cloud.sc{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.cloud.sc::-webkit-scrollbar{display:none}
+.cloud-in{display:flex;flex-wrap:wrap;gap:8px;flex:none;max-width:100%}
+.cloud.sc .cloud-in{max-width:none;padding-right:28px}
+.cloud-in .city{scroll-snap-align:start}
+/* microbubble: teks rata bawah, gambar mengisi ruang di atas teks (ukuran dinamis) */
+.t-mb>img{position:relative;inset:auto;flex:1 1 0;min-height:30cqw;height:auto;width:auto;max-width:72cqw;aspect-ratio:1;align-self:flex-end;margin:-10cqw -7cqw 2cqw 0;border-radius:50%;object-fit:cover}
+.t-mb>.in{flex:none;padding-top:0;justify-content:flex-end}
+@media (max-width:700px){.t-mb>img{min-height:44cqw;max-width:60cqw}}
+/* kartu spek produk: nama di atas, nilai di bawah, tidak keluar kartu */
+.mini div{display:flex;flex-direction:column;min-width:0}
+.mini small{line-height:1.25}
+.mini b{margin-top:auto;padding-top:6px;white-space:nowrap;overflow:hidden}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -1582,7 +1597,11 @@ if(CITIES.some(function(c){return c[1]!=null})){$('#area').hidden=false;var nh=$
 var city=(CITIES.filter(function(c){return c[1]!=null})[0]||CITIES[0])[0];
 function cityKind(n){n=String(n||'');if(/^Kota /.test(n))return 'Kota';if(/^Kab\. /.test(n))return 'Kabupaten';return CK[n]||'Kota / Kabupaten'}
 function setKind(n){var e=$('#cityType span');if(e)e.textContent=cityKind(n)}
-function drawCities(){var h='';CITIES.forEach(function(c){h+='<button type="button" role="tab" class="city'+(c[0]===city?' on':'')+'" data-c="'+c[0]+'"><svg><use href="#i-pin"/></svg>'+c[0]+'</button>'});$('#cloud').innerHTML=h;
+function fitCloud(){var c=$('#cloud'),i=c&&c.firstElementChild;if(!i||!c.clientWidth)return;if(c.clientWidth===fitCloud.w&&i.style.width)return;fitCloud.w=c.clientWidth;i.style.width='';var b=i.children,rows=function(){var t={};for(var k=0;k<b.length;k++)t[b[k].offsetTop]=1;return Object.keys(t).length};if(rows()<=2){c.classList.remove('sc');return}c.classList.add('sc');var w=Math.ceil(i.scrollWidth/2);i.style.width=w+'px';var n=0;while(rows()>2&&n++<60){w+=24;i.style.width=w+'px'}}
+if(window.ResizeObserver)new ResizeObserver(function(){clearTimeout(fitCloud.t);fitCloud.t=setTimeout(fitCloud,60)}).observe(document.getElementById('cloud'));else addEventListener('resize',function(){clearTimeout(fitCloud.t);fitCloud.t=setTimeout(fitCloud,150)});
+function fitMini(){$$('#pMini b').forEach(function(b){b.style.fontSize='';var f=parseFloat(getComputedStyle(b).fontSize),n=0;while(b.scrollWidth>b.clientWidth+1&&f>11&&n++<40){f-=1;b.style.fontSize=f+'px'}})}
+addEventListener('resize',function(){clearTimeout(fitMini.t);fitMini.t=setTimeout(fitMini,150)});
+function drawCities(){var h='';CITIES.forEach(function(c){h+='<button type="button" role="tab" class="city'+(c[0]===city?' on':'')+'" data-c="'+c[0]+'"><svg><use href="#i-pin"/></svg>'+c[0]+'</button>'});$('#cloud').innerHTML='<div class="cloud-in">'+h+'</div>';fitCloud();
 $$('.city').forEach(function(b){b.onclick=function(){city=b.dataset.c;setKind(city);var c=CITIES.filter(function(x){return x[0]===city})[0];$('#cityName').textContent=city;$('.price').classList.toggle('noprice',c[1]==null);$('#bataPrice').textContent=c[1]==null?'Dihitung admin':rp(c[1]);[b,$('#bataPrice'),$('#cityName')].forEach(function(x){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')});$('#cityCta').textContent='Minta penawaran '+city;var cl=$('.calc-link');if(cl)cl.href='/kalkulator?kota='+encodeURIComponent(city);$$('.city').forEach(function(x){x.classList.toggle('on',x===b)});}});}
 drawCities();setKind(city);(function(){var b=document.querySelector('.city[data-c="'+city+'"]');if(b)b.click()})();var cl0=$('.calc-link');if(cl0)cl0.href='/kalkulator?kota='+encodeURIComponent(city);
 /* harga: pilih wilayah seperti di form (38 kabupaten/kota) + tulisan petunjuk berjalan kalau tidak muat */
@@ -1633,7 +1652,7 @@ function renderCard(){
   $('#pOpts').innerHTML=d.opts.map(function(o){return '<button type="button" class="opt'+(P[d.key]===o[0]?' on':'')+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('');
   $$('#pOpts .opt').forEach(function(o){o.onclick=function(){P[d.key]=o.dataset.v;renderCard();var n=document.querySelector('#pOpts .opt[data-v="'+o.dataset.v+'"]');n&&n.classList.add('pop');if(window.B3P)B3P.rebuild()}});
   $$('#pMini b').forEach(function(x){x.classList.add('pop')});
-  $('#pMini').innerHTML=d.stats.map(function(s){return '<div><small>'+s[0]+'</small><b>'+s[1]+'<u>'+s[2]+'</u></b></div>'}).join('');
+  $('#pMini').innerHTML=d.stats.map(function(s){return '<div><small>'+s[0]+'</small><b>'+s[1]+'<u>'+s[2]+'</u></b></div>'}).join('');fitMini();
   $('#pCta span').textContent=d.cta;$('#pTag').textContent=d.tag;$('#pIco use').setAttribute('href',d.ico);
   $('#perkIco use').setAttribute('href',d.perkI);$('#perkT').textContent=d.perkT;$('#perkS').textContent=d.perkS;
   $('#modes').hidden=b;if(!b&&window.modeInd)modeInd(1);
@@ -2471,7 +2490,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     return out;
   }
   var st=document.createElement('style');st.id='wmtStyle';document.head.appendChild(st);
-  function apply(){st.textContent=cssText();save();if(window.__wmFit)window.__wmFit()}
+  function apply(){st.textContent=cssText();save()}
 
   var cs=document.createElement('style');
   cs.textContent=
@@ -2629,37 +2648,6 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     if(ci!==lastCi){lastCi=ci;if(ci>=0)sel=cfg.tabs[ci];if(!drag&&!pd)render()}else updatePx();
   });
   apply();render();loop();
-})();
-</script>
-<script>
-/* watermark: geser otomatis per golongan supaya ikon bebas tidak terpotong tepi layar. Ikon Harga (bl1) & Kontak (bl3) sengaja dipotong kartunya, jadi tidak dihitung, tapi tetap ikut geser bersama golongannya agar X tetap sejajar */
-(function(){
-  var root=document.documentElement,G={tr:['tr1','tr2','tr3'],bl:['bl2']},M=8,t=0;
-  function over(g,cw){
-    var L=0,R=0;
-    G[g].forEach(function(k){
-      var e=document.querySelector('[data-wm="'+k+'"]');if(!e)return;
-      var u=e.querySelector('use')||e,r=u.getBoundingClientRect();if(!r.width)return;
-      var pad=e.getBoundingClientRect().width*.05;
-      L=Math.max(L,M-(r.left-pad));R=Math.max(R,(r.right+pad)-(cw-M));
-    });
-    return R>0&&L>0?(L-R)/2:R>0?-R:L>0?L:0;
-  }
-  function fit(){
-    root.style.setProperty('--wtr-fx','0px');root.style.setProperty('--wbl-fx','0px');
-    if(innerWidth<901)return;
-    var cw=root.clientWidth;
-    Object.keys(G).forEach(function(g){
-      var v='--w'+g+'-fx',fx=0;
-      /* diulang beberapa kali karena animasi muncul (scale) bisa membuat ukuran terukur sedikit beda */
-      for(var i=0;i<4;i++){var d=over(g,cw);if(Math.abs(d)<1)break;fx+=d;root.style.setProperty(v,Math.round(fx)+'px')}
-    });
-  }
-  window.__wmFit=fit;
-  function later(){clearTimeout(t);t=setTimeout(fit,120)}
-  addEventListener('resize',later);addEventListener('load',fit);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
-  fit();
 })();
 </script>
 </body>
