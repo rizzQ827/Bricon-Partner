@@ -2436,7 +2436,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
 /* Tweak watermark: aktif hanya kalau URL ada ?tweak (pengunjung biasa tidak melihat apa-apa) */
 (function(){
   if(!/[?&]tweak(=|&|$)/.test(location.search)) return;
-  var KEY='wmtweak.v2';
+  var KEY='wmtweak.v3';
   /* 2 golongan; X dan ukuran satu untuk satu golongan, Y masing-masing ikon */
   var G=[
     {k:'tr',n:'Kanan atas',items:[['tr1','Produk'],['tr2','Keunggulan'],['tr3','Ulasan']]},
@@ -2444,7 +2444,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
   ];
   var cfg=null;
   try{cfg=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-  if(!cfg||!cfg.tabs||!cfg.tabs.length) cfg={tabs:[{min:901},{min:1100},{min:1366},{min:1600}],pos:null,hid:false};
+  if(!cfg||!cfg.tabs||!cfg.tabs.length) cfg={tabs:[{min:901}],pos:null,hid:false};
   cfg.tabs.forEach(function(t){t.tr=t.tr||{};t.bl=t.bl||{}});
   var sel=null;
   function sortTabs(){cfg.tabs.sort(function(a,b){return a.min-b.min})}
@@ -2488,6 +2488,8 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
   '#wmt input[type=range]{width:100%;accent-color:#225dcf}'+
   '#wmt input[type=number]{width:100%;background:#2a2631;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:7px;padding:4px 6px;font:inherit}'+
   '#wmt .row{display:flex;gap:6px;flex-wrap:wrap}'+
+  '#wmt .px{display:flex;align-items:baseline;gap:8px;background:#121014;border-radius:11px;padding:8px 12px}#wmt .px b{font-size:30px;line-height:1;color:#8fb2ff;font-variant-numeric:tabular-nums}#wmt .px span{color:#b9b4c4;font-size:11.5px}'+
+  '#wmt button.cp{background:#225dcf;font-weight:700;padding:9px 10px}#wmt button.cp:disabled{background:#34303c;color:#9a94a6;cursor:not-allowed}'+
   '#wmt textarea{width:100%;height:92px;background:#121014;color:#cfe;border:1px solid rgba(255,255,255,.14);border-radius:8px;font:11px/1.35 ui-monospace,monospace;padding:6px}'+
   '#wmtPill{position:fixed;z-index:2147483000;right:14px;bottom:14px;background:#225dcf;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:700 13px system-ui,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.35);cursor:pointer}'+
   '.wmtO{position:absolute;z-index:2147482000;border:2px dashed #225dcf;background:rgba(34,93,207,.07);cursor:move;touch-action:none;border-radius:10px}'+
@@ -2512,10 +2514,10 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
   function render(){
     var i=selIdx(),ci=curIdx(),h='';
     h+='<div class="h" id="wmtH"><span>Tweak watermark</span><button type="button" id="wmtHide" title="Sembunyikan panel">Sembunyikan</button></div><div class="b">';
-    h+='<div class="note">Lebar layar sekarang <b>'+innerWidth+'px</b>. '+(ci<0?'Watermark hanya tampil di 901px ke atas.':'Tab aktif sekarang: <b>'+cfg.tabs[ci].min+'px+</b>')+'</div>';
+    h+='<div class="px"><b id="wmtPx">'+innerWidth+'</b><span>px, lebar layar sekarang</span></div><div class="note" id="wmtAct"></div>';
     h+='<div class="tabs">';
-    cfg.tabs.forEach(function(t,j){h+='<button type="button" data-t="'+j+'" class="'+(j===i?'on':'')+'">'+t.min+'px+</button>'});
-    h+='<button type="button" id="wmtAdd" title="Tambah golongan px baru">+ tab</button></div>';
+    cfg.tabs.forEach(function(t,j){h+='<button type="button" data-t="'+j+'" class="'+(j===i?'on':'')+'">'+lab(j)+'</button>'});
+    h+='</div><button type="button" id="wmtCp" class="cp"></button><div class="note">Naikkan lebar jendela pelan-pelan dan setel ikon sampai pas. Tekan Checkpoint untuk membuka tab baru mulai dari lebar sekarang; tab baru melanjutkan setelan tab sebelumnya ke atas.</div>';
     if(ci>=0&&ci!==i)h+='<div class="warn">Tab ini baru kelihatan hasilnya kalau lebar layar ≥ '+cfg.tabs[i].min+'px (dan di bawah tab berikutnya). Ubah lebar jendela untuk melihatnya.</div>';
     h+='<div class="r"><label>Mulai dari lebar (px) untuk tab ini</label><input type="number" id="wmtMin" min="901" max="4000" step="1" value="'+cfg.tabs[i].min+'"'+(i===0?' disabled':'')+'><button type="button" id="wmtDel" '+(cfg.tabs.length<2||i===0?'disabled':'')+'>Hapus tab</button></div>';
     G.forEach(function(g){
@@ -2526,11 +2528,21 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
       h+='</fieldset>';
     });
     h+='<div class="note">Tarik kotak putus-putus di halaman. Gerak kanan/kiri berlaku serentak untuk satu golongan, gerak atas/bawah hanya untuk ikon yang kamu tarik. Ikon tidak mengubah posisi isi halaman.</div>';
-    h+='<div class="row"><button type="button" id="wmtReset">Reset tab ini</button><button type="button" id="wmtCopy">Salin hasil</button></div>';
+    h+='<div class="row"><button type="button" id="wmtReset">Reset tab ini</button><button type="button" id="wmtAll">Hapus semua tab</button><button type="button" id="wmtCopy">Salin hasil</button></div>';
     h+='<textarea id="wmtOut" readonly placeholder="Hasil CSS muncul di sini setelah klik Salin hasil"></textarea></div>';
     box.innerHTML=h;
     box.style.display=cfg.hid?'none':'block';pill.style.display=cfg.hid?'block':'none';
-    place();
+    place();updatePx();
+  }
+  function lab(j){var a=cfg.tabs[j].min,n=cfg.tabs[j+1];return n?a+' – '+(n.min-1):a+'px ke atas'}
+  function updatePx(){
+    var w=innerWidth,ci=curIdx(),e=box.querySelector('#wmtPx');
+    if(e)e.textContent=w;
+    var act=box.querySelector('#wmtAct');
+    if(act)act.innerHTML=ci<0?'Watermark baru tampil mulai 901px.':'Tab aktif sekarang: <b>'+lab(ci)+'</b>';
+    var cp=box.querySelector('#wmtCp');
+    if(cp){var ok=ci>=0&&w>cfg.tabs[ci].min&&!cfg.tabs.some(function(x){return x.min===w});cp.disabled=!ok;cp.textContent='📍 Checkpoint di '+w+'px'+(ok?'':' (naikkan lebar dulu)')}
+    pill.textContent='Tweak WM · '+w+'px';
   }
   function setVal(g,k,v){var t=cfg.tabs[selIdx()];v=+v;if(isNaN(v))return;t[g][k]=v;apply()}
   function sync(){
@@ -2547,7 +2559,8 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     var b=e.target.closest('button');if(!b)return;
     if(b.dataset.t!=null){sel=cfg.tabs[+b.dataset.t];render();return}
     if(b.id==='wmtHide'){cfg.hid=true;save();render()}
-    else if(b.id==='wmtAdd'){var last=cfg.tabs[cfg.tabs.length-1].min;var t={min:last+300,tr:{},bl:{}};cfg.tabs.push(t);sel=t;sortTabs();apply();render()}
+    else if(b.id==='wmtCp'){var w=innerWidth,ci=curIdx();if(ci>=0&&w>cfg.tabs[ci].min&&!cfg.tabs.some(function(x){return x.min===w})){var t={min:w,tr:{},bl:{}};cfg.tabs.push(t);sortTabs();sel=t;apply();render()}}
+    else if(b.id==='wmtAll'){cfg.tabs=[{min:901,tr:{},bl:{}}];sel=cfg.tabs[0];apply();render()}
     else if(b.id==='wmtDel'){var i=selIdx();if(i>0){cfg.tabs.splice(i,1);sel=cfg.tabs[Math.min(i,cfg.tabs.length-1)];apply();render()}}
     else if(b.id==='wmtReset'){var t=cfg.tabs[selIdx()];t.tr={};t.bl={};apply();render()}
     else if(b.id==='wmtCopy'){
@@ -2606,7 +2619,12 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     requestAnimationFrame(loop);
   }
   var lastW=innerWidth;
-  addEventListener('resize',function(){if(innerWidth!==lastW){lastW=innerWidth;if(!drag&&!pd)render()}});
+  var lastCi=curIdx();
+  addEventListener('resize',function(){
+    if(innerWidth===lastW)return;lastW=innerWidth;
+    var ci=curIdx();
+    if(ci!==lastCi){lastCi=ci;if(ci>=0)sel=cfg.tabs[ci];if(!drag&&!pd)render()}else updatePx();
+  });
   apply();render();loop();
 })();
 </script>
