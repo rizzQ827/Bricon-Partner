@@ -623,6 +623,7 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .avwa{background:var(--ink)!important;border:1.5px solid rgba(255,255,255,.22)!important;color:#3E9B68!important}
 .avwa svg{width:12px!important;height:12px!important}
 /* posisi watermark bisa digeser (panel ?tweak): X & ukuran per golongan, Y per ikon. translate/scale tidak mengubah layout sekitarnya */
+#isi>section,.foot{overflow-x:clip}
 [data-wm^=tr]{translate:var(--wtr-x,0px) 0;scale:var(--wtr-s,1)}
 [data-wm^=bl]{translate:var(--wbl-x,0px) 0;scale:var(--wbl-s,1)}
 [data-wm=tr1]{translate:var(--wtr-x,0px) var(--wtr1-y,0px)}
@@ -636,13 +637,13 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .wmh>.wm,.wm.wm-in{display:none}
 @media (min-width:901px){
   .wmh{position:relative}
-  .wmh>.wm{display:block;position:absolute;z-index:-1;right:-1%;top:calc(-1*clamp(70px,8vw,130px));width:clamp(300px,31vw,460px);height:clamp(300px,31vw,460px);color:var(--ink);opacity:.05;transform:rotate(-12deg);pointer-events:none}
+  .wmh>.wm{display:block;position:absolute;z-index:0;right:-1%;top:calc(-1*clamp(70px,8vw,130px));width:clamp(300px,31vw,460px);height:clamp(300px,31vw,460px);color:var(--ink);opacity:.05;transform:rotate(-12deg);pointer-events:none}
   .wm.wm-in{display:block;position:static;margin:40px 0 0 -24px;width:clamp(280px,26vw,380px);height:clamp(280px,26vw,380px);transform:rotate(-12deg);transform-origin:30% 50%}
   .close{position:relative;isolation:isolate}
   /* ikon section menembus batas kolom konten (kanan/kiri) & padding atas, beda dari elemen lain */
   .wmh>.wm{right:calc(-1*clamp(90px,11vw,210px));top:calc(-1*clamp(150px,13vw,250px));width:clamp(400px,40vw,640px);height:clamp(400px,40vw,640px);opacity:.035}
   .faq-side{position:relative}
-  .faq-side .wm.wm-in{position:absolute;z-index:-1;margin:0;left:calc(-1*(var(--wbl-bleed) + 31px));top:calc(100% - 70px);width:var(--wbl-w);height:var(--wbl-w);opacity:.035}
+  .faq-side .wm.wm-in{position:absolute;z-index:0;margin:0;left:calc(-1*(var(--wbl-bleed) + 31px));top:calc(100% - 70px);width:var(--wbl-w);height:var(--wbl-w);opacity:.035}
   /* kontak: judul, teks, tombol di atas; ikon di bawahnya, menembus tepi bawah kartu merah */
   .close-grid>div:first-child{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start}
   .close-grid>div:first-child{position:relative}
@@ -2500,7 +2501,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
 
   var box=document.createElement('div');box.id='wmt';
   var pill=document.createElement('button');pill.id='wmtPill';pill.type='button';pill.textContent='Tweak WM';
-  var ovc=document.createElement('div');ovc.style.cssText='position:absolute;left:0;top:0;width:0;height:0';
+  var ovc=document.createElement('div');ovc.style.cssText='position:absolute;left:0;top:0;width:100%;height:0;overflow:hidden;pointer-events:none';
   document.body.appendChild(ovc);document.body.appendChild(box);document.body.appendChild(pill);
 
   function place(){
@@ -2587,7 +2588,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
   var ovs=[],drag=null;
   function ov(i){
     if(ovs[i])return ovs[i];
-    var d=document.createElement('div');d.className='wmtO';d.innerHTML='<i></i>';ovc.appendChild(d);
+    var d=document.createElement('div');d.className='wmtO';d.style.pointerEvents='auto';d.innerHTML='<i></i>';ovc.appendChild(d);
     d.addEventListener('pointerdown',function(e){
       var ti=selIdx();
       drag={g:d.dataset.g,m:d.dataset.m,x:e.clientX,y:e.clientY,t:cfg.tabs[ti]};
@@ -2604,7 +2605,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     return ovs[i]=d;
   }
   function loop(){
-    var n=0;
+    var n=0;ovc.style.height=document.documentElement.scrollHeight+'px';
     if(!cfg.hid){
       G.forEach(function(g){
         g.items.forEach(function(it){
