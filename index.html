@@ -626,14 +626,14 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .avwa svg{width:12px!important;height:12px!important}
 /* posisi watermark bisa digeser (panel ?tweak): X & ukuran per golongan, Y per ikon. translate/scale tidak mengubah layout sekitarnya */
 #isi>section,.foot{overflow-x:clip}
-[data-wm^=tr]{translate:var(--wtr-x,0px) 0;scale:var(--wtr-s,1)}
-[data-wm^=bl]{translate:var(--wbl-x,0px) 0;scale:var(--wbl-s,1)}
-[data-wm=tr1]{translate:var(--wtr-x,0px) var(--wtr1-y,0px)}
-[data-wm=tr2]{translate:var(--wtr-x,0px) var(--wtr2-y,0px)}
-[data-wm=tr3]{translate:var(--wtr-x,0px) var(--wtr3-y,0px)}
-[data-wm=bl1]{translate:var(--wbl-x,0px) var(--wbl1-y,0px)}
-[data-wm=bl2]{translate:var(--wbl-x,0px) var(--wbl2-y,0px)}
-[data-wm=bl3]{translate:var(--wbl-x,0px) var(--wbl3-y,0px)}
+[data-wm^=tr]{translate:calc(var(--wtr-x,0px) + var(--wtr-fx,0px)) 0;scale:var(--wtr-s,1)}
+[data-wm^=bl]{translate:calc(var(--wbl-x,0px) + var(--wbl-fx,0px)) 0;scale:var(--wbl-s,1)}
+[data-wm=tr1]{translate:calc(var(--wtr-x,0px) + var(--wtr-fx,0px)) var(--wtr1-y,0px)}
+[data-wm=tr2]{translate:calc(var(--wtr-x,0px) + var(--wtr-fx,0px)) var(--wtr2-y,0px)}
+[data-wm=tr3]{translate:calc(var(--wtr-x,0px) + var(--wtr-fx,0px)) var(--wtr3-y,0px)}
+[data-wm=bl1]{translate:calc(var(--wbl-x,0px) + var(--wbl-fx,0px)) var(--wbl1-y,0px)}
+[data-wm=bl2]{translate:calc(var(--wbl-x,0px) + var(--wbl-fx,0px)) var(--wbl2-y,0px)}
+[data-wm=bl3]{translate:calc(var(--wbl-x,0px) + var(--wbl-fx,0px)) var(--wbl3-y,0px)}
 :root{--wbl-w:clamp(340px,32vw,500px);--wbl-bleed:clamp(40px,5vw,100px);--wbl-down:clamp(40px,4vw,70px)}
 /* ============ WATERMARK IKON SECTION (desktop & tablet lebar, saat menu burger tidak tampil) ============ */
 .wmh>.wm,.wm.wm-in{display:none}
@@ -2471,7 +2471,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     return out;
   }
   var st=document.createElement('style');st.id='wmtStyle';document.head.appendChild(st);
-  function apply(){st.textContent=cssText();save()}
+  function apply(){st.textContent=cssText();save();if(window.__wmFit)window.__wmFit()}
 
   var cs=document.createElement('style');
   cs.textContent=
@@ -2629,6 +2629,37 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     if(ci!==lastCi){lastCi=ci;if(ci>=0)sel=cfg.tabs[ci];if(!drag&&!pd)render()}else updatePx();
   });
   apply();render();loop();
+})();
+</script>
+<script>
+/* watermark: geser otomatis per golongan supaya ikon bebas tidak terpotong tepi layar. Ikon Harga (bl1) & Kontak (bl3) sengaja dipotong kartunya, jadi tidak dihitung, tapi tetap ikut geser bersama golongannya agar X tetap sejajar */
+(function(){
+  var root=document.documentElement,G={tr:['tr1','tr2','tr3'],bl:['bl2']},M=8,t=0;
+  function over(g,cw){
+    var L=0,R=0;
+    G[g].forEach(function(k){
+      var e=document.querySelector('[data-wm="'+k+'"]');if(!e)return;
+      var u=e.querySelector('use')||e,r=u.getBoundingClientRect();if(!r.width)return;
+      var pad=e.getBoundingClientRect().width*.05;
+      L=Math.max(L,M-(r.left-pad));R=Math.max(R,(r.right+pad)-(cw-M));
+    });
+    return R>0&&L>0?(L-R)/2:R>0?-R:L>0?L:0;
+  }
+  function fit(){
+    root.style.setProperty('--wtr-fx','0px');root.style.setProperty('--wbl-fx','0px');
+    if(innerWidth<901)return;
+    var cw=root.clientWidth;
+    Object.keys(G).forEach(function(g){
+      var v='--w'+g+'-fx',fx=0;
+      /* diulang beberapa kali karena animasi muncul (scale) bisa membuat ukuran terukur sedikit beda */
+      for(var i=0;i<4;i++){var d=over(g,cw);if(Math.abs(d)<1)break;fx+=d;root.style.setProperty(v,Math.round(fx)+'px')}
+    });
+  }
+  window.__wmFit=fit;
+  function later(){clearTimeout(t);t=setTimeout(fit,120)}
+  addEventListener('resize',later);addEventListener('load',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+  fit();
 })();
 </script>
 </body>
