@@ -634,6 +634,11 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 [data-wm=bl1]{translate:var(--wbl-x,0px) var(--wbl1-y,0px)}
 [data-wm=bl2]{translate:var(--wbl-x,0px) var(--wbl2-y,0px)}
 [data-wm=bl3]{translate:var(--wbl-x,0px) var(--wbl3-y,0px)}
+/* posisi watermark final dari panel ?tweak (Reyhan, 2026-12-08) */
+@media (min-width:901px){:root{--wtr-x:-6px;--wtr-s:0.95;--wtr1-y:60px;--wtr2-y:41px;--wtr3-y:-9px;--wbl-x:39px;--wbl-s:0.95;--wbl1-y:-70px;--wbl2-y:145px;--wbl3-y:49px;}}
+@media (min-width:1086px){:root{--wtr-x:-5px;--wtr1-y:38px;--wtr2-y:43px;--wtr3-y:-2px;--wbl-s:0.95;}}
+@media (min-width:1200px){:root{--wtr-x:3px;--wtr1-y:11px;--wtr2-y:30px;--wtr3-y:-8px;--wbl-s:0.95;--wbl2-y:75px;--wbl3-y:77px;}}
+@media (min-width:1346px){:root{--wtr-x:137px;--wtr-s:1;--wtr1-y:43px;--wtr2-y:20px;--wtr3-y:22px;--wbl-s:1;--wbl2-y:48px;}}
 :root{--wbl-w:clamp(340px,32vw,500px);--wbl-bleed:clamp(40px,5vw,100px);--wbl-down:clamp(40px,4vw,70px)}
 /* ============ WATERMARK IKON SECTION (desktop & tablet lebar, saat menu burger tidak tampil) ============ */
 .wmh>.wm,.wm.wm-in{display:none}
