@@ -622,6 +622,9 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 }
 .avwa{background:var(--ink)!important;border:1.5px solid rgba(255,255,255,.22)!important;color:#3E9B68!important}
 .avwa svg{width:12px!important;height:12px!important}
+/* posisi watermark bisa digeser serentak per golongan (dipakai panel ?tweak) */
+.wmh>.wm{translate:var(--wtr-x,0px) var(--wtr-y,0px);scale:var(--wtr-s,1)}
+.wmc .wm,.faq-side .wm.wm-in,.close .wm.wm-in{translate:var(--wbl-x,0px) var(--wbl-y,0px);scale:var(--wbl-s,1)}
 /* ============ WATERMARK IKON SECTION (desktop & tablet lebar, saat menu burger tidak tampil) ============ */
 .wmh>.wm,.wm.wm-in{display:none}
 @media (min-width:901px){
@@ -2420,6 +2423,181 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
       .then(function(r){return r.ok?r.json():null}).then(function(d){ if(d&&d.length){d.sort(function(x,y){return (x.source==='ringkasan_chat')-(y.source==='ringkasan_chat')});box.innerHTML=d.map(card).join('')} }).catch(function(){});
   }
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(x){if(x[0].isIntersecting){io.disconnect();go()}},{rootMargin:'900px 0px'});io.observe(box)}else go();
+})();
+</script>
+<script>
+/* Tweak watermark: aktif hanya kalau URL ada ?tweak (pengunjung biasa tidak melihat apa-apa) */
+(function(){
+  if(!/[?&]tweak(=|&|$)/.test(location.search)) return;
+  var KEY='wmtweak.v1';
+  var G=[
+    {k:'tr',n:'Kanan atas',sel:'.wmh>.wm'},
+    {k:'bl',n:'Kiri bawah',sel:'.wmc .wm,.faq-side .wm.wm-in,.close .wm.wm-in'}
+  ];
+  var F=[['x','Geser kanan/kiri (px)',-1500,1500,5],['y','Geser bawah/atas (px)',-1500,1500,5],['s','Ukuran (%)',30,300,5]];
+  var cfg=null;
+  try{cfg=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(!cfg||!cfg.tabs||!cfg.tabs.length) cfg={tabs:[{min:901},{min:1100},{min:1366},{min:1600}],pos:null,hid:false};
+  cfg.tabs.forEach(function(t){t.tr=t.tr||{};t.bl=t.bl||{}});
+  var sel=null;
+  function sortTabs(){cfg.tabs.sort(function(a,b){return a.min-b.min})}
+  sortTabs();
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}}
+  function curIdx(){var w=innerWidth,r=-1;cfg.tabs.forEach(function(t,i){if(t.min<=w)r=i});return r}
+  function selIdx(){var i=cfg.tabs.indexOf(sel);return i<0?(sel=cfg.tabs[Math.max(0,curIdx())],cfg.tabs.indexOf(sel)):i}
+  function eff(i,g,k){for(var j=i;j>=0;j--){var v=cfg.tabs[j][g][k];if(v!=null)return v}return k==='s'?100:0}
+  function cssText(){
+    var out='';
+    cfg.tabs.forEach(function(t){
+      var p='';
+      G.forEach(function(g){
+        if(t[g.k].x!=null)p+='--w'+g.k+'-x:'+t[g.k].x+'px;';
+        if(t[g.k].y!=null)p+='--w'+g.k+'-y:'+t[g.k].y+'px;';
+        if(t[g.k].s!=null)p+='--w'+g.k+'-s:'+(t[g.k].s/100)+';';
+      });
+      if(p)out+='@media (min-width:'+t.min+'px){:root{'+p+'}}\n';
+    });
+    return out;
+  }
+  var st=document.createElement('style');st.id='wmtStyle';document.head.appendChild(st);
+  function apply(){st.textContent=cssText();save()}
+
+  var cs=document.createElement('style');
+  cs.textContent=
+  '#wmt{position:fixed;z-index:2147483000;width:292px;max-height:92vh;overflow:auto;background:#1c1a21;color:#f3f1f6;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);font:500 12.5px/1.4 system-ui,sans-serif;border:1px solid rgba(255,255,255,.14)}'+
+  '#wmt *{box-sizing:border-box}'+
+  '#wmt .h{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:grab;touch-action:none;user-select:none;border-bottom:1px solid rgba(255,255,255,.1);font-weight:700;font-size:13px}'+
+  '#wmt .h:active{cursor:grabbing}#wmt .h span{flex:1}'+
+  '#wmt button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:6px 10px;background:#34303c;color:#fff}'+
+  '#wmt button:hover{background:#443f4f}#wmt button.on{background:#225dcf}'+
+  '#wmt .b{padding:10px 12px;display:grid;gap:10px}'+
+  '#wmt .tabs{display:flex;flex-wrap:wrap;gap:5px}'+
+  '#wmt .note{color:#b9b4c4;font-size:11.5px}#wmt .warn{color:#ffd45e;font-size:11.5px}'+
+  '#wmt fieldset{border:1px solid rgba(255,255,255,.14);border-radius:11px;margin:0;padding:8px 10px;display:grid;gap:7px}'+
+  '#wmt legend{padding:0 6px;font-weight:700;color:#8fb2ff}'+
+  '#wmt .r{display:grid;grid-template-columns:1fr 62px;gap:3px 8px;align-items:center}'+
+  '#wmt .r label{grid-column:1/3;color:#cfcad9;font-size:11.5px}'+
+  '#wmt input[type=range]{width:100%;accent-color:#225dcf}'+
+  '#wmt input[type=number]{width:100%;background:#2a2631;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:7px;padding:4px 6px;font:inherit}'+
+  '#wmt .row{display:flex;gap:6px;flex-wrap:wrap}'+
+  '#wmt textarea{width:100%;height:92px;background:#121014;color:#cfe;border:1px solid rgba(255,255,255,.14);border-radius:8px;font:11px/1.35 ui-monospace,monospace;padding:6px}'+
+  '#wmtPill{position:fixed;z-index:2147483000;right:14px;bottom:14px;background:#225dcf;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:700 13px system-ui,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.35);cursor:pointer}'+
+  '.wmtO{position:absolute;z-index:2147482000;border:2px dashed #225dcf;background:rgba(34,93,207,.07);cursor:move;touch-action:none;border-radius:10px}'+
+  '.wmtO[data-g=bl]{border-color:#e0382d;background:rgba(224,56,45,.07)}'+
+  '.wmtO i{position:absolute;left:6px;top:6px;font:700 11px system-ui,sans-serif;font-style:normal;color:#fff;background:#225dcf;border-radius:6px;padding:2px 7px}'+
+  '.wmtO[data-g=bl] i{background:#e0382d}';
+  document.head.appendChild(cs);
+
+  var box=document.createElement('div');box.id='wmt';
+  var pill=document.createElement('button');pill.id='wmtPill';pill.type='button';pill.textContent='Tweak WM';
+  var ovc=document.createElement('div');ovc.style.cssText='position:absolute;left:0;top:0;width:0;height:0';
+  document.body.appendChild(ovc);document.body.appendChild(box);document.body.appendChild(pill);
+
+  function place(){
+    var p=cfg.pos||{right:14,top:14};
+    if(p.left!=null){box.style.left=Math.min(Math.max(0,p.left),innerWidth-120)+'px';box.style.top=Math.min(Math.max(0,p.top),innerHeight-60)+'px';box.style.right='auto'}
+    else{box.style.right=p.right+'px';box.style.top=p.top+'px';box.style.left='auto'}
+  }
+  function fieldVal(g,k){return eff(selIdx(),g,k)}
+  function render(){
+    var i=selIdx(),ci=curIdx(),h='';
+    h+='<div class="h" id="wmtH"><span>Tweak watermark</span><button type="button" id="wmtHide" title="Sembunyikan panel">Sembunyikan</button></div><div class="b">';
+    h+='<div class="note">Lebar layar sekarang <b>'+innerWidth+'px</b>. '+(ci<0?'Watermark hanya tampil di 901px ke atas.':'Tab aktif sekarang: <b>'+cfg.tabs[ci].min+'px+</b>')+'</div>';
+    h+='<div class="tabs">';
+    cfg.tabs.forEach(function(t,j){h+='<button type="button" data-t="'+j+'" class="'+(j===i?'on':'')+'">'+t.min+'px+</button>'});
+    h+='<button type="button" id="wmtAdd" title="Tambah golongan px baru">+ tab</button></div>';
+    if(ci>=0&&ci!==i)h+='<div class="warn">Tab ini baru kelihatan hasilnya kalau lebar layar ≥ '+cfg.tabs[i].min+'px (dan di bawah tab berikutnya). Ubah lebar jendela untuk melihatnya.</div>';
+    h+='<div class="r"><label>Mulai dari lebar (px) untuk tab ini</label><input type="number" id="wmtMin" min="901" max="4000" step="1" value="'+cfg.tabs[i].min+'"'+(i===0?' disabled':'')+'><button type="button" id="wmtDel" '+(cfg.tabs.length<2||i===0?'disabled':'')+'>Hapus tab</button></div>';
+    G.forEach(function(g){
+      h+='<fieldset><legend>'+g.n+'</legend>';
+      F.forEach(function(f){
+        h+='<div class="r"><label>'+f[1]+'</label><input type="range" data-g="'+g.k+'" data-f="'+f[0]+'" min="'+f[2]+'" max="'+f[3]+'" step="'+f[4]+'" value="'+fieldVal(g.k,f[0])+'"><input type="number" data-g="'+g.k+'" data-f="'+f[0]+'" value="'+fieldVal(g.k,f[0])+'"></div>';
+      });
+      h+='</fieldset>';
+    });
+    h+='<div class="note">Tarik kotak putus-putus di halaman (biru = kanan atas, merah = kiri bawah). Semua ikon satu golongan ikut bergerak bersamaan.</div>';
+    h+='<div class="row"><button type="button" id="wmtReset">Reset tab ini</button><button type="button" id="wmtCopy">Salin hasil</button></div>';
+    h+='<textarea id="wmtOut" readonly placeholder="Hasil CSS muncul di sini setelah klik Salin hasil"></textarea></div>';
+    box.innerHTML=h;
+    box.style.display=cfg.hid?'none':'block';pill.style.display=cfg.hid?'block':'none';
+    place();
+  }
+  function setVal(g,k,v){
+    var t=cfg.tabs[selIdx()];v=+v;if(isNaN(v))return;t[g][k]=v;apply();
+  }
+  function sync(){
+    box.querySelectorAll('input[data-g]').forEach(function(el){if(document.activeElement!==el)el.value=fieldVal(el.dataset.g,el.dataset.f)});
+  }
+  box.addEventListener('input',function(e){
+    var el=e.target;
+    if(el.dataset&&el.dataset.g){setVal(el.dataset.g,el.dataset.f,el.value);box.querySelectorAll('input[data-g="'+el.dataset.g+'"][data-f="'+el.dataset.f+'"]').forEach(function(o){if(o!==el)o.value=el.value})}
+  });
+  box.addEventListener('change',function(e){
+    if(e.target.id==='wmtMin'){var t=cfg.tabs[selIdx()];t.min=Math.max(901,Math.round(+e.target.value)||901);sortTabs();apply();render()}
+  });
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.t!=null){sel=cfg.tabs[+b.dataset.t];render();return}
+    if(b.id==='wmtHide'){cfg.hid=true;save();render()}
+    else if(b.id==='wmtAdd'){var last=cfg.tabs[cfg.tabs.length-1].min;var t={min:last+300,tr:{},bl:{}};cfg.tabs.push(t);sel=t;sortTabs();apply();render()}
+    else if(b.id==='wmtDel'){var i=selIdx();if(i>0){cfg.tabs.splice(i,1);sel=cfg.tabs[Math.min(i,cfg.tabs.length-1)];apply();render()}}
+    else if(b.id==='wmtReset'){var t=cfg.tabs[selIdx()];t.tr={};t.bl={};apply();render()}
+    else if(b.id==='wmtCopy'){
+      var txt=cssText()||'/* belum ada perubahan */';var ta=box.querySelector('#wmtOut');ta.value=txt;ta.select();
+      try{navigator.clipboard.writeText(txt);b.textContent='Tersalin ✓'}catch(er){try{document.execCommand('copy');b.textContent='Tersalin ✓'}catch(e2){}}
+      setTimeout(function(){b.textContent='Salin hasil'},1600);
+    }
+  });
+  pill.addEventListener('click',function(){cfg.hid=false;save();render()});
+
+  /* geser kartu panel */
+  var pd=null;
+  box.addEventListener('pointerdown',function(e){
+    var h=e.target.closest('#wmtH');if(!h||e.target.closest('button'))return;
+    var r=box.getBoundingClientRect();pd={dx:e.clientX-r.left,dy:e.clientY-r.top};h.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+  box.addEventListener('pointermove',function(e){
+    if(!pd)return;cfg.pos={left:e.clientX-pd.dx,top:e.clientY-pd.dy};place();
+  });
+  function pend(){if(pd){pd=null;save()}}
+  box.addEventListener('pointerup',pend);box.addEventListener('pointercancel',pend);
+
+  /* kotak geser di atas ikon watermark */
+  var ovs=[],drag=null;
+  function ov(i){
+    if(ovs[i])return ovs[i];
+    var d=document.createElement('div');d.className='wmtO';d.innerHTML='<i></i>';ovc.appendChild(d);
+    d.addEventListener('pointerdown',function(e){
+      drag={g:d.dataset.g,x:e.clientX,y:e.clientY,t:cfg.tabs[selIdx()]};
+      drag.vx=eff(selIdx(),drag.g,'x');drag.vy=eff(selIdx(),drag.g,'y');
+      d.setPointerCapture(e.pointerId);e.preventDefault();
+    });
+    d.addEventListener('pointermove',function(e){
+      if(!drag)return;
+      drag.t[drag.g].x=Math.round(drag.vx+e.clientX-drag.x);
+      drag.t[drag.g].y=Math.round(drag.vy+e.clientY-drag.y);
+      apply();sync();
+    });
+    var end=function(){drag=null};d.addEventListener('pointerup',end);d.addEventListener('pointercancel',end);
+    return ovs[i]=d;
+  }
+  function loop(){
+    var n=0;
+    if(!cfg.hid){
+      G.forEach(function(g){
+        document.querySelectorAll(g.sel).forEach(function(el){
+          var r=el.getBoundingClientRect();if(r.width<2||r.height<2)return;
+          var d=ov(n++);d.dataset.g=g.k;d.firstChild.textContent=g.n;
+          d.style.display='block';d.style.left=(r.left+scrollX)+'px';d.style.top=(r.top+scrollY)+'px';d.style.width=r.width+'px';d.style.height=r.height+'px';
+        });
+      });
+    }
+    for(var i=n;i<ovs.length;i++)ovs[i].style.display='none';
+    requestAnimationFrame(loop);
+  }
+  var lastW=innerWidth;
+  addEventListener('resize',function(){if(innerWidth!==lastW){lastW=innerWidth;if(!drag&&!pd)render()}});
+  apply();render();loop();
 })();
 </script>
 </body>
