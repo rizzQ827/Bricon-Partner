@@ -524,13 +524,14 @@ body.ready .hA .h1 .stb,.rvjs-off .hA .h1 .stb{background-size:100% 100%;color:v
 .tf > *{position:relative}
 .stars .s0{opacity:.22}.stars .sh{position:relative;display:inline-block;width:20px;height:20px}.stars .sh svg{position:absolute;inset:0}.stars .sh svg+svg{clip-path:inset(0 50% 0 0)}.stars .sh svg:first-child{opacity:.22}
 .tf.tf-rk blockquote{font-size:clamp(17px,1.7vw,20px);font-weight:500;line-height:1.55;color:rgba(255,255,255,.92)}
+.avwa{position:absolute;top:-5px;right:-7px;width:20px;height:20px;border-radius:50%;background:#25d366;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;color:#fff;cursor:help;outline:0}.avwa svg{width:11px;height:11px}.avwa::after{content:attr(data-tip);position:absolute;left:-10px;bottom:calc(100% + 9px);width:178px;padding:8px 11px;border-radius:12px;background:#fff;color:var(--ink);font-size:12px;font-weight:600;line-height:1.4;font-style:normal;letter-spacing:0;text-transform:none;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .18s,transform .18s;z-index:5}.avwa:hover::after,.avwa:focus::after,.avwa:focus-visible::after{opacity:1;transform:none}
 .rk-note{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:-6px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.25);font-size:11.5px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.72)}.rk-note svg{width:13px;height:13px;color:#25d366;flex:none}
 .qm{width:40px;height:40px;color:var(--yellow)}.qm.qc{float:right;display:block;width:40px;height:40px;margin:-1px 0 0 14px}
 .stars{display:flex;gap:3px;color:var(--yellow)}
 .stars svg{width:20px;height:20px}
 .tf blockquote{margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.45;font-weight:600;letter-spacing:-.01em}
 .tf footer{display:flex;align-items:center;gap:12px;padding-top:18px;margin-top:auto;border-top:1px solid rgba(255,255,255,.14)}
-.av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:var(--yellow);flex:none}
+.av{position:relative;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:var(--yellow);flex:none}
 .av svg{width:20px;height:20px}
 .tf footer b{display:block;font-size:16px}
 .tf footer small{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:2px}
@@ -1441,9 +1442,8 @@ body{-webkit-touch-callout:none}
       <figure class="tf tf-rk" style="margin:0">
         <span class="ptag"><svg><use href="#i-bata"/></svg>Bata Ringan</span>
         <div class="stars" role="img" aria-label="Perkiraan 4 dari 5 bintang"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="s0"><use href="#i-star"/></svg></div>
-        <span class="rk-note"><svg><use href="#i-wa"/></svg>Ringkasan dari chat WhatsApp · bintang perkiraan</span>
-        <blockquote>Pesan 1 truk bata ringan 60x20x10 lewat WA. Admin cepat membalas, invoice dikirim jelas, dan pembayaran lewat transfer. Pengiriman sempat mundur beberapa hari karena kendala di pabrik, tapi admin kabari terus dan barang akhirnya sampai di lokasi. Terima kasih.</blockquote>
-        <footer><span class="av"><svg><use href="#i-user"/></svg></span><span><b>Bu Asriani</b><small><svg width="11" height="11" style="color:var(--yellow)"><use href="#i-pin"/></svg>Bareng, Jombang</small></span></footer>
+        <blockquote>Pesan 1 truk bata ringan lewat WA. Admin cepat membalas dan invoice jelas. Pengiriman sempat mundur karena kendala pabrik, tapi admin terus mengabari sampai barang tiba. Terima kasih.</blockquote>
+        <footer><span class="av"><svg><use href="#i-user"/></svg><i class="avwa" tabindex="0" role="img" aria-label="Ringkasan dari chat WhatsApp · bintang perkiraan" data-tip="Ringkasan dari chat WhatsApp · bintang perkiraan"><svg><use href="#i-wa"/></svg></i></span><span><b>Bu Asriani</b><small><svg width="11" height="11" style="color:var(--yellow)"><use href="#i-pin"/></svg>Bareng, Jombang</small></span></footer>
       </figure>
 
     </div>
@@ -2391,8 +2391,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     return '<figure class="tf'+(rk?' tf-rk':'')+'" style="margin:0"><span class="ptag"><svg><use href="#i-'+(pn?'panel':'bata')+'"/></svg>'+(pn?'Panel Lantai':'Bata Ringan')+'</span>'+
       (rk?'':'<svg class="qm" aria-hidden="true"><use href="#i-qo"/></svg>')+
       '<div class="stars" role="img" aria-label="'+(rk?'Perkiraan ':'')+String(r).replace('.',',')+' dari 5 bintang">'+stars(r)+'</div>'+
-      (rk?'<span class="rk-note"><svg><use href="#i-wa"/></svg>Ringkasan dari chat WhatsApp · bintang perkiraan</span>':'')+
-      '<blockquote>'+qt+'</blockquote><footer><span class="av"><svg><use href="#i-user"/></svg></span><span><b>'+e(t.display_name)+'</b><small><svg width="11" height="11" style="color:var(--yellow)"><use href="#i-pin"/></svg>'+e(lok(t.kabupaten))+'</small></span></footer></figure>';
+      '<blockquote>'+qt+'</blockquote><footer><span class="av"><svg><use href="#i-user"/></svg>'+(rk?'<i class="avwa" tabindex="0" role="img" aria-label="Ringkasan dari chat WhatsApp · bintang perkiraan" data-tip="Ringkasan dari chat WhatsApp · bintang perkiraan"><svg><use href="#i-wa"/></svg></i>':'')+'</span><span><b>'+e(t.display_name)+'</b><small><svg width="11" height="11" style="color:var(--yellow)"><use href="#i-pin"/></svg>'+e(lok(t.kabupaten))+'</small></span></footer></figure>';
   }
   function go(){ if(done) return; done=true;
     fetch('https://stfvhqexiftkwszihaxf.supabase.co/rest/v1/rpc/ulasan_publik',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:'{}'})
