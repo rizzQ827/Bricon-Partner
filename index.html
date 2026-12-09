@@ -1298,8 +1298,21 @@ body{-webkit-touch-callout:none}
 .cloud.dg .city{pointer-events:none}
 .cloud-in{display:flex;flex-wrap:nowrap;gap:8px;flex:none;padding:0 14px 0 0}
 /* microbubble: teks rata bawah, gambar mengisi ruang di atas teks (ukuran dinamis) */
-/* microbubble: lingkaran dibagi 4 (+). Pusat 17% jari-jari di dalam pojok kanan atas kartu, jadi yang terlihat kira-kira 70% kiri bawah, 15% kanan bawah, 15% kiri atas; kanan atas dipotong. Ukuran dihitung JS (fitMB) dari ruang kosong di atas teks */
-.t-mb>img{position:absolute;inset:auto;margin:0;max-width:none;width:var(--mbd,48cqw);height:var(--mbd,48cqw);aspect-ratio:1;top:calc(var(--mbd,48cqw)*-.415);right:calc(var(--mbd,48cqw)*-.415);border-radius:50%;object-fit:cover;clip-path:polygon(0 0,50% 0,50% 50%,100% 50%,100% 100%,0 100%)}
+/* microbubble: posisi & ukuran lingkaran hasil setelan Reyhan per lebar layar (cqw = % lebar kartu; pusat lingkaran X,Y dari pojok kiri atas kartu), lingkaran penuh */
+.t-mb>img{position:absolute;inset:auto;margin:0;max-width:none;width:var(--mbd,90cqw);height:var(--mbd,90cqw);aspect-ratio:1;left:calc(var(--mbx,86cqw) - var(--mbd,90cqw)/2);top:calc(var(--mby,14cqw) - var(--mbd,90cqw)/2);right:auto;bottom:auto;border-radius:50%;object-fit:cover}
+@media (min-width:0px){.t-mb{--mbx:88.3cqw;--mby:15.6cqw;--mbd:90.5cqw}}
+@media (min-width:390px){.t-mb{--mbx:84.3cqw;--mby:14cqw;--mbd:89.9cqw}}
+@media (min-width:430px){.t-mb{--mbx:84.9cqw;--mby:13.3cqw;--mbd:92.3cqw}}
+@media (min-width:520px){.t-mb{--mbx:86.8cqw;--mby:14.4cqw;--mbd:97.3cqw}}
+@media (min-width:600px){.t-mb{--mbx:84.5cqw;--mby:19.1cqw;--mbd:89.9cqw}}
+@media (min-width:700px){.t-mb{--mbx:80.7cqw;--mby:16cqw;--mbd:86cqw}}
+@media (min-width:768px){.t-mb{--mbx:79.7cqw;--mby:8.6cqw;--mbd:78.2cqw}}
+@media (min-width:820px){.t-mb{--mbx:82.6cqw;--mby:7.3cqw;--mbd:76.4cqw}}
+@media (min-width:901px){.t-mb{--mbx:87.1cqw;--mby:19.8cqw;--mbd:110.3cqw}}
+@media (min-width:960px){.t-mb{--mbx:87.1cqw;--mby:19.2cqw;--mbd:110.1cqw}}
+@media (min-width:1024px){.t-mb{--mbx:85.4cqw;--mby:14.9cqw;--mbd:94cqw}}
+@media (min-width:1100px){.t-mb{--mbx:82.6cqw;--mby:15.4cqw;--mbd:77.8cqw}}
+@media (min-width:1200px){.t-mb{--mbx:81.9cqw;--mby:12.6cqw;--mbd:69.4cqw}}
 .t-mb>.in{flex:1;justify-content:flex-end;padding-top:0}
 .t-mb>.in .marq{margin-top:0!important}
 @media (max-width:700px){.t-mb>.in{padding-top:52cqw}}
@@ -2662,12 +2675,6 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
   });
   apply();render();loop();
 })();
-</script>
-<script>
-/* gambar microbubble mengisi ruang kosong di atas judul: tinggi terlihat = 1,17 x jari-jari */
-(function(){var t=document.querySelector('.t-mb');if(!t)return;var img=t.querySelector(':scope>img'),h=t.querySelector('h3');if(!img||!h)return;
-function fit(){var W=t.clientWidth;if(!W)return;var gap=Math.max(14,W*.035);var H=h.getBoundingClientRect().top-t.getBoundingClientRect().top-gap;var r=Math.min(H,W*.62)/1.17;r=Math.max(r,W*.12);t.style.setProperty('--mbd',Math.round(r*2)+'px')}
-fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(t);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit)})();
 </script>
 </body>
 </html>
