@@ -2731,7 +2731,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     if(ci>=0&&ci!==i)h+='<div class="warn">Tab ini baru kelihatan di layar kalau lebar ≥ '+t.min+'px (dan di bawah tab berikutnya).</div>';
     h+='<div class="r"><label>Mulai dari lebar (px) untuk tab ini</label><input type="number" id="mbtMin" min="200" max="4000" step="1" value="'+t.min+'"'+(i===0?' disabled':'')+'><button type="button" id="mbtDel" '+(cfg.tabs.length<2||i===0?'disabled':'')+'>Hapus tab</button></div>';
     h+=fld('x','X: titik tengah dari kiri (% lebar kartu)',-50,150,r1(t.x))+fld('y','Y: titik tengah dari atas (% lebar kartu)',-100,150,r1(t.y))+fld('d','Ukuran lingkaran (% lebar kartu)',10,220,r1(t.d));
-    h+='<div class="note">Atau tarik langsung: geser di kartu untuk memindah, titik biru untuk ukuran. Titik merah = pusat lingkaran.</div>';
+    h+='<div class="note">Atau tarik langsung: geser di kartu untuk memindah, titik biru (atau scroll mouse di kartu) untuk ukuran. Titik merah = pusat lingkaran.</div>';
     h+='<div class="row"><button type="button" id="mbtGo">Ke kartu</button><button type="button" id="mbtReset">Reset tab ini</button><button type="button" id="mbtAll">Hapus semua tab</button><button type="button" id="mbtCopy">Salin hasil</button></div>';
     h+='<textarea id="mbtOut" readonly placeholder="Hasil CSS muncul di sini setelah klik Salin hasil"></textarea></div>';
     box.innerHTML=h;box.style.display=cfg.hid?'none':'block';pill.style.display=cfg.hid?'block':'none';ov.style.display=cfg.hid?'none':'block';
@@ -2749,8 +2749,8 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     var t=cfg.tabs[selIdx()],W=T.clientWidth,H=T.clientHeight,cx=t.x/100*W,cy=t.y/100*W,rr=t.d/200*W,m=22,best=null;
     oc.style.left=cx+'px';oc.style.top=cy+'px';
     /* titik ukuran: di tepi lingkaran pada sudut pertama yang masih berada di dalam kartu (supaya selalu kelihatan dan bisa diraih) */
-    [135,225,45,315,180,90,0,270].some(function(g){var a=g*Math.PI/180,x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;if(x>=m&&x<=W-m&&y>=m&&y<=H-m){best={a:a,x:x,y:y};return true}});
-    if(!best){var a=Math.PI*3/4;best={a:a,x:Math.min(W-m,Math.max(m,cx+Math.cos(a)*rr)),y:Math.min(H-m,Math.max(m,cy+Math.sin(a)*rr))}}
+    [HA*180/Math.PI,135,225,45,315,180,90,0,270].some(function(g){var a=g*Math.PI/180,x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;if(x>=m&&x<=W-m&&y>=m&&y<=H-m){best={a:a,x:x,y:y};return true}});
+    if(!best){var a=HA;best={a:a,x:Math.min(W-m,Math.max(m,cx+Math.cos(a)*rr)),y:Math.min(H-m,Math.max(m,cy+Math.sin(a)*rr))}}
     HA=best.a;oh.style.left=best.x+'px';oh.style.top=best.y+'px';
   }
   function sync(){var t=cfg.tabs[selIdx()];box.querySelectorAll('input[data-f]').forEach(function(el){if(document.activeElement!==el)el.value=r1(t[el.dataset.f])})}
@@ -2783,10 +2783,12 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
   ov.addEventListener('pointermove',function(e){if(!dg||dg.m!=='mv')return;var q=pt(e),t=cfg.tabs[selIdx()],W=T.clientWidth;
     t.x=r1(dg.vx+(q.x-dg.x)/W*100);t.y=r1(dg.vy+(q.y-dg.y)/W*100);apply();sync()});
   /* ukuran: tarik titik biru; selisih gerak diproyeksikan ke arah keluar lingkaran, jadi tetap benar walau titik ada di tepi kartu */
-  oh.addEventListener('pointerdown',function(e){e.stopPropagation();var q=pt(e),t=cfg.tabs[selIdx()];dg={m:'rs',x:q.x,y:q.y,vd:t.d,ux:Math.cos(HA),uy:Math.sin(HA)};oh.setPointerCapture(e.pointerId);e.preventDefault()});
-  oh.addEventListener('pointermove',function(e){if(!dg||dg.m!=='rs')return;var q=pt(e),t=cfg.tabs[selIdx()],W=T.clientWidth;
-    var dl=((q.x-dg.x)*dg.ux+(q.y-dg.y)*dg.uy)*2/W*100;t.d=r1(Math.min(220,Math.max(10,dg.vd+dl)));apply();sync()});
+  oh.addEventListener('pointerdown',function(e){e.stopPropagation();var q=pt(e),t=cfg.tabs[selIdx()],W=T.clientWidth;
+    dg={m:'rs',off:Math.hypot(q.x-t.x/100*W,q.y-t.y/100*W)-t.d/200*W};oh.setPointerCapture(e.pointerId);e.preventDefault()});
+  oh.addEventListener('pointermove',function(e){if(!dg||dg.m!=='rs')return;var q=pt(e),t=cfg.tabs[selIdx()],W=T.clientWidth,cx=t.x/100*W,cy=t.y/100*W;
+    t.d=r1(Math.min(220,Math.max(10,(Math.hypot(q.x-cx,q.y-cy)-dg.off)*2/W*100)));HA=Math.atan2(q.y-cy,q.x-cx);apply();sync()});
   oh.addEventListener('pointerup',function(){dg=null});oh.addEventListener('pointercancel',function(){dg=null});
+  ov.addEventListener('wheel',function(e){e.preventDefault();var t=cfg.tabs[selIdx()];t.d=r1(Math.min(220,Math.max(10,t.d*(e.deltaY<0?1.03:0.97))));apply();sync()},{passive:false});
   function dend(){dg=null}ov.addEventListener('pointerup',dend);ov.addEventListener('pointercancel',dend);
   var lastW=innerWidth,lastCi=curIdx();
   addEventListener('resize',function(){if(innerWidth===lastW)return;lastW=innerWidth;var ci=curIdx();
