@@ -2711,7 +2711,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
   '#mbtPill{position:fixed;z-index:2147483000;right:14px;bottom:14px;background:#225dcf;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:700 13px system-ui,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.35);cursor:pointer}'+
   '#mbtO{position:absolute;inset:0;z-index:60;cursor:move;touch-action:none;outline:2px dashed #225dcf;outline-offset:-2px}'+
   '#mbtO .c{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#e0382d;border:2px solid #fff;pointer-events:none}'+
-  '#mbtO .hd{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#225dcf;border:2px solid #fff;cursor:nwse-resize;box-shadow:0 2px 8px #0008}';
+  '#mbtO .hd{position:absolute;z-index:2;touch-action:none;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#225dcf;border:2px solid #fff;cursor:nwse-resize;box-shadow:0 2px 8px #0008}';
   document.head.appendChild(cs);
   var box=document.createElement('div');box.id='mbt';
   var pill=document.createElement('button');pill.id='mbtPill';pill.type='button';
@@ -2744,10 +2744,14 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     if(cp){var ok=ci>=0&&w>cfg.tabs[ci].min&&!cfg.tabs.some(function(x){return x.min===w});cp.disabled=!ok;cp.textContent='📍 Checkpoint di '+w+'px'+(ok?'':' (naikkan lebar dulu)')}
     pill.textContent='Tweak MB · '+w+'px';
   }
+  var HA=Math.PI*3/4;
   function paintOv(){
-    var t=cfg.tabs[selIdx()],W=T.clientWidth,H=T.clientHeight,cx=t.x/100*W,cy=t.y/100*W,rr=t.d/200*W,a=Math.PI*3/4;
+    var t=cfg.tabs[selIdx()],W=T.clientWidth,H=T.clientHeight,cx=t.x/100*W,cy=t.y/100*W,rr=t.d/200*W,m=22,best=null;
     oc.style.left=cx+'px';oc.style.top=cy+'px';
-    oh.style.left=Math.min(W-14,Math.max(14,cx+Math.cos(a)*rr))+'px';oh.style.top=Math.min(H-14,Math.max(14,cy+Math.sin(a)*rr))+'px';
+    /* titik ukuran: di tepi lingkaran pada sudut pertama yang masih berada di dalam kartu (supaya selalu kelihatan dan bisa diraih) */
+    [135,225,45,315,180,90,0,270].some(function(g){var a=g*Math.PI/180,x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;if(x>=m&&x<=W-m&&y>=m&&y<=H-m){best={a:a,x:x,y:y};return true}});
+    if(!best){var a=Math.PI*3/4;best={a:a,x:Math.min(W-m,Math.max(m,cx+Math.cos(a)*rr)),y:Math.min(H-m,Math.max(m,cy+Math.sin(a)*rr))}}
+    HA=best.a;oh.style.left=best.x+'px';oh.style.top=best.y+'px';
   }
   function sync(){var t=cfg.tabs[selIdx()];box.querySelectorAll('input[data-f]').forEach(function(el){if(document.activeElement!==el)el.value=r1(t[el.dataset.f])})}
   function apply(){st.textContent=cssText();save();paintOv()}
@@ -2774,11 +2778,15 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
   function pend(){if(pd){pd=null;save()}}box.addEventListener('pointerup',pend);box.addEventListener('pointercancel',pend);
   var dg=null;
   function pt(e){var r=T.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-  ov.addEventListener('pointerdown',function(e){var q=pt(e),t=cfg.tabs[selIdx()];dg={m:e.target===oh?'rs':'mv',x:q.x,y:q.y,vx:t.x,vy:t.y};ov.setPointerCapture(e.pointerId);e.preventDefault()});
-  ov.addEventListener('pointermove',function(e){if(!dg)return;var q=pt(e),t=cfg.tabs[selIdx()],W=T.clientWidth;
-    if(dg.m==='mv'){t.x=r1(dg.vx+(q.x-dg.x)/W*100);t.y=r1(dg.vy+(q.y-dg.y)/W*100)}
-    else{t.d=r1(Math.min(220,Math.max(10,Math.hypot(q.x-t.x/100*W,q.y-t.y/100*W)*2/W*100)))}
-    apply();sync()});
+  /* geser lingkaran: tarik di mana saja di kartu */
+  ov.addEventListener('pointerdown',function(e){if(e.target===oh)return;var q=pt(e),t=cfg.tabs[selIdx()];dg={m:'mv',x:q.x,y:q.y,vx:t.x,vy:t.y};ov.setPointerCapture(e.pointerId);e.preventDefault()});
+  ov.addEventListener('pointermove',function(e){if(!dg||dg.m!=='mv')return;var q=pt(e),t=cfg.tabs[selIdx()],W=T.clientWidth;
+    t.x=r1(dg.vx+(q.x-dg.x)/W*100);t.y=r1(dg.vy+(q.y-dg.y)/W*100);apply();sync()});
+  /* ukuran: tarik titik biru; selisih gerak diproyeksikan ke arah keluar lingkaran, jadi tetap benar walau titik ada di tepi kartu */
+  oh.addEventListener('pointerdown',function(e){e.stopPropagation();var q=pt(e),t=cfg.tabs[selIdx()];dg={m:'rs',x:q.x,y:q.y,vd:t.d,ux:Math.cos(HA),uy:Math.sin(HA)};oh.setPointerCapture(e.pointerId);e.preventDefault()});
+  oh.addEventListener('pointermove',function(e){if(!dg||dg.m!=='rs')return;var q=pt(e),t=cfg.tabs[selIdx()],W=T.clientWidth;
+    var dl=((q.x-dg.x)*dg.ux+(q.y-dg.y)*dg.uy)*2/W*100;t.d=r1(Math.min(220,Math.max(10,dg.vd+dl)));apply();sync()});
+  oh.addEventListener('pointerup',function(){dg=null});oh.addEventListener('pointercancel',function(){dg=null});
   function dend(){dg=null}ov.addEventListener('pointerup',dend);ov.addEventListener('pointercancel',dend);
   var lastW=innerWidth,lastCi=curIdx();
   addEventListener('resize',function(){if(innerWidth===lastW)return;lastW=innerWidth;var ci=curIdx();
