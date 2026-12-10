@@ -2685,10 +2685,12 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
   var cfg=null;try{cfg=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
   if(!cfg||!cfg.tabs||!cfg.tabs.length) cfg={tabs:[{min:320,x:D.x,y:D.y,d:D.d}],pos:null,hid:false};
   var sel=null;
+  /* lebar yang benar-benar dilihat CSS (media query), bukan innerWidth yang kadang beda dengan inspect */
+  function tw(){for(var x=innerWidth+8;x>innerWidth-16;x--){if(matchMedia('(min-width:'+x+'px)').matches)return x}return innerWidth}
   function r1(n){return Math.round(n*10)/10}
   function sortTabs(){cfg.tabs.sort(function(a,b){return a.min-b.min})}sortTabs();
   function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}}
-  function curIdx(){var w=innerWidth,r=-1;cfg.tabs.forEach(function(t,i){if(t.min<=w)r=i});return r}
+  function curIdx(){var w=tw(),r=-1;cfg.tabs.forEach(function(t,i){if(t.min<=w)r=i});return r}
   function selIdx(){var i=cfg.tabs.indexOf(sel);if(i<0){sel=cfg.tabs[Math.max(0,curIdx())];i=cfg.tabs.indexOf(sel)}return i}
   function lab(j){var a=cfg.tabs[j].min,n=cfg.tabs[j+1];return n?a+' – '+(n.min-1):a+'px ke atas'}
   function cssText(){return cfg.tabs.map(function(t){return '@media (min-width:'+t.min+'px){.t-mb{--mbx:'+r1(t.x)+'cqw;--mby:'+r1(t.y)+'cqw;--mbd:'+r1(t.d)+'cqw}}'}).join('\n')}
@@ -2725,7 +2727,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
   function render(){
     var i=selIdx(),ci=curIdx(),t=cfg.tabs[i],h='';
     h+='<div class="h" id="mbtH"><span>Tweak microbubble</span><button type="button" id="mbtHide">Sembunyikan</button></div><div class="b">';
-    h+='<div class="px"><b id="mbtPx">'+innerWidth+'</b><span>px, lebar layar sekarang</span></div><div class="note" id="mbtAct"></div><div class="tabs">';
+    h+='<div class="px"><b id="mbtPx">'+tw()+'</b><span>px, lebar layar sekarang</span></div><div class="note" id="mbtAct"></div><div class="tabs">';
     cfg.tabs.forEach(function(x,j){h+='<button type="button" data-t="'+j+'" class="'+(j===i?'on':'')+'">'+lab(j)+'</button>'});
     h+='</div><button type="button" id="mbtCp" class="cp"></button><div class="note">Mulai dari 320px, naikkan lebar jendela pelan-pelan dan atur lingkaran. Tekan Checkpoint untuk tab baru mulai dari lebar sekarang ke atas (sampai dibatasi tab berikutnya). Tab baru meneruskan setelan tab sebelumnya.</div>';
     if(ci>=0&&ci!==i)h+='<div class="warn">Tab ini baru kelihatan di layar kalau lebar ≥ '+t.min+'px (dan di bawah tab berikutnya).</div>';
@@ -2735,17 +2737,20 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     h+='<div class="row"><button type="button" id="mbtGo">Ke kartu</button><button type="button" id="mbtReset">Reset tab ini</button><button type="button" id="mbtAll">Hapus semua tab</button><button type="button" id="mbtCopy">Salin hasil</button></div>';
     h+='<textarea id="mbtOut" readonly placeholder="Hasil CSS muncul di sini setelah klik Salin hasil"></textarea></div>';
     box.innerHTML=h;box.style.display=cfg.hid?'none':'block';pill.style.display=cfg.hid?'block':'none';ov.style.display=cfg.hid?'none':'block';
-    place();updatePx();
+    place();updatePx();preview();
   }
   function updatePx(){
-    var w=innerWidth,ci=curIdx(),e=box.querySelector('#mbtPx');if(e)e.textContent=w;
+    var w=tw(),ci=curIdx(),e=box.querySelector('#mbtPx');if(e)e.textContent=w;
     var a=box.querySelector('#mbtAct');if(a)a.innerHTML=ci<0?'Di bawah tab pertama (320px), memakai setelan bawaan web.':'Tab aktif sekarang: <b>'+lab(ci)+'</b>';
     var cp=box.querySelector('#mbtCp');
     if(cp){var ok=ci>=0&&w>cfg.tabs[ci].min&&!cfg.tabs.some(function(x){return x.min===w});cp.disabled=!ok;cp.textContent='📍 Checkpoint di '+w+'px'+(ok?'':' (naikkan lebar dulu)')}
     pill.textContent='Tweak MB · '+w+'px';
   }
   var HA=Math.PI*3/4;
+  /* pratinjau: kartu selalu menampilkan setelan tab yang dipilih (tidak tergantung media query), supaya gambar ikut bergerak bersama titik */
+  function preview(){var t=cfg.tabs[selIdx()];['x','y','d'].forEach(function(k){var n='--mb'+k;if(cfg.hid)T.style.removeProperty(n);else T.style.setProperty(n,r1(t[k])+'cqw')})}
   function paintOv(){
+    preview();
     var t=cfg.tabs[selIdx()],W=T.clientWidth,H=T.clientHeight,cx=t.x/100*W,cy=t.y/100*W,rr=t.d/200*W,m=22,best=null;
     oc.style.left=cx+'px';oc.style.top=cy+'px';
     /* titik ukuran: di tepi lingkaran pada sudut pertama yang masih berada di dalam kartu (supaya selalu kelihatan dan bisa diraih) */
@@ -2763,7 +2768,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
     if(b.dataset.t!=null){sel=cfg.tabs[+b.dataset.t];render();paintOv();return}
     if(b.id==='mbtHide'){cfg.hid=true;save();render()}
     else if(b.id==='mbtGo'){T.scrollIntoView({block:'center',behavior:'smooth'})}
-    else if(b.id==='mbtCp'){var w=innerWidth,ci=curIdx();if(ci>=0&&w>cfg.tabs[ci].min&&!cfg.tabs.some(function(x){return x.min===w})){var p=cfg.tabs[ci],n={min:w,x:p.x,y:p.y,d:p.d};cfg.tabs.push(n);sortTabs();sel=n;apply();render()}}
+    else if(b.id==='mbtCp'){var w=tw(),ci=curIdx();if(ci>=0&&w>cfg.tabs[ci].min&&!cfg.tabs.some(function(x){return x.min===w})){var p=cfg.tabs[ci],n={min:w,x:p.x,y:p.y,d:p.d};cfg.tabs.push(n);sortTabs();sel=n;apply();render()}}
     else if(b.id==='mbtAll'){cfg.tabs=[{min:320,x:D.x,y:D.y,d:D.d}];sel=cfg.tabs[0];apply();render()}
     else if(b.id==='mbtDel'){var i=selIdx();if(i>0){cfg.tabs.splice(i,1);sel=cfg.tabs[Math.min(i,cfg.tabs.length-1)];apply();render()}}
     else if(b.id==='mbtReset'){var i2=selIdx(),t=cfg.tabs[i2],p2=i2>0?cfg.tabs[i2-1]:D;t.x=p2.x;t.y=p2.y;t.d=p2.d;apply();render()}
@@ -2790,9 +2795,10 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
   oh.addEventListener('pointerup',function(){dg=null});oh.addEventListener('pointercancel',function(){dg=null});
   ov.addEventListener('wheel',function(e){e.preventDefault();var t=cfg.tabs[selIdx()];t.d=r1(Math.min(220,Math.max(10,t.d*(e.deltaY<0?1.03:0.97))));apply();sync()},{passive:false});
   function dend(){dg=null}ov.addEventListener('pointerup',dend);ov.addEventListener('pointercancel',dend);
-  var lastW=innerWidth,lastCi=curIdx();
-  addEventListener('resize',function(){if(innerWidth===lastW)return;lastW=innerWidth;var ci=curIdx();
-    if(ci!==lastCi){lastCi=ci;if(ci>=0)sel=cfg.tabs[ci];if(!dg&&!pd)render()}else updatePx();paintOv()});
+  var lastW=tw(),lastCi=curIdx();
+  function onW(){var w=tw();if(w===lastW)return;lastW=w;var ci=curIdx();
+    if(ci!==lastCi){lastCi=ci;if(ci>=0)sel=cfg.tabs[ci];if(!dg&&!pd)render()}else updatePx();paintOv()}
+  addEventListener('resize',onW);setInterval(onW,250);
   if(window.ResizeObserver)new ResizeObserver(paintOv).observe(T);
   if(ci0()>=0)sel=cfg.tabs[ci0()];function ci0(){return curIdx()}
   apply();render();paintOv();
