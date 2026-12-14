@@ -1299,20 +1299,17 @@ body{-webkit-touch-callout:none}
 .cloud-in{display:flex;flex-wrap:nowrap;gap:8px;flex:none;padding:0 14px 0 0}
 /* microbubble: teks rata bawah, gambar mengisi ruang di atas teks (ukuran dinamis) */
 /* microbubble: posisi & ukuran lingkaran hasil setelan Reyhan per lebar layar (cqw = % lebar kartu; pusat lingkaran X,Y dari pojok kiri atas kartu), lingkaran penuh */
-.t-mb>img{position:absolute;inset:auto;margin:0;max-width:none;width:var(--mbd,90cqw);height:var(--mbd,90cqw);aspect-ratio:1;left:calc(var(--mbx,86cqw) - var(--mbd,90cqw)/2);top:calc(var(--mby,14cqw) - var(--mbd,90cqw)/2);right:auto;bottom:auto;border-radius:50%;object-fit:cover}
-@media (min-width:0px){.t-mb{--mbx:88.3cqw;--mby:15.6cqw;--mbd:90.5cqw}}
-@media (min-width:390px){.t-mb{--mbx:84.3cqw;--mby:14cqw;--mbd:89.9cqw}}
-@media (min-width:430px){.t-mb{--mbx:84.9cqw;--mby:13.3cqw;--mbd:92.3cqw}}
-@media (min-width:520px){.t-mb{--mbx:86.8cqw;--mby:14.4cqw;--mbd:97.3cqw}}
-@media (min-width:600px){.t-mb{--mbx:84.5cqw;--mby:19.1cqw;--mbd:89.9cqw}}
-@media (min-width:700px){.t-mb{--mbx:80.7cqw;--mby:16cqw;--mbd:86cqw}}
-@media (min-width:768px){.t-mb{--mbx:79.7cqw;--mby:8.6cqw;--mbd:78.2cqw}}
-@media (min-width:820px){.t-mb{--mbx:82.6cqw;--mby:7.3cqw;--mbd:76.4cqw}}
-@media (min-width:901px){.t-mb{--mbx:87.1cqw;--mby:19.8cqw;--mbd:110.3cqw}}
-@media (min-width:960px){.t-mb{--mbx:87.1cqw;--mby:19.2cqw;--mbd:110.1cqw}}
-@media (min-width:1024px){.t-mb{--mbx:85.4cqw;--mby:14.9cqw;--mbd:94cqw}}
-@media (min-width:1100px){.t-mb{--mbx:82.6cqw;--mby:15.4cqw;--mbd:77.8cqw}}
-@media (min-width:1200px){.t-mb{--mbx:81.9cqw;--mby:12.6cqw;--mbd:69.4cqw}}
+.t-mb>img{position:absolute;inset:auto;margin:0;max-width:none;width:var(--mbd,90cqw);height:var(--mbd,90cqw);aspect-ratio:1;left:calc(var(--mbx,99.1cqw) - var(--mbd,90cqw)/2);top:calc(var(--mby,22.8cqw) - var(--mbd,90cqw)/2);right:auto;bottom:auto;border-radius:50%;object-fit:cover}
+@media (min-width:320px){.t-mb{--mbx:99.1cqw;--mby:22.8cqw;--mbd:90cqw}}
+@media (min-width:381px){.t-mb{--mbx:81.3cqw;--mby:18.4cqw;--mbd:82.1cqw}}
+@media (min-width:601px){.t-mb{--mbx:77.8cqw;--mby:19.9cqw;--mbd:74.6cqw}}
+@media (min-width:701px){.t-mb{--mbx:79.8cqw;--mby:13.9cqw;--mbd:60.2cqw}}
+@media (min-width:901px){.t-mb{--mbx:73.9cqw;--mby:26.4cqw;--mbd:77.7cqw}}
+@media (min-width:981px){.t-mb{--mbx:75.2cqw;--mby:24.1cqw;--mbd:77.7cqw}}
+@media (min-width:1005px){.t-mb{--mbx:75cqw;--mby:15.8cqw;--mbd:77.7cqw}}
+@media (min-width:1061px){.t-mb{--mbx:77cqw;--mby:16.6cqw;--mbd:73cqw}}
+@media (min-width:1120px){.t-mb{--mbx:77cqw;--mby:18.3cqw;--mbd:64.6cqw}}
+@media (min-width:1184px){.t-mb{--mbx:81cqw;--mby:15.6cqw;--mbd:59cqw}}
 .t-mb>.in{flex:1;justify-content:flex-end;padding-top:0}
 .t-mb>.in .marq{margin-top:0!important}
 @media (max-width:700px){.t-mb>.in{padding-top:52cqw}}
@@ -2681,7 +2678,7 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(e){near=e[0
 (function(){
   if(!/[?&]tweakmb(=|&|$)/.test(location.search)) return;
   var T=document.querySelector('.t-mb'),IM=T&&T.querySelector(':scope>img');if(!T||!IM) return;
-  var KEY='mbtweak.v1',D={x:88.3,y:15.6,d:90.5};
+  var KEY='mbtweak.v1',D={x:99.1,y:22.8,d:90};
   var cfg=null;try{cfg=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
   if(!cfg||!cfg.tabs||!cfg.tabs.length) cfg={tabs:[{min:320,x:D.x,y:D.y,d:D.d}],pos:null,hid:false};
   var sel=null;
